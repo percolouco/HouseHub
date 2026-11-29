@@ -41,8 +41,16 @@ async function api(action, method = 'GET', data = null, extra = '') {
     opts.headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(data);
   }
-  const r = await fetch(API + '?action=' + action + extra, opts);
-  const text = await r.text();
+  let r;
+  let text;
+  try {
+    r = await fetch(API + '?action=' + action + extra, opts);
+    text = await r.text();
+  } catch (netErr) {
+    const err = new Error('offline');
+    err.offline = true;
+    throw err;
+  }
   let j;
   try {
     j = JSON.parse(text);
@@ -54,15 +62,184 @@ async function api(action, method = 'GET', data = null, extra = '') {
   return j.data;
 }
 
-async function loadAll() {
+// ---- Mode hors ligne : copie locale de la liste + file d'attente des actions ----
+const LS_KEY = 'hh_groceries_offline_v1';
+let state = { items: [], hist: null, queue: [], tmp: 0 };
+let isOffline = false;
+
+function loadState() {
   try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function setOfflineBanner() {
+  let b = document.getElementById('groceries-offline-banner');
+  if (!isOffline && !state.queue.length) {
+    if (b) b.remove();
+    return;
+  }
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'groceries-offline-banner';
+    b.style.cssText =
+      'background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem';
+    const hero = document.querySelector('.groceries-hero');
+    if (hero) hero.after(b);
+  }
+  const n = state.queue.length;
+  b.textContent =
+    (isOffline ? '📡 Hors ligne — liste enregistrée sur ton téléphone' : '🔄 Synchronisation…') +
+    (n ? ' · ' + n + ' modification' + (n > 1 ? 's' : '') + ' en attente' : '');
+}
+
+function applyLocal(op) {
+  const it = state.items;
+  const find = (id) => it.find((x) => String(x.id) === String(id));
+  switch (op.a) {
+    case 'add':
+      state.items.push({ id: op.tmp, label: op.label, in_cart: 0, position: 9999 });
+      break;
+    case 'toggle': {
+      const x = find(op.id);
+      if (x) x.in_cart = op.next ? 1 : 0;
+      break;
+    }
+    case 'edit': {
+      const x = find(op.id);
+      if (x) x.label = op.label;
+      break;
+    }
+    case 'del':
+      state.items = it.filter((x) => String(x.id) !== String(op.id));
+      break;
+    case 'uncheck_all':
+      it.forEach((x) => (x.in_cart = 0));
+      break;
+    case 'delete_picked':
+      state.items = it.filter((x) => !parseInt(x.in_cart, 10));
+      break;
+    case 'clear_all':
+      state.items = [];
+      break;
+  }
+}
+
+function sendOp(op) {
+  switch (op.a) {
+    case 'add':
+      return api('items', 'POST', { label: op.label });
+    case 'toggle':
+      return api('items', 'PUT', { in_cart: !!op.next }, '&id=' + op.id);
+    case 'edit':
+      return api('items', 'PUT', { label: op.label }, '&id=' + op.id);
+    case 'del':
+      return api('items', 'DELETE', null, '&id=' + op.id);
+    default:
+      return api(op.a, 'POST', {});
+  }
+}
+
+// Exécute une action : en ligne direct, sinon appliquée localement et mise en file
+async function doOp(op) {
+  if (!isOffline && state.queue.length) {
+    await flushQueue();
+  }
+  if (!isOffline && !state.queue.length) {
+    try {
+      await sendOp(op);
+      return { sent: true };
+    } catch (e) {
+      if (!e.offline) throw e;
+      isOffline = true;
+    }
+  }
+  if (op.a === 'add') {
+    if (state.items.some((x) => String(x.label).toLowerCase() === op.label.toLowerCase())) {
+      throw new Error(T('groceries_err_duplicate', 'Ce produit est déjà dans la liste.'));
+    }
+    op.tmp = 'tmp' + ++state.tmp;
+  }
+  state.queue.push(op);
+  applyLocal(op);
+  saveState();
+  render(state.items);
+  updateSubtitle(state.items);
+  setOfflineBanner();
+  return { sent: false };
+}
+
+async function flushQueue() {
+  while (state.queue.length) {
+    const op = state.queue[0];
+    // un id temporaire encore non résolu → l'action n'a plus de cible côté serveur
+    if (String(op.id || '').startsWith('tmp')) {
+      state.queue.shift();
+      continue;
+    }
+    try {
+      const res = await sendOp(op);
+      if (op.a === 'add' && res && res.id) {
+        state.queue.forEach((o) => {
+          if (o.id === op.tmp) o.id = res.id;
+        });
+      }
+    } catch (e) {
+      if (e.offline) {
+        isOffline = true;
+        return false;
+      }
+      // erreur serveur (ex. doublon) : on abandonne cette action et on continue
+      console.warn('Action hors ligne ignorée', op, e.message);
+    }
+    state.queue.shift();
+    saveState();
+  }
+  return true;
+}
+
+async function loadAll() {
+  loadStateOnce();
+  try {
+    if (state.queue.length) {
+      isOffline = false;
+      setOfflineBanner();
+      await flushQueue();
+    }
     const [items, hist] = await Promise.all([api('items', 'GET'), api('history', 'GET')]);
+    isOffline = false;
+    state.items = items;
+    state.hist = hist;
+    saveState();
     render(items);
     updateSubtitle(items);
     renderHistory(hist);
+    setOfflineBanner();
   } catch (e) {
+    if (e.offline) {
+      isOffline = true;
+      render(state.items);
+      updateSubtitle(state.items);
+      if (state.hist) renderHistory(state.hist);
+      setOfflineBanner();
+      return;
+    }
     toast(e.message || T('error_occured', 'Erreur'), 'error');
   }
+}
+
+let stateLoaded = false;
+function loadStateOnce() {
+  if (stateLoaded) return;
+  stateLoaded = true;
+  loadState();
 }
 
 function updateSubtitle(items) {
@@ -197,7 +374,7 @@ async function addFromInput() {
   const label = (input.value || '').trim();
   if (!label) return;
   try {
-    await api('items', 'POST', { label: label });
+    await doOp({ a: 'add', label: label });
     input.value = '';
     input.focus();
     toast(T('groceries_added', 'Ajouté'));
@@ -211,7 +388,7 @@ async function addFromHistory(label) {
   const t = String(label || '').trim();
   if (!t) return;
   try {
-    await api('items', 'POST', { label: t });
+    await doOp({ a: 'add', label: t });
     toast(T('groceries_added', 'Ajouté'));
     loadAll();
   } catch (e) {
@@ -221,8 +398,8 @@ async function addFromHistory(label) {
 
 async function toggleCart(id, next) {
   try {
-    await api('items', 'PUT', { in_cart: !!parseInt(next, 10) }, '&id=' + id);
-    loadAll();
+    const r = await doOp({ a: 'toggle', id: id, next: !!parseInt(next, 10) });
+    if (r.sent) loadAll();
   } catch (e) {
     toast(e.message || T('error_occured', 'Erreur'), 'error');
   }
@@ -239,9 +416,9 @@ async function editItem(id) {
     return;
   }
   try {
-    await api('items', 'PUT', { label: t }, '&id=' + id);
+    const r = await doOp({ a: 'edit', id: id, label: t });
     toast(T('groceries_updated', 'Mis à jour'));
-    loadAll();
+    if (r.sent) loadAll();
   } catch (e) {
     toast(e.message || T('error_occured', 'Erreur'), 'error');
   }
@@ -254,9 +431,9 @@ async function deleteItem(id) {
   );
   if (!ok) return;
   try {
-    await api('items', 'DELETE', null, '&id=' + id);
+    const r = await doOp({ a: 'del', id: id });
     toast(T('groceries_deleted', 'Supprimé'));
-    loadAll();
+    if (r.sent) loadAll();
   } catch (e) {
     toast(e.message || T('error_occured', 'Erreur'), 'error');
   }
@@ -269,7 +446,7 @@ async function uncheckAll() {
   );
   if (!ok) return;
   try {
-    await api('uncheck_all', 'POST', {});
+    const r = await doOp({ a: 'uncheck_all' });
     toast(T('groceries_reset_next', 'Liste prête pour la prochaine sortie'));
     loadAll();
   } catch (e) {
@@ -284,7 +461,7 @@ async function deletePicked() {
   );
   if (!ok) return;
   try {
-    await api('delete_picked', 'POST', {});
+    const r = await doOp({ a: 'delete_picked' });
     toast(T('groceries_picked_removed', 'Articles retirés'));
     loadAll();
   } catch (e) {
@@ -299,7 +476,7 @@ async function clearWholeList() {
   );
   if (!ok) return;
   try {
-    await api('clear_all', 'POST', {});
+    const r = await doOp({ a: 'clear_all' });
     toast(T('groceries_list_cleared', 'Liste vidée'));
     loadAll();
   } catch (e) {
@@ -325,6 +502,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const raw = btn.getAttribute('data-label');
       if (raw) addFromHistory(raw);
     });
+  }
+  window.addEventListener('online', () => loadAll());
+  window.addEventListener('offline', () => {
+    isOffline = true;
+    setOfflineBanner();
+  });
+  loadStateOnce();
+  if (state.items.length) {
+    render(state.items);
+    updateSubtitle(state.items);
+    if (state.hist) renderHistory(state.hist);
   }
   loadAll();
 });
