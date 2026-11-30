@@ -149,6 +149,7 @@ require __DIR__ . '/header.php';
         <input type="hidden" name="year" value="<?= $year ?>">
         <input type="hidden" name="action" id="modalAction" value="create">
         <input type="hidden" name="gift_id" id="modalGiftId" value="">
+        <input type="hidden" name="idea_id" id="modalIdeaId" value="">
 
         <input type="text" name="gift_description" id="modalDesc" class="gl-big" placeholder="<?= tr('gl_what') ?>" required enterkeyhint="done">
 
@@ -521,7 +522,7 @@ document.addEventListener('click', async e => {
     }
     if (e.target.closest('[data-act="edit"]')) { const fm = row.querySelector('.gl-note-form'); fm.hidden = !fm.hidden; if (!fm.hidden) fm.querySelector('[name=price]').focus(); return; }
     if (e.target.closest('.gl-note-form')) return;
-    if (e.target.closest('[data-act="use"]')) openSheet(null, {desc: idea.text, child: idea.child});
+    if (e.target.closest('[data-act="use"]')) openSheet(null, {desc: idea.text, child: idea.child, ideaId: idea.id});
 });
 
 document.addEventListener('submit', async e => {
@@ -660,6 +661,7 @@ function openSheet(g, prefill) {
     $id('glSheetTitle').textContent = g ? T.editTitle : T.addTitle;
     $id('modalAction').value = g ? 'update' : 'create';
     $id('modalGiftId').value = g ? g.id : '';
+    $id('modalIdeaId').value = !g && prefill && prefill.ideaId ? prefill.ideaId : '';
     $id('modalDesc').value = g ? g.desc : (prefill ? prefill.desc : '');
     $id('modalAmount').value = g && g.amount ? String(g.amount).replace('.', ',') : '';
     $id('modalBought').checked = g ? !!g.bought : false;

@@ -122,6 +122,11 @@ try {
             'amount'           => $amount,
             'is_bought'        => $is_bought,
         ]);
+        // Cadeau créé à partir d'une idée du bloc-notes : l'idée est consommée
+        $ideaId = (int)($_POST['idea_id'] ?? 0);
+        if ($ideaId > 0) {
+            $pdo->prepare("DELETE FROM pf_gift_ideas WHERE id = ?")->execute([$ideaId]);
+        }
     }
 
 } catch (PDOException $e) {
