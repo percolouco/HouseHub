@@ -59,8 +59,9 @@ $giftsJs = array_map(function ($g) {
         'id'     => (int)$g['id'],
         'occ'    => $g['occasion'],
         'child'  => $g['child_name'],
-        'adult'  => $g['adult_name'],
-        'payer'  => ($g['payer_name'] ?: $g['adult_name']),
+        'adults' => array_values(array_filter(array_map('trim', explode('|', (string)$g['adult_name'])), 'strlen')),
+        'adult'  => trim(explode('|', (string)$g['adult_name'])[0]),
+        'payer'  => ($g['payer_name'] ?: trim(explode('|', (string)$g['adult_name'])[0])),
         'desc'   => $g['gift_description'],
         'link'   => $g['product_link'] ?: '',
         'amount' => (float)$g['amount'],
@@ -303,7 +304,7 @@ const giftsOf = occ => GL.gifts.filter(g => g.occ === occ);
 function filtered(occ) {
     return giftsOf(occ).filter(g =>
         (!state.fChild.length || state.fChild.includes(g.child)) &&
-        (!state.fAdult.length || state.fAdult.includes(g.adult)) &&
+        (!state.fAdult.length || g.adults.some(a => state.fAdult.includes(a))) &&
         (!state.fStatus || (state.fStatus === 'bought') === !!g.bought));
 }
 
@@ -329,7 +330,7 @@ function renderFilters() {
     const all = giftsOf(state.occ);
     const byOrder = (ref, seen) => [...new Set([...ref.filter(v => seen.includes(v)), ...seen])];   // ordre réglé dans Paramètres
     const children = byOrder(GL.children, all.map(g => g.child));
-    const adults = byOrder(GL.adults, all.map(g => g.adult));
+    const adults = byOrder(GL.adults, all.flatMap(g => g.adults));
     state.fChild = state.fChild.filter(v => children.includes(v));
     state.fAdult = state.fAdult.filter(v => adults.includes(v));
     const statusChips = [['todo', T.toBuy], ['bought', T.bought]].map(([k, l]) =>
@@ -363,7 +364,7 @@ function cardHtml(g) {
         <button type="button" class="gl-check" data-act="toggle" aria-pressed="${g.bought ? 'true' : 'false'}" aria-label="${esc(T.markBought)}">✓</button>
         <div class="gl-card-main" data-act="edit">
             <div class="gl-card-title">${esc(g.desc)}</div>
-            <div class="gl-card-meta"><span class="gl-tag">${avatar(g.adult)}${esc(g.adult)}</span>${payer}</div>
+            <div class="gl-card-meta">${g.adults.map(a => `<span class="gl-tag">${avatar(a)}${esc(a)}</span>`).join('')}${payer}</div>
         </div>
         ${link}
         <div class="gl-price${g.amount ? '' : ' is-zero'}">${g.amount ? money(g.amount) : '—'}</div>
@@ -396,13 +397,14 @@ function renderIdeas() { renderTabs(); renderSummary(); renderFilters(); renderL
 function renderAccounts() {
     const bought = GL.gifts.filter(g => g.bought && g.amount > 0);
     const planned = GL.gifts.filter(g => !g.bought).reduce((s, g) => s + g.amount, 0);
-    const people = [...new Set([...GL.adults, ...bought.map(g => g.adult), ...bought.map(g => g.payer)])].filter(Boolean);
+    const people = [...new Set([...GL.adults, ...bought.flatMap(g => g.adults), ...bought.map(g => g.payer)])].filter(Boolean);
     people.sort((a, b) => { const ia = GL.adults.indexOf(a), ib = GL.adults.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.localeCompare(b); });
     const paid = {}, share = {}, matrix = {};
     people.forEach(p => { paid[p] = 0; share[p] = 0; matrix[p] = {}; people.forEach(q => matrix[p][q] = 0); });
     bought.forEach(g => {
-        paid[g.payer] += g.amount; share[g.adult] += g.amount;
-        if (g.adult !== g.payer) matrix[g.adult][g.payer] += g.amount;
+        paid[g.payer] += g.amount;
+        const part = g.amount / g.adults.length;   // cadeau à plusieurs : la part de chacun est égale
+        g.adults.forEach(a => { share[a] += part; if (a !== g.payer) matrix[a][g.payer] += part; });
     });
     const settle = [];
     for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) {
@@ -644,11 +646,16 @@ function radioChips(el, name, values, current) {
     el.innerHTML = values.map(v => `<label class="gl-chip"><input type="radio" name="${name}" value="${esc(v)}"${v === current ? ' checked' : ''} required><span>${esc(v)}</span></label>`).join('');
 }
 
+// Plusieurs cases possibles (cadeau offert par plusieurs personnes)
+function checkChips(el, name, values, current) {
+    el.innerHTML = values.map(v => `<label class="gl-chip"><input type="checkbox" name="${name}" value="${esc(v)}"${current.includes(v) ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('');
+}
+
 function openSheet(g, prefill) {
     const last = store.get('gl-last', {});
     const occ = g ? g.occ : state.occ;
     const child = g ? g.child : (prefill && GL.children.includes(prefill.child) ? prefill.child : state.fChild.length === 1 ? state.fChild[0] : (GL.children.includes(last.child) ? last.child : GL.children[0]));
-    const adult = g ? g.adult : (GL.adults.includes(last.adult) ? last.adult : (GL.adults.includes(GL.me) ? GL.me : GL.adults[0]));
+    const adults = g ? g.adults : [(GL.adults.includes(last.adult) ? last.adult : (GL.adults.includes(GL.me) ? GL.me : GL.adults[0]))];
 
     $id('glSheetTitle').textContent = g ? T.editTitle : T.addTitle;
     $id('modalAction').value = g ? 'update' : 'create';
@@ -658,7 +665,7 @@ function openSheet(g, prefill) {
     $id('modalBought').checked = g ? !!g.bought : false;
     $id('modalLink').value = g ? g.link : '';
     radioChips($id('modalChildChips'), 'child_name', GL.children, child);
-    radioChips($id('modalAdultChips'), 'adult_name', GL.adults, adult);
+    checkChips($id('modalAdultChips'), 'adult_name[]', GL.adults, adults);
 
     const payer = $id('modalPayer');
     payer.innerHTML = '<option value="">' + esc(T.sameAsAdult || '=') + '</option>' + GL.adults.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
@@ -673,18 +680,20 @@ function openSheet(g, prefill) {
     if (!g && !prefill) setTimeout(() => $id('modalDesc').focus(), 60);
 }
 
+function toast_(m) { if (typeof showToast === 'function') showToast(m, 'error'); else alert(m); }
 function closeSheet() { sheet.classList.remove('open'); document.body.classList.remove('no-scroll'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
 
 form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('.gl-btn-save');
+    if (!form.querySelector('input[name="adult_name[]"]:checked')) { toast_('Choisis au moins une personne dans « Par »'); return; }
     btn.disabled = true;
     const fd = new FormData(form);
     try {
         const r = await fetch(form.getAttribute('action'), {method: 'POST', body: fd});
         if (!r.ok) throw new Error(r.status);
-        store.set('gl-last', {child: fd.get('child_name'), adult: fd.get('adult_name')});
+        store.set('gl-last', {child: fd.get('child_name'), adult: fd.get('adult_name[]')});
         state.occ = fd.get('occasion'); state.view = 'ideas'; persist();
         window.location.reload();
     } catch (err) {

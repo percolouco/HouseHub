@@ -35,8 +35,9 @@ function gift_ensure_schema(PDO $pdo): void
         if (isset($cols['occasion']) && stripos($cols['occasion']['Type'], 'enum') === 0) {
             $pdo->exec("ALTER TABLE pf_gifts MODIFY occasion VARCHAR(50) NOT NULL");
         }
-        foreach (['adult_name' => 'VARCHAR(100) NOT NULL', 'child_name' => 'VARCHAR(100) NOT NULL'] as $f => $def) {
-            if (isset($cols[$f]) && preg_match('/varchar\((\d+)\)/i', $cols[$f]['Type'], $m) && (int)$m[1] < 100) {
+        foreach (['adult_name' => 'VARCHAR(255) NOT NULL', 'child_name' => 'VARCHAR(100) NOT NULL'] as $f => $def) {
+            $min = $f === 'adult_name' ? 255 : 100;
+            if (isset($cols[$f]) && preg_match('/varchar\((\d+)\)/i', $cols[$f]['Type'], $m) && (int)$m[1] < $min) {
                 $pdo->exec("ALTER TABLE pf_gifts MODIFY $f $def");
             }
         }

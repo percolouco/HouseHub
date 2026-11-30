@@ -52,7 +52,9 @@ try {
 
     // Champs communs
     $year       = (int)($_POST['year'] ?? date('Y'));
-    $adult_name = trim($_POST['adult_name'] ?? '');
+    $adultsPosted = $_POST['adult_name'] ?? '';
+    $adultsList = array_values(array_filter(array_map(function ($v) { return trim(str_replace('|', '', (string)$v)); }, (array)$adultsPosted), 'strlen'));
+    $adult_name = implode('|', array_unique($adultsList));   // plusieurs personnes : séparées par « | »
     $payer_name = trim($_POST['payer_name'] ?? '');
     $child_name = trim($_POST['child_name'] ?? '');
     $occasion   = trim($_POST['occasion'] ?? '');
@@ -63,7 +65,7 @@ try {
 
     // Si payeur vide, c'est l'adulte responsable qui paye
     if ($payer_name === '') {
-        $payer_name = $adult_name;
+        $payer_name = $adultsList[0] ?? '';
     }
 
     // Validation minimale
