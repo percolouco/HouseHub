@@ -329,7 +329,7 @@ if ($action === 'sync_status' && $method === 'GET') {
     if (!$integration) {
         ios_ok(['message' => 'Aucune intégration iCloud configurée.']);
     }
-    $msg = 'Connecté iCloud. Dernière synchro: ' . (!empty($integration['last_sync_at']) ? hhParis($integration['last_sync_at'], 'd/m/Y à H:i') . ' (heure de Paris)' : 'jamais');
+    $msg = 'Connecté iCloud. Dernière synchro: ' . (!empty($integration['last_sync_at']) ? hhParis($integration['last_sync_at'], 'd/m/Y à H:i') : 'jamais');
     ios_ok(['message' => $msg]);
 }
 
