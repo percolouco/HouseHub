@@ -290,7 +290,7 @@
   window.chOpenProvision = function () {
     $('ch-prov-amount').value = CH.provisionAmount;
     const d = new Date(); d.setMonth(d.getMonth() + 1);
-    $('ch-prov-date').value = d.toISOString().slice(0, 10);
+    $('ch-prov-date').value = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
     $('ch-prov-modal').hidden = false;
   };
   window.chSaveProvision = async function () {

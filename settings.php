@@ -747,7 +747,7 @@ require __DIR__ . '/header.php';
             <span class="pf-admin-badge"><?= tr('set_badge_admin') ?></span>
           <?php endif; ?>
         </div>
-        <span class="pf-muted-tiny"><?= date('d/m/Y', strtotime($m['created_at'])) ?></span>
+        <span class="pf-muted-tiny"><?= hhParis($m['created_at'], 'd/m/Y') ?></span>
       </div>
       <?php endforeach; ?>
     </div>

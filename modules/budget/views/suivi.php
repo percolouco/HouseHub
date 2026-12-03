@@ -1089,7 +1089,7 @@ function openAddModal(catKey, catLabel) {
     openSuiviModal('manualExpenseModal');
     document.getElementById('modalTitle').innerText = "<?= tr('bud_add_title') ?> : " + catLabel;
     document.getElementById('modalExpenseId').value = ""; 
-    document.getElementById('modalDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('modalDate').value = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
     document.getElementById('modalGestionMonth').value = activeViewMonth; 
     document.getElementById('modalLabelInput').value = "";
     document.getElementById('modalAmount').value = "";

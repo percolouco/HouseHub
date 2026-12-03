@@ -16,7 +16,8 @@ function fmtPrice(n) {
 }
 function fmtDate(d) {
   if (!d) return "--";
-  return new Date(d).toLocaleDateString("fr-FR");
+  const u = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(d) ? new Date(String(d).replace(" ", "T") + "Z") : new Date(d); // dates avec heure = UTC (base) -> Paris
+  return u.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" });
 }
 function formatBytes(n) {
   n = Number(n) || 0;
@@ -1191,7 +1192,7 @@ function openAddMaintenance() {
   $("#form-maintenance-id").value = "";
   $("#maintenance-vehicle-id").value = currentVehicleId || "";
   $("#modal-maintenance-title").textContent = "Ajouter un entretien";
-  $("#maintenance-date").value = new Date().toISOString().slice(0, 10);
+  $("#maintenance-date").value = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
   buildTypeBox("");
   openModal("modal-maintenance");
 }

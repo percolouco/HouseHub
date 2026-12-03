@@ -3,7 +3,8 @@ const API = '/modules/memo/api.php';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 function escHtml(s){ const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML; }
-function fmtDate(d){ if(!d)return'--'; try{return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return d;} }
+const utcSql=s=>/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s)?new Date(String(s).replace(' ','T')+(/(Z|[+-]\d{2}:?\d{2})$/.test(s)?'':'Z')):new Date(s);
+function fmtDate(d){ if(!d)return'--'; try{return utcSql(d).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return d;} }
 function fmtSize(b){ if(!b)return''; if(b<1024)return b+'o'; if(b<1048576)return Math.round(b/1024)+'ko'; return (b/1048576).toFixed(1)+'Mo'; }
 function toast(msg,type='success'){
   const c=document.getElementById('memo-toasts')||document.body;

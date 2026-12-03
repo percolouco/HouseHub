@@ -3,7 +3,7 @@ const API = '/modules/printvault/api.php';
 
 function escHtml(s) { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; }
 function fmtSize(b) { if (!b) return '—'; return b > 1048576 ? (b/1048576).toFixed(1)+' Mo' : Math.round(b/1024)+' Ko'; }
-function fmtDate(s) { if (!s) return '—'; return new Date(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function fmtDate(s) { if (!s) return '—'; const u=/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s)?new Date(String(s).replace(' ','T')+'Z'):new Date(s); return u.toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'}); }
 
 function toast(msg, type='success') {
     const c = document.getElementById('pv-toasts');

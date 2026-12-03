@@ -21,11 +21,44 @@ function ios_caldav_prepare(array $integration, ?PDO $metaPdo = null): array
     return ['integration' => $out, 'password' => $password];
 }
 
+/** Valeur ICS -> timestamp : « ...Z » = UTC, TZID = ce fuseau, sans fuseau = heure de Paris, DATE seule = minuit UTC. */
+function ios_ics_to_ts(string $raw, ?string $tzid)
+{
+    if (preg_match('/^\d{8}$/', $raw)) {
+        return strtotime($raw . 'T000000 UTC');
+    }
+    if (preg_match('/^(\d{8})T(\d{6})(Z?)$/', $raw, $m)) {
+        try {
+            $tz = new DateTimeZone($m[3] === 'Z' ? 'UTC' : ($tzid ?: 'Europe/Paris'));
+        } catch (Throwable $e) {
+            $tz = new DateTimeZone('Europe/Paris');
+        }
+        $d = DateTime::createFromFormat('Ymd\THis', $m[1] . 'T' . $m[2], $tz);
+        return $d ? $d->getTimestamp() : false;
+    }
+    return strtotime($raw);
+}
+
+function ios_paris_to_utc_ics(string $sql): string
+{
+    $d = new DateTime($sql, new DateTimeZone('Europe/Paris'));
+    $d->setTimezone(new DateTimeZone('UTC'));
+    return $d->format('Ymd\THis\Z');
+}
+
+function ios_ts_to_paris_sql(int $ts): string
+{
+    $d = new DateTime('@' . $ts);
+    $d->setTimezone(new DateTimeZone('Europe/Paris'));
+    return $d->format('Y-m-d H:i:s');
+}
+
 function ios_make_ics(array $event): string
 {
     $uid = $event['external_uid'] ?: ('hh-' . $event['id'] . '@househub');
-    $start = gmdate('Ymd\THis\Z', strtotime($event['start_at']));
-    $end = gmdate('Ymd\THis\Z', strtotime($event['end_at']));
+    // start_at / end_at sont saisis et affichés à l'heure de Paris : export en UTC (Z) après conversion depuis Paris
+    $start = ios_paris_to_utc_ics($event['start_at']);
+    $end = ios_paris_to_utc_ics($event['end_at']);
     $summary = addcslashes($event['title'] ?? '', ",;");
     $description = addcslashes($event['description'] ?? '', ",;");
     $location = addcslashes($event['location'] ?? '', ",;");
@@ -108,42 +141,24 @@ function ios_parse_vevents_from_ics(string $ics): array
         if (preg_match('/^LOCATION:([^\r\n]*)/m', $chunk, $m)) {
             $location = str_replace('\\,', ',', str_replace('\\;', ';', trim($m[1])));
         }
-        $startRaw = null;
-        if (preg_match('/^DTSTART[^:]*:([^\r\n]+)/m', $chunk, $m)) {
-            $startRaw = trim($m[1]);
+        $startRaw = null; $startTz = null;
+        if (preg_match('/^DTSTART([^:]*):([^\r\n]+)/m', $chunk, $m)) {
+            $startRaw = trim($m[2]);
+            $startTz = preg_match('/TZID=([^;:]+)/', $m[1], $t) ? $t[1] : null;
         }
         if ($startRaw === null || $startRaw === '') {
             continue;
         }
-        $endRaw = null;
-        if (preg_match('/^DTEND[^:]*:([^\r\n]+)/m', $chunk, $m)) {
-            $endRaw = trim($m[1]);
+        $endRaw = null; $endTz = null;
+        if (preg_match('/^DTEND([^:]*):([^\r\n]+)/m', $chunk, $m)) {
+            $endRaw = trim($m[2]);
+            $endTz = preg_match('/TZID=([^;:]+)/', $m[1], $t) ? $t[1] : null;
         }
-        if (preg_match('/^\d{8}$/', $startRaw)) {
-            $startTs = strtotime($startRaw . 'T000000 UTC');
-        } else {
-            $norm = preg_replace('/^(\d{8})T(\d{6})Z?$/', '$1T$2 UTC', $startRaw);
-            $startTs = strtotime($norm ?: $startRaw);
-            if ($startTs === false) {
-                $startTs = strtotime($startRaw);
-            }
-        }
+        $startTs = ios_ics_to_ts($startRaw, $startTz);
         if ($startTs === false) {
             continue;
         }
-        if ($endRaw !== null && $endRaw !== '') {
-            if (preg_match('/^\d{8}$/', $endRaw)) {
-                $endTs = strtotime($endRaw . 'T000000 UTC');
-            } else {
-                $normE = preg_replace('/^(\d{8})T(\d{6})Z?$/', '$1T$2 UTC', $endRaw);
-                $endTs = strtotime($normE ?: $endRaw);
-                if ($endTs === false) {
-                    $endTs = strtotime($endRaw);
-                }
-            }
-        } else {
-            $endTs = $startTs;
-        }
+        $endTs = ($endRaw !== null && $endRaw !== '') ? ios_ics_to_ts($endRaw, $endTz) : $startTs;
         if ($endTs === false) {
             $endTs = $startTs;
         }
@@ -152,8 +167,9 @@ function ios_parse_vevents_from_ics(string $ics): array
             'title' => $summary,
             'description' => $description,
             'location' => $location,
-            'start_at' => date('Y-m-d H:i:s', $startTs),
-            'end_at' => date('Y-m-d H:i:s', $endTs),
+            // journée entière (DATE) : minuit tel quel ; sinon l'instant UTC est converti en heure de Paris
+            'start_at' => preg_match('/^\d{8}$/', $startRaw) ? gmdate('Y-m-d H:i:s', $startTs) : ios_ts_to_paris_sql($startTs),
+            'end_at' => ($endRaw !== null && preg_match('/^\d{8}$/', $endRaw)) ? gmdate('Y-m-d H:i:s', $endTs) : ios_ts_to_paris_sql($endTs),
         ];
     }
     return $events;

@@ -187,7 +187,7 @@ async function iosApi(action, options = {}) {
 
 function formatDate(iso) {
   const d = parseEvtDate(iso);
-  return d ? d.toLocaleString("fr-FR") : iso;
+  return d ? d.toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) : iso;
 }
 
 function fillForm(evt) {

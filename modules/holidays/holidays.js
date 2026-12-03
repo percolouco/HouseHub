@@ -599,7 +599,7 @@ function openCheckpointModal(mode, data = null) {
     cpTabs.style.display = "none";
     if (chgBtn) chgBtn.style.display = "";
 
-    let tripStart = new Date().toISOString().split("T")[0];
+    let tripStart = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
     try {
       tripStart =
         JSON.parse(el("holidayDataJson").textContent).main.start_date ||
@@ -1334,7 +1334,7 @@ function openGlobalPlanningModal() {
   document.getElementById("planningModal").style.display = "flex";
   document.body.classList.add("no-scroll");
 
-  let todayStr = new Date().toISOString().split("T")[0];
+  let todayStr = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
   let defaultFocusDate =
     todayStr >= holidayData.start_date && todayStr <= holidayData.end_date
       ? todayStr

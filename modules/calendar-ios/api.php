@@ -329,7 +329,7 @@ if ($action === 'sync_status' && $method === 'GET') {
     if (!$integration) {
         ios_ok(['message' => 'Aucune intégration iCloud configurée.']);
     }
-    $msg = 'Connecté iCloud. Dernière synchro: ' . ($integration['last_sync_at'] ?? 'jamais');
+    $msg = 'Connecté iCloud. Dernière synchro: ' . (!empty($integration['last_sync_at']) ? hhParis($integration['last_sync_at'], 'd/m/Y à H:i') . ' (heure de Paris)' : 'jamais');
     ios_ok(['message' => $msg]);
 }
 
@@ -400,7 +400,12 @@ if ($action === 'sync' && $method === 'POST') {
                 $newId = (int)$pdo->lastInsertId();
                 $pdo->prepare("INSERT INTO pf_calendar_event_links (calendar_event_id, external_uid, calendar_url, external_etag, external_href) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE calendar_url=VALUES(calendar_url), external_href=COALESCE(VALUES(external_href), external_href), updated_at=NOW()")
                     ->execute([$newId, $remote['external_uid'], $colUrl, null, $href]);
-            } elseif ($href) {
+            } else {
+                // heures relues depuis iCloud (converties en heure de Paris) : corrige les anciens événements importés en UTC
+                $pdo->prepare("UPDATE pf_calendar_events SET start_at=?, end_at=? WHERE id=? AND sync_state='synced' AND (start_at<>? OR end_at<>?)")
+                    ->execute([$remote['start_at'], $remote['end_at'], $row['id'], $remote['start_at'], $remote['end_at']]);
+            }
+            if ($row && $href) {
                 $pdo->prepare('UPDATE pf_calendar_event_links SET external_href = COALESCE(external_href, ?), calendar_url = COALESCE(calendar_url, ?) WHERE calendar_event_id = ?')
                     ->execute([$href, $colUrl, $row['id']]);
             }

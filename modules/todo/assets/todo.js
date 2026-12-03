@@ -5,8 +5,8 @@ const API = '/modules/todo/api.php';
 function escHtml(s){const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML;}
 function fmtDate(d){if(!d)return null;const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});}
 function fmtTime(t){if(!t)return null;return t.slice(0,5);}
-function isToday(d){if(!d)return false;return d===new Date().toISOString().slice(0,10);}
-function isOverdue(d){if(!d)return false;return d<new Date().toISOString().slice(0,10);}
+function isToday(d){if(!d)return false;return d===new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});}
+function isOverdue(d){if(!d)return false;return d<new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});}
 function toast(msg,type='success'){
   const c=document.getElementById('todo-toasts');
   const t=document.createElement('div');t.className='todo-toast'+(type==='error'?' error':'');

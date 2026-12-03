@@ -157,7 +157,7 @@ require __DIR__ . '/../header.php';
               <?= $u['is_active'] ? 'Actif' : 'Inactif' ?>
             </span>
           </td>
-          <td style="padding:10px 14px;color:#64748b;font-size:0.85rem"><?= date('d/m/Y', strtotime($u['created_at'])) ?></td>
+          <td style="padding:10px 14px;color:#64748b;font-size:0.85rem"><?= hhParis($u['created_at'], 'd/m/Y') ?></td>
           <td style="padding:10px 14px">
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <?php if (!$isSelf): ?>

@@ -24,7 +24,7 @@ function fmtSize(int $b): string {
     return round($b/1024).' Ko';
 }
 function fmtDate(string $s): string {
-    return date('d/m/Y', strtotime($s));
+    return hhParis($s, 'd/m/Y');
 }
 
 $pageTitle = htmlspecialchars($model['name']) . ' — PrintVault';
