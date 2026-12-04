@@ -271,21 +271,28 @@ function checkMealRedundancy() {
     document.querySelectorAll('.js-meal-input').forEach(i => {
         (byKey[i.dataset.d + '|' + i.dataset.p] = byKey[i.dataset.d + '|' + i.dataset.p] || {})[i.dataset.s] = i;
     });
+    const slotMsgs = new Map(); // créneau -> lignes « Prénom : colin, poisson » (plusieurs personnes peuvent être concernées)
     Object.values(byKey).forEach(g => {
         if (!g.lunch || !g.dinner || !g.lunch.value.trim() || !g.dinner.value.trim()) return;
         const a = mealTokens(g.lunch.value), b = mealTokens(g.dinner.value);
         const common = [...a].filter(t => b.has(t)).map(t => t.replace(/^#/, ''));
         if (common.length) {
-            const msg = WARN + ' : ' + common.join(', ');
+            const who = (g.lunch.parentElement.querySelector('.meal-person-name') || {}).textContent || '';
+            const msg = WARN + ' (' + who + ') : ' + common.join(', ');
             [g.lunch, g.dinner].forEach(i => {
                 const slot = mealSlotOf(i);
                 i.parentElement.classList.add('meal-redundant');
                 slot.classList.add('meal-redundant');
                 i.title = msg;
-                slot.querySelector('.js-meal-common').title = msg;
-                slot.querySelector('.meal-slot-icon').title = msg;
+                (slotMsgs.get(slot) || slotMsgs.set(slot, []).get(slot)).push(msg);
             });
         }
+    });
+    // Champ commun et pictogramme : on cite toutes les personnes concernées (les autres mangent autre chose)
+    slotMsgs.forEach((msgs, slot) => {
+        const t = msgs.join('\n');
+        slot.querySelector('.js-meal-common').title = t;
+        slot.querySelector('.meal-slot-icon').title = t;
     });
 }
 document.addEventListener('DOMContentLoaded', () => {
