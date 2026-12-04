@@ -1262,3 +1262,6 @@
 .is-pasting-single .meal-slot.is-split .meal-person * { pointer-events: none; }
 .is-pasting-single .meal-slot.is-split .meal-person:hover { background: var(--bg-soft); }
 .is-pasting-single .meal-person.is-pasted { background: var(--alert-success-bg); }
+
+/* Créneau détaillé : un seul bouton copier par ligne (celui de la personne), pas celui du créneau */
+.meal-slot.is-split .js-copy-slot { display: none; }
