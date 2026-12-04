@@ -1265,3 +1265,6 @@
 
 /* Créneau détaillé : un seul bouton copier par ligne (celui de la personne), pas celui du créneau */
 .meal-slot.is-split .js-copy-slot { display: none; }
+
+/* Alignement : le bouton copier est toujours à gauche du bouton « détailler » (créneau fusionné ou détaillé) */
+.meal-slot-actions .js-copy-slot { order: -1; }
