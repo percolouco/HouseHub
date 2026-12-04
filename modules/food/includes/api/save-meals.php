@@ -32,6 +32,17 @@ try {
         exit;
     }
 
+    if ($action === 'clear_days') { // réinitialise tous les repas (midi et soir, toutes les personnes) des jours donnés
+        $dates = json_decode($_POST['dates'] ?? '[]', true);
+        if (!is_array($dates) || !$dates || count($dates) > 62) { echo json_encode(['success' => false, 'error' => 'Aucun jour']); exit; }
+        $dates = array_values(array_unique(array_filter($dates, fn($d) => is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d))));
+        if (!$dates) { echo json_encode(['success' => false, 'error' => 'Dates invalides']); exit; }
+        $stmt = $pdo->prepare("DELETE FROM pf_meals_plan WHERE plan_date IN (" . implode(',', array_fill(0, count($dates), '?')) . ")");
+        $stmt->execute($dates);
+        echo json_encode(['success' => true, 'deleted' => $stmt->rowCount(), 'dates' => $dates]);
+        exit;
+    }
+
     if ($action === 'save_bulk') {
         $updates = json_decode($_POST['updates'], true);
         if (is_array($updates)) {

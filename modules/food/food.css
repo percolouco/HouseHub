@@ -1239,3 +1239,20 @@
 
 .meal-shop-main small.js-shop-sub { cursor: help; }
 .meal-shop-main small.js-shop-sub.is-open { white-space: pre-line; overflow: visible; }
+
+/* ── Réinitialiser des jours : sélection par jour, barre d'action collante ── */
+.meal-reset-bar {
+  position: sticky; top: 8px; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; margin-bottom: 12px;
+  background: var(--bg-panel); border: 1px solid var(--border-light); border-radius: 12px; box-shadow: var(--shadow-md, var(--shadow-sm));
+}
+.meal-reset-bar[hidden] { display: none; }
+.meal-reset-text { flex: 1 1 140px; font-weight: 700; }
+.meal-reset-go { background: #d64545; border-color: #d64545; color: #fff; }
+.meal-reset-go:disabled { opacity: .45; }
+.is-resetting .meal-day { cursor: pointer; }
+.is-resetting .meal-day * { pointer-events: none; }
+.is-resetting .meals-week-title { cursor: pointer; text-decoration: underline dotted; }
+.is-resetting .meal-day.is-picked { outline: 2px solid #d64545; background: color-mix(in srgb, #d64545 8%, var(--bg-panel)); }
+.is-resetting .meal-day.is-picked .meal-day-num { background: #d64545; color: #fff; }

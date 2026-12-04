@@ -40,6 +40,9 @@ while ($row = $stmtMeals->fetch(PDO::FETCH_ASSOC)) {
             <button type="button" class="pf-btn btn-secondary" id="mealShopBtn">
                 🛒 <?= tr('meal_shop_btn') ?>
             </button>
+            <button type="button" class="pf-btn btn-secondary" id="mealResetBtn">
+                🧹 <?= tr('meal_reset_btn') ?>
+            </button>
             <!-- NOUVEAU : Bouton Import PDF -->
             <button type="button" class="pf-btn btn-secondary" onclick="document.getElementById('importMenuModal').classList.add('open'); document.body.classList.add('no-scroll');">
                 📄 <?= tr('meal_btn_import_pdf') ?>
@@ -48,6 +51,14 @@ while ($row = $stmtMeals->fetch(PDO::FETCH_ASSOC)) {
     </div>
 
     <div class="meals-wrapper" id="mealsBoard">
+        <!-- Barre du mode « réinitialiser » : on touche les jours à vider -->
+        <div class="meal-reset-bar" id="mealResetBar" hidden>
+            <span class="meal-reset-text" id="mealResetText"></span>
+            <button type="button" class="pf-btn btn-secondary" id="mealResetAll"><?= tr('meal_reset_all') ?></button>
+            <button type="button" class="pf-btn btn-secondary" id="mealResetCancel"><?= tr('meal_reset_cancel') ?></button>
+            <button type="button" class="pf-btn meal-reset-go" id="mealResetGo" disabled><?= tr('meal_reset_do') ?></button>
+        </div>
+
         <!-- Bandeau du mode « copie » : on touche ensuite les repas de destination -->
         <div class="meal-paste-banner" id="mealPasteBanner" hidden>
             <span class="meal-paste-text" id="mealPasteText"></span>
@@ -383,6 +394,76 @@ window.updateDropzoneState = function(file) {
         if (dropzoneIcon) dropzoneIcon.innerText = '📥';
     }
 };
+
+// ============================================================================
+// Réinitialiser un ou plusieurs jours : on active le mode, on touche les jours, on vide d'un coup
+// ============================================================================
+(function () {
+    const board = document.getElementById('mealsBoard'), bar = document.getElementById('mealResetBar');
+    const text = document.getElementById('mealResetText'), go = document.getElementById('mealResetGo');
+    const T = {
+        hint: <?= json_encode(tr('meal_reset_hint')) ?>, none: <?= json_encode(tr('meal_reset_none')) ?>,
+        confirm: <?= json_encode(tr('meal_reset_confirm')) ?>, done: <?= json_encode(tr('meal_reset_done')) ?>, doIt: <?= json_encode(tr('meal_reset_do')) ?>
+    };
+    const days = () => Array.from(board.querySelectorAll('.meal-day'));
+    const picked = () => days().filter(d => d.classList.contains('is-picked'));
+    function refresh() {
+        const n = picked().length;
+        text.textContent = n ? n + ' ✓' : T.hint;
+        go.disabled = !n;
+        go.textContent = '🧹 ' + T.doIt + (n ? ' (' + n + ')' : '');
+    }
+    function setMode(on) {
+        board.classList.toggle('is-resetting', on);
+        bar.hidden = !on;
+        if (!on) days().forEach(d => d.classList.remove('is-picked'));
+        refresh();
+        if (on) bar.scrollIntoView({ block: 'nearest' });
+    }
+    document.getElementById('mealResetBtn').addEventListener('click', () => setMode(!board.classList.contains('is-resetting')));
+    document.getElementById('mealResetCancel').addEventListener('click', () => setMode(false));
+    document.getElementById('mealResetAll').addEventListener('click', () => {
+        const all = days().every(d => d.classList.contains('is-picked'));
+        days().forEach(d => d.classList.toggle('is-picked', !all)); refresh();
+    });
+    // Un jour se coche en touchant sa carte ; le titre d'une semaine coche / décoche toute la semaine
+    board.addEventListener('click', e => {
+        if (!board.classList.contains('is-resetting') || e.target.closest('.meal-reset-bar')) return;
+        const day = e.target.closest('.meal-day');
+        if (day) { e.preventDefault(); e.stopPropagation(); day.classList.toggle('is-picked'); refresh(); return; }
+        const title = e.target.closest('.meals-week-title');
+        if (title) {
+            const wk = title.nextElementSibling ? Array.from(title.nextElementSibling.querySelectorAll('.meal-day')) : [];
+            const all = wk.every(d => d.classList.contains('is-picked'));
+            wk.forEach(d => d.classList.toggle('is-picked', !all)); refresh();
+        }
+    }, true);
+    go.addEventListener('click', async () => {
+        const sel = picked();
+        if (!sel.length) { mealNotify(T.none, 'error'); return; }
+        if (!confirm(T.confirm.replace('{n}', sel.length))) return;
+        const fd = new FormData();
+        fd.append('action', 'clear_days');
+        fd.append('dates', JSON.stringify(sel.map(d => d.dataset.d)));
+        go.disabled = true;
+        try {
+            const r = await pachaFetch(MEAL_API, { method: 'POST', body: fd });
+            const j = r && r.json ? await r.json() : r;
+            if (j && j.success === false) throw new Error(j.error || 'erreur');
+            sel.forEach(d => {
+                d.querySelectorAll('.meal-input').forEach(i => { i.value = ''; });
+                d.querySelectorAll('.meal-slot').forEach(s => { s.classList.remove('is-open'); refreshMealSlot(s, 'auto'); });
+            });
+            checkMealRedundancy();
+            mealNotify(T.done);
+            setMode(false);
+        } catch (e) {
+            console.error('Reset error', e);
+            mealNotify(MEAL_T('error_occured', 'Erreur'), 'error');
+            go.disabled = false;
+        }
+    });
+})();
 
 // ============================================================================
 // Actions des créneaux : détailler / regrouper, appliquer à tous, copier vers…
