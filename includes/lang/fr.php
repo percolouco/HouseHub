@@ -1203,6 +1203,7 @@ return [
     'meal_reset_done' => 'Jours réinitialisés',
     'meal_reset_all' => 'Tout sélectionner',
     'meal_copy_person' => 'Copier le repas de cette personne seulement',
+    'meal_paste_single_hint' => 'repas fusionné : le groupe entier ; repas détaillé : touchez la personne',
     'meal_paste_done' => 'Terminer',
     'meal_copy_empty' => 'Rien à copier : ce repas est vide',
     'meal_today' => 'Aujourd\'hui',

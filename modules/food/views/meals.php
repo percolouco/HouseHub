@@ -490,7 +490,13 @@ document.addEventListener('click', (e) => {
     if (mealCopyState) {
         if (e.target.closest('.meal-paste-banner')) return;
         e.preventDefault();
-        if (slot && slot !== mealCopyState.slot) pasteMealInto(slot);
+        const pers = e.target.closest('.meal-person');
+        if (slot) {
+            if (mealCopyState.single !== null && slot.classList.contains('is-split')) {
+                // repas copié d'une seule valeur : sur un créneau détaillé on touche la personne visée (même créneau possible)
+                if (pers && pers.querySelector('.js-meal-input') !== mealCopyState.srcInput) pasteMealInto(slot, pers);
+            } else if (slot !== mealCopyState.slot) pasteMealInto(slot);
+        }
         return;
     }
     if (!slot) return;
@@ -538,31 +544,48 @@ window.applyMealToAll = async function(source) {
 // Copie d'un créneau : repas identique pour tous -> collé sur tous les membres ; repas différents -> chaque personne reçoit son propre repas.
 // onlyP : copie depuis la ligne d'une personne -> seul son repas est collé, et uniquement sur elle.
 window.startMealCopy = function(slot, onlyP) {
-    const values = mealSlotInputs(slot).filter(i => onlyP === undefined || i.dataset.p === String(onlyP)).map(i => ({ p: i.dataset.p, v: i.value })).filter(x => x.v.trim() !== '');
+    const inputs = mealSlotInputs(slot);
+    const nonEmpty = inputs.filter(i => i.value.trim() !== '');
+    // Un seul repas à copier : celui de la personne choisie, ou celui du créneau s'il est identique pour tous (fusionné)
+    let single = null, srcInput = null;
+    if (onlyP !== undefined) { srcInput = inputs.find(i => i.dataset.p === String(onlyP)); single = srcInput ? srcInput.value : ''; }
+    else if (nonEmpty.length && new Set(inputs.map(i => i.value.trim())).size === 1) { single = nonEmpty[0].value; }
+    const values = single !== null ? (single.trim() ? [{ p: srcInput ? srcInput.dataset.p : nonEmpty[0].dataset.p, v: single }] : []) : nonEmpty.map(i => ({ p: i.dataset.p, v: i.value }));
     if (!values.length) { mealNotify(MEAL_T('meal_copy_empty', 'Rien à copier'), 'error'); return; }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 
-    mealCopyState = { slot, values };
-    const who = onlyP !== undefined ? ((slot.querySelector(`.js-meal-input[data-p="${onlyP}"]`).parentElement.querySelector('.meal-person-name') || {}).textContent || '') : '';
+    mealCopyState = { slot, values, single, srcInput };
+    const who = srcInput ? ((srcInput.parentElement.querySelector('.meal-person-name') || {}).textContent || '') : '';
     const names = [...new Set(values.map(x => x.v.trim()))];
     const summary = names[0] + (names.length > 1 ? ' (+' + (names.length - 1) + ')' : '');
     document.getElementById('mealPasteText').textContent =
-        `${MEAL_T('meal_copy_of', 'Copie de')} « ${summary} »${who ? ' — ' + who : ''} (${slot.dataset.label}) : ${MEAL_T('meal_paste_hint', 'touchez les repas où le coller')}`;
+        `${MEAL_T('meal_copy_of', 'Copie de')} « ${summary} »${who ? ' — ' + who : ''} (${slot.dataset.label}) : ${MEAL_T('meal_paste_hint', 'touchez les repas où le coller')}`
+        + (single !== null ? ' — ' + MEAL_T('meal_paste_single_hint', 'repas fusionné : le groupe entier ; repas détaillé : touchez la personne') : '');
     document.getElementById('mealPasteBanner').hidden = false;
-    document.getElementById('mealsBoard').classList.add('is-pasting');
+    const board = document.getElementById('mealsBoard');
+    board.classList.add('is-pasting');
+    board.classList.toggle('is-pasting-single', single !== null);
     slot.classList.add('is-copy-source');
 };
 
-window.pasteMealInto = async function(target) {
+window.pasteMealInto = async function(target, personEl) {
     const updates = [];
-    mealCopyState.values.forEach(({ p, v }) => {
-        const inp = target.querySelector(`.js-meal-input[data-p="${p}"]`);
-        if (!inp) return;
-        inp.value = v;
-        updates.push({ plan_date: inp.dataset.d, service: inp.dataset.s, person_id: p, meal_name: v });
-    });
+    if (mealCopyState.single !== null) {
+        const v = mealCopyState.single;
+        // créneau détaillé : uniquement la personne touchée ; créneau fusionné : tout le groupe
+        const inps = personEl ? [personEl.querySelector('.js-meal-input')] : mealSlotInputs(target);
+        inps.forEach(inp => { inp.value = v; updates.push({ plan_date: inp.dataset.d, service: inp.dataset.s, person_id: inp.dataset.p, meal_name: v }); });
+    } else {
+        mealCopyState.values.forEach(({ p, v }) => {
+            const inp = target.querySelector(`.js-meal-input[data-p="${p}"]`);
+            if (!inp) return;
+            inp.value = v;
+            updates.push({ plan_date: inp.dataset.d, service: inp.dataset.s, person_id: p, meal_name: v });
+        });
+    }
     refreshMealSlot(target, 'auto');
     target.classList.add('is-pasted');
+    if (personEl) { personEl.classList.add('is-pasted'); setTimeout(() => personEl.classList.remove('is-pasted'), 900); }
     checkMealRedundancy();
     await mealSaveBulk(updates);
 };
@@ -570,7 +593,7 @@ window.pasteMealInto = async function(target) {
 window.endMealCopy = function() {
     mealCopyState = null;
     document.getElementById('mealPasteBanner').hidden = true;
-    document.getElementById('mealsBoard').classList.remove('is-pasting');
+    document.getElementById('mealsBoard').classList.remove('is-pasting', 'is-pasting-single');
     document.querySelectorAll('.is-copy-source, .is-pasted').forEach(el => el.classList.remove('is-copy-source', 'is-pasted'));
 };
 

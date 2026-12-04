@@ -1203,6 +1203,7 @@ return [
     'meal_reset_done' => 'Dies reinicialitzats',
     'meal_reset_all' => 'Selecciona-ho tot',
     'meal_copy_person' => 'Copia només l\'àpat d\'aquesta persona',
+    'meal_paste_single_hint' => 'àpat fusionat: tot el grup; àpat detallat: toqueu la persona',
     'meal_paste_done' => 'Fet',
     'meal_copy_empty' => 'Res a copiar: aquest àpat és buit',
     'meal_today' => 'Avui',

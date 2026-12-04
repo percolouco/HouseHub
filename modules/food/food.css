@@ -1256,3 +1256,9 @@
 .is-resetting .meals-week-title { cursor: pointer; text-decoration: underline dotted; }
 .is-resetting .meal-day.is-picked { outline: 2px solid #d64545; background: color-mix(in srgb, #d64545 8%, var(--bg-panel)); }
 .is-resetting .meal-day.is-picked .meal-day-num { background: #d64545; color: #fff; }
+
+/* Copie d'un repas unique : sur un créneau détaillé, chaque personne devient une cible */
+.is-pasting-single .meal-slot.is-split .meal-person { pointer-events: auto; cursor: copy; border-radius: 8px; }
+.is-pasting-single .meal-slot.is-split .meal-person * { pointer-events: none; }
+.is-pasting-single .meal-slot.is-split .meal-person:hover { background: var(--bg-soft); }
+.is-pasting-single .meal-person.is-pasted { background: var(--alert-success-bg); }
