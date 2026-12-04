@@ -107,6 +107,9 @@ while ($row = $stmtMeals->fetch(PDO::FETCH_ASSOC)) {
                                                     <button type="button" class="meal-icon-btn js-apply-all" title="<?= tr('meal_apply_all') ?>" aria-label="<?= tr('meal_apply_all') ?>">
                                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M10 8l4 4-4 4M17 6v12M21 6v12"/></svg>
                                                     </button>
+                                                    <button type="button" class="meal-icon-btn js-copy-person" title="<?= tr('meal_copy_person') ?>" aria-label="<?= tr('meal_copy_person') ?>">
+                                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                                                    </button>
                                                 </div>
                                             <?php endforeach; ?>
                                         </div>
@@ -506,6 +509,8 @@ document.addEventListener('click', (e) => {
         if (wasCommon) slot.querySelector('.js-meal-input').focus();
     } else if (e.target.closest('.js-apply-all')) {
         applyMealToAll(e.target.closest('.meal-person').querySelector('.js-meal-input'));
+    } else if (e.target.closest('.js-copy-person')) {
+        startMealCopy(slot, e.target.closest('.meal-person').querySelector('.js-meal-input').dataset.p);
     } else if (e.target.closest('.js-copy-slot')) {
         startMealCopy(slot);
     }
@@ -530,16 +535,19 @@ window.applyMealToAll = async function(source) {
 };
 
 // « Copier vers… » : on mémorise le repas, puis on touche les repas de destination dans la page
-window.startMealCopy = function(slot) {
-    const values = mealSlotInputs(slot).map(i => ({ p: i.dataset.p, v: i.value })).filter(x => x.v.trim() !== '');
+// Copie d'un créneau : repas identique pour tous -> collé sur tous les membres ; repas différents -> chaque personne reçoit son propre repas.
+// onlyP : copie depuis la ligne d'une personne -> seul son repas est collé, et uniquement sur elle.
+window.startMealCopy = function(slot, onlyP) {
+    const values = mealSlotInputs(slot).filter(i => onlyP === undefined || i.dataset.p === String(onlyP)).map(i => ({ p: i.dataset.p, v: i.value })).filter(x => x.v.trim() !== '');
     if (!values.length) { mealNotify(MEAL_T('meal_copy_empty', 'Rien à copier'), 'error'); return; }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 
     mealCopyState = { slot, values };
+    const who = onlyP !== undefined ? ((slot.querySelector(`.js-meal-input[data-p="${onlyP}"]`).parentElement.querySelector('.meal-person-name') || {}).textContent || '') : '';
     const names = [...new Set(values.map(x => x.v.trim()))];
     const summary = names[0] + (names.length > 1 ? ' (+' + (names.length - 1) + ')' : '');
     document.getElementById('mealPasteText').textContent =
-        `${MEAL_T('meal_copy_of', 'Copie de')} « ${summary} » (${slot.dataset.label}) : ${MEAL_T('meal_paste_hint', 'touchez les repas où le coller')}`;
+        `${MEAL_T('meal_copy_of', 'Copie de')} « ${summary} »${who ? ' — ' + who : ''} (${slot.dataset.label}) : ${MEAL_T('meal_paste_hint', 'touchez les repas où le coller')}`;
     document.getElementById('mealPasteBanner').hidden = false;
     document.getElementById('mealsBoard').classList.add('is-pasting');
     slot.classList.add('is-copy-source');

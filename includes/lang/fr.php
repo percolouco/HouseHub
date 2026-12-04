@@ -1202,6 +1202,7 @@ return [
     'meal_reset_confirm' => 'Vider les repas de {n} jour(s) ? Cette action est définitive.',
     'meal_reset_done' => 'Jours réinitialisés',
     'meal_reset_all' => 'Tout sélectionner',
+    'meal_copy_person' => 'Copier le repas de cette personne seulement',
     'meal_paste_done' => 'Terminer',
     'meal_copy_empty' => 'Rien à copier : ce repas est vide',
     'meal_today' => 'Aujourd\'hui',

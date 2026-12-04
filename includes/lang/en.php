@@ -1205,6 +1205,7 @@ return [
     'meal_reset_confirm' => 'Clear the meals of {n} day(s)? This cannot be undone.',
     'meal_reset_done' => 'Days reset',
     'meal_reset_all' => 'Select all',
+    'meal_copy_person' => 'Copy this person\'s meal only',
     'meal_paste_done' => 'Done',
     'meal_copy_empty' => 'Nothing to copy: this meal is empty',
     'meal_today' => 'Today',
