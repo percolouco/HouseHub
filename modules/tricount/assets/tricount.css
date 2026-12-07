@@ -29,3 +29,10 @@
   .pf-toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;transform:translateY(-160%)}
   .pf-toast.is-visible{transform:none}
 }
+
+.tc-h{margin:0 0 6px;font-size:1rem}
+.tc-grid{display:grid;grid-template-columns:1fr;gap:0 16px;align-items:start}
+.tc-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 16px}
+@media(min-width:900px){
+  .tc-grid{grid-template-columns:minmax(340px,5fr) 7fr}
+}

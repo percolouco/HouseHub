@@ -31,7 +31,7 @@
     cur = null; cur_id = 0;
     const { groups } = await api('list');
     root.innerHTML = `<div class="tc-bar"><button class="btn btn-primary" id="tc-new">+ ${esc(T.tc_new_group)}</button></div>` +
-      (groups.length ? groups.map(g => `<div class="tc-card tc-group" data-id="${g.id}"><div><strong>${esc(g.name)}</strong><div class="tc-muted">${g.nb_members} ${esc(T.tc_members)}</div></div><div class="tc-amt">${eur(+g.spent_cents)}</div></div>`).join('')
+      (groups.length ? '<div class="tc-groups">' + groups.map(g => `<div class="tc-card tc-group" data-id="${g.id}"><div><strong>${esc(g.name)}</strong><div class="tc-muted">${g.nb_members} ${esc(T.tc_members)}</div></div><div class="tc-amt">${eur(+g.spent_cents)}</div></div>`).join('') + '</div>'
         : `<p class="tc-muted">${esc(T.tc_none)}</p>`);
     document.getElementById('tc-new').onclick = newGroup;
     root.querySelectorAll('.tc-group').forEach(el => el.onclick = () => openGroup(+el.dataset.id));
@@ -59,14 +59,15 @@
     const g = cur.group, B = cur.balances;
     const balances = cur.members.map(m => { const v = B[m.id] || 0; return `<div class="tc-row"><span>${esc(m.name)}</span><span class="tc-amt ${v > 0 ? 'tc-pos' : v < 0 ? 'tc-neg' : ''}">${v > 0 ? '+' : ''}${eur(v)}</span></div>`; }).join('');
     const moves = cur.moves.length ? cur.moves.map((m, i) => `<div class="tc-row"><span>${esc(nm(+m.from))} → ${esc(nm(+m.to))}</span><span><span class="tc-amt">${eur(m.cents)}</span> <button class="btn btn-secondary btn-sm" data-mv="${i}">${esc(T.tc_mark_paid)}</button></span></div>`).join('') : `<p class="tc-muted">${esc(T.tc_all_even)}</p>`;
-    const exps = cur.expenses.length ? cur.expenses.map(e => `<div class="tc-row" data-e="${e.id}" style="cursor:pointer"><div><strong>${e.is_transfer ? '↪ ' + esc(T.tc_refund) + ' — ' : ''}${esc(e.title)}</strong><div class="tc-muted">${esc(e.spent_on)} · ${esc(T.tc_paid_by)} ${esc(nm(e.paid_by))} · ${esc(e.shares.map(nm).join(', '))}</div></div><span class="tc-amt">${eur(e.amount_cents)}</span></div>`).join('') : `<p class="tc-muted">${esc(T.tc_no_expense)}</p>`;
+    const exps = cur.expenses.length ? cur.expenses.map(e => `<div class="tc-row" data-e="${e.id}" style="cursor:pointer"><div><strong>${e.is_transfer ? '↪ ' + esc(T.tc_refund) + ' — ' : ''}${esc(e.title)}</strong><div class="tc-muted">${esc(e.spent_on.split('-').reverse().join('/'))} · ${esc(T.tc_paid_by)} ${esc(nm(e.paid_by))} · ${esc(e.shares.map(nm).join(', '))}</div></div><span class="tc-amt">${eur(e.amount_cents)}</span></div>`).join('') : `<p class="tc-muted">${esc(T.tc_no_expense)}</p>`;
     root.innerHTML = `<div class="tc-bar"><button class="btn btn-secondary btn-sm" id="tc-back">← ${esc(T.tc_back)}</button><h2 style="margin:0;font-size:1.1rem;flex:1">${esc(g.name)}</h2>
       <button class="btn btn-secondary btn-sm" id="tc-ren">✏️</button><button class="btn btn-danger btn-sm" id="tc-del">🗑️</button><button class="btn btn-primary" id="tc-add">+ ${esc(T.tc_add_expense)}</button></div>
+      <div class="tc-grid"><div class="tc-col">
       <div class="tc-card"><div class="tc-chips">${cur.members.map(m => `<span class="tc-chip">${esc(m.name)}<button data-md="${m.id}" aria-label="${esc(T.tc_delete)}">×</button></span>`).join('')}<button class="btn btn-secondary btn-sm" id="tc-am">+ ${esc(T.tc_add_member)}</button></div>
         <p class="tc-muted" style="margin:10px 0 0">${esc(T.tc_spent)} : <strong>${eur(cur.spent_cents)}</strong></p></div>
-      <div class="tc-card"><h3 style="margin:0 0 6px;font-size:1rem">${esc(T.tc_settle)}</h3>${moves}</div>
-      <div class="tc-card"><h3 style="margin:0 0 6px;font-size:1rem">${esc(T.tc_balances)}</h3>${balances}</div>
-      <div class="tc-card"><h3 style="margin:0 0 6px;font-size:1rem">${esc(T.tc_expenses)}</h3>${exps}</div>
+      <div class="tc-card"><h3 class="tc-h">${esc(T.tc_settle)}</h3>${moves}</div>
+      <div class="tc-card"><h3 class="tc-h">${esc(T.tc_balances)}</h3>${balances}</div>
+      </div><div class="tc-col"><div class="tc-card"><h3 class="tc-h">${esc(T.tc_expenses)}</h3>${exps}</div></div></div>
       <button class="btn btn-primary tc-fab" id="tc-fab">+</button>`;
     const $ = id => document.getElementById(id);
     $('tc-back').onclick = showList;
