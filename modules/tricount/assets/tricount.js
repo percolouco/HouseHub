@@ -38,8 +38,8 @@
   }
 
   function newGroup() {
-    openModal(T.tc_new_group, `<div class="tc-form"><label>${esc(T.tc_group_name)}</label><input class="form-control" id="tc-g-name" maxlength="120">
-      <label>${esc(T.tc_members)}</label><input class="form-control" id="tc-g-members" placeholder="${esc(T.tc_members_hint)}">
+    openModal(T.tc_new_group, `<div class="tc-form"><label>${esc(T.tc_group_name)}</label><input class="pf-input" id="tc-g-name" maxlength="120">
+      <label>${esc(T.tc_members)}</label><input class="pf-input" id="tc-g-members" placeholder="${esc(T.tc_members_hint)}">
       <div class="tc-actions"><button class="btn btn-secondary" id="tc-x">${esc(T.tc_cancel)}</button><button class="btn btn-primary" id="tc-ok">${esc(T.tc_create)}</button></div></div>`);
     document.getElementById('tc-x').onclick = closeModal;
     document.getElementById('tc-ok').onclick = async () => {
@@ -81,11 +81,11 @@
     const opts = cur.members.map(m => `<option value="${m.id}" ${m.id === e.paid_by ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
     const checks = cur.members.map(m => `<label><input type="${e.is_transfer ? 'radio' : 'checkbox'}" name="tc-sh" value="${m.id}" ${e.shares.includes(m.id) ? 'checked' : ''}> ${esc(m.name)}</label>`).join('');
     openModal(e.is_transfer ? T.tc_refund : T.tc_add_expense, `<div class="tc-form">
-      <label>${esc(T.tc_title)}</label><input class="form-control" id="tc-e-title" maxlength="160" value="${esc(e.title)}">
-      <label>${esc(T.tc_amount)} (€)</label><input class="form-control" id="tc-e-amt" inputmode="decimal" value="${e.amount_cents ? (e.amount_cents / 100).toFixed(2) : ''}">
-      <label>${esc(T.tc_paid_by)}</label><select class="form-control" id="tc-e-paid">${opts}</select>
+      <label>${esc(T.tc_title)}</label><input class="pf-input" id="tc-e-title" maxlength="160" value="${esc(e.title)}">
+      <label>${esc(T.tc_amount)} (€)</label><input class="pf-input" id="tc-e-amt" inputmode="decimal" value="${e.amount_cents ? (e.amount_cents / 100).toFixed(2) : ''}">
+      <label>${esc(T.tc_paid_by)}</label><select class="pf-input" id="tc-e-paid">${opts}</select>
       <label>${esc(e.is_transfer ? T.tc_to : T.tc_for)}</label><div class="tc-checks">${checks}</div>
-      <label>${esc(T.tc_date)}</label><input type="date" class="form-control" id="tc-e-date" value="${esc(e.spent_on)}">
+      <label>${esc(T.tc_date)}</label><input type="date" class="pf-input" id="tc-e-date" value="${esc(e.spent_on)}">
       <div class="tc-actions">${isNew ? '' : `<button class="btn btn-danger" id="tc-e-del">${esc(T.tc_delete)}</button>`}<button class="btn btn-secondary" id="tc-x">${esc(T.tc_cancel)}</button><button class="btn btn-primary" id="tc-ok">${esc(T.tc_save)}</button></div></div>`);
     document.getElementById('tc-x').onclick = closeModal;
     const del = document.getElementById('tc-e-del');
