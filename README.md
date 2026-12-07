@@ -125,6 +125,9 @@ Module de gestion de fichiers d'impression 3D entièrement intégré à HouseHub
 
 ## ✅ Todo — Rappels Discord
 
+- **Sous-tâches** : dans une tâche, lien discret « + sous-tâche » (au survol) ; titre seulement, cochables, **aucun rappel**. Sans sous-tâche, rien ne change
+- **Cloche de rappel** : à côté de l'heure, 🔔 en surbrillance = rappel activé (par défaut, heure obligatoire), normale = désactivé (heure facultative, aucun rappel envoyé)
+
 Le module Todo supporte des rappels quotidiens via un **webhook Discord** :
 
 1. Aller sur `/todo.php` → ⚙️ → coller l'URL du webhook Discord
@@ -245,6 +248,7 @@ Module de dépenses partagées « tout-venant » (en plus du Tricount familial d
 
 | Version | Changements                                                                                                               |
 | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| v3.3.0  | Todo : sous-tâches (sans rappel), cloche pour activer/désactiver le rappel |
 | v3.2.0  | Module Tricount : groupes de dépenses partagées, soldes, remboursements simplifiés |
 | v3.1.0  | Voyages : audit et correctifs (recherche de lieu avec secours, notes conservées, réordonnancement par position), dépenses générales, « payé » en un clic, budget par catégorie, compte à rebours, points à vérifier, résumé jour par jour, checklist, duplication, export .ics ; Menu de la semaine : refonte mobile en cartes par jour |
 | v3.0.0  | Vue « apps » mobile (Paramètres › Affichage mobile) : accueil en icônes façon smartphone, bouton Accueil flottant, apps réorganisables par glisser-déposer |
