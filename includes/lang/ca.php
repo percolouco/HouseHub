@@ -1546,4 +1546,10 @@ return [
     'tc_all' => 'All',
     'tc_mark_paid' => 'Repay',
     'tc_error' => 'Something went wrong',
+    'tc_required' => 'required fields',
+    'tc_err_title' => 'Enter a title for the expense.',
+    'tc_err_amount' => 'Enter an amount greater than 0.',
+    'tc_err_shares' => 'Pick at least one person.',
+    'tc_err_date' => 'Enter a date.',
+    'tc_err_gname' => 'Enter a name for the tricount.',
 ];

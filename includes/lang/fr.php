@@ -1551,4 +1551,10 @@ return [
     'tc_all' => 'Tous',
     'tc_mark_paid' => 'Rembourser',
     'tc_error' => 'Une erreur est survenue',
+    'tc_required' => 'champs obligatoires',
+    'tc_err_title' => 'Indique un titre pour la dépense.',
+    'tc_err_amount' => 'Indique un montant supérieur à 0.',
+    'tc_err_shares' => 'Choisis au moins une personne concernée.',
+    'tc_err_date' => 'Indique une date.',
+    'tc_err_gname' => 'Indique un nom pour le tricount.',
 ];

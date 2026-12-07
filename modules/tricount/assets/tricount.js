@@ -6,7 +6,7 @@
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
   let cur = null; // groupe ouvert (données complètes)
 
-  function toast(m, bad) { const d = document.createElement('div'); d.className = 'toast ' + (bad ? 'error' : 'success'); d.textContent = m; document.getElementById('toasts').appendChild(d); setTimeout(() => d.remove(), 3500); }
+  function toast(m, bad) { if (typeof showToast === 'function') showToast(esc(m), bad ? 'error' : 'success'); }
   async function api(action, data) {
     const opt = {};
     let url = '/modules/tricount/api.php?action=' + action;
@@ -38,11 +38,15 @@
   }
 
   function newGroup() {
-    openModal(T.tc_new_group, `<div class="tc-form"><label>${esc(T.tc_group_name)}</label><input class="pf-input" id="tc-g-name" maxlength="120">
-      <label>${esc(T.tc_members)}</label><input class="pf-input" id="tc-g-members" placeholder="${esc(T.tc_members_hint)}">
+    openModal(T.tc_new_group, `<div class="tc-form"><label>${esc(T.tc_group_name)} <span class="tc-req">*</span></label><input class="pf-input" id="tc-g-name" maxlength="120">
+      <label>${esc(T.tc_members)} <span class="tc-req">*</span></label><input class="pf-input" id="tc-g-members" placeholder="${esc(T.tc_members_hint)}">
+      <p class="tc-muted tc-reqnote"><span class="tc-req">*</span> ${esc(T.tc_required)}</p>
       <div class="tc-actions"><button class="btn btn-secondary" id="tc-x">${esc(T.tc_cancel)}</button><button class="btn btn-primary" id="tc-ok">${esc(T.tc_create)}</button></div></div>`);
     document.getElementById('tc-x').onclick = closeModal;
     document.getElementById('tc-ok').onclick = async () => {
+      const nameOk = document.getElementById('tc-g-name').value.trim(), nb = document.getElementById('tc-g-members').value.split(',').filter(x => x.trim()).length;
+      if (!nameOk) { document.getElementById('tc-g-name').classList.add('tc-invalid'); toast(T.tc_err_gname, true); return; }
+      if (nb < 2) { document.getElementById('tc-g-members').classList.add('tc-invalid'); toast(T.tc_members_hint, true); return; }
       const r = await api('group_create', { name: document.getElementById('tc-g-name').value, members: document.getElementById('tc-g-members').value });
       closeModal(); openGroup(r.id);
     };
@@ -81,17 +85,22 @@
     const opts = cur.members.map(m => `<option value="${m.id}" ${m.id === e.paid_by ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
     const checks = cur.members.map(m => `<label><input type="${e.is_transfer ? 'radio' : 'checkbox'}" name="tc-sh" value="${m.id}" ${e.shares.includes(m.id) ? 'checked' : ''}> ${esc(m.name)}</label>`).join('');
     openModal(e.is_transfer ? T.tc_refund : T.tc_add_expense, `<div class="tc-form">
-      <label>${esc(T.tc_title)}</label><input class="pf-input" id="tc-e-title" maxlength="160" value="${esc(e.title)}">
-      <label>${esc(T.tc_amount)} (€)</label><input class="pf-input" id="tc-e-amt" inputmode="decimal" value="${e.amount_cents ? (e.amount_cents / 100).toFixed(2) : ''}">
-      <label>${esc(T.tc_paid_by)}</label><select class="pf-input" id="tc-e-paid">${opts}</select>
-      <label>${esc(e.is_transfer ? T.tc_to : T.tc_for)}</label><div class="tc-checks">${checks}</div>
-      <label>${esc(T.tc_date)}</label><input type="date" class="pf-input" id="tc-e-date" value="${esc(e.spent_on)}">
+      <label>${esc(T.tc_title)} <span class="tc-req">*</span></label><input class="pf-input" id="tc-e-title" maxlength="160" value="${esc(e.title)}">
+      <label>${esc(T.tc_amount)} (€) <span class="tc-req">*</span></label><input class="pf-input" id="tc-e-amt" inputmode="decimal" value="${e.amount_cents ? (e.amount_cents / 100).toFixed(2) : ''}">
+      <label>${esc(T.tc_paid_by)} <span class="tc-req">*</span></label><select class="pf-input" id="tc-e-paid">${opts}</select>
+      <label>${esc(e.is_transfer ? T.tc_to : T.tc_for)} <span class="tc-req">*</span></label><div class="tc-checks">${checks}</div>
+      <label>${esc(T.tc_date)} <span class="tc-req">*</span></label><input type="date" class="pf-input" id="tc-e-date" value="${esc(e.spent_on)}">
+      <p class="tc-muted tc-reqnote"><span class="tc-req">*</span> ${esc(T.tc_required)}</p>
       <div class="tc-actions">${isNew ? '' : `<button class="btn btn-danger" id="tc-e-del">${esc(T.tc_delete)}</button>`}<button class="btn btn-secondary" id="tc-x">${esc(T.tc_cancel)}</button><button class="btn btn-primary" id="tc-ok">${esc(T.tc_save)}</button></div></div>`);
     document.getElementById('tc-x').onclick = closeModal;
     const del = document.getElementById('tc-e-del');
     if (del) del.onclick = async () => { if (confirm(T.tc_confirm_delete)) { await api('expense_delete', { group_id: cur.group.id, id: e.id }); closeModal(); openGroup(cur.group.id); } };
     document.getElementById('tc-ok').onclick = async () => {
       const shares = [...document.querySelectorAll('input[name=tc-sh]:checked')].map(i => i.value);
+      const fields = [['tc-e-title', !document.getElementById('tc-e-title').value.trim(), T.tc_err_title], ['tc-e-amt', !(parseFloat(document.getElementById('tc-e-amt').value.replace(',', '.')) > 0), T.tc_err_amount], [null, !shares.length, T.tc_err_shares], ['tc-e-date', !document.getElementById('tc-e-date').value, T.tc_err_date]];
+      document.querySelectorAll('.tc-invalid').forEach(x => x.classList.remove('tc-invalid'));
+      const bad = fields.filter(f => f[1]);
+      if (bad.length) { bad.forEach(f => { const x = f[0] && document.getElementById(f[0]); if (x) x.classList.add('tc-invalid'); }); toast(bad[0][2], true); const f0 = bad[0][0] && document.getElementById(bad[0][0]); if (f0) f0.focus(); return; }
       const d = { group_id: cur.group.id, title: document.getElementById('tc-e-title').value, amount: document.getElementById('tc-e-amt').value, paid_by: document.getElementById('tc-e-paid').value, spent_on: document.getElementById('tc-e-date').value, shares };
       if (e.is_transfer) d.is_transfer = 1; if (!isNew || prefill) { if (!prefill) d.id = e.id; }
       await api('expense_save', d); closeModal(); openGroup(cur.group.id);

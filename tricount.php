@@ -7,7 +7,7 @@ $pageTitle  = tr('tc_page_title');
 $activePage = 'tricount';
 require __DIR__ . '/header.php';
 $h = fn(string $k) => htmlspecialchars(tr($k), ENT_QUOTES);
-$keys = ['tc_new_group','tc_group_name','tc_members_hint','tc_create','tc_none','tc_members','tc_spent','tc_back','tc_add_expense','tc_expenses','tc_balances','tc_settle','tc_all_even','tc_owes','tc_to','tc_paid_by','tc_for','tc_title','tc_amount','tc_date','tc_save','tc_cancel','tc_delete','tc_confirm_delete','tc_refund','tc_add_member','tc_no_expense','tc_is_owed','tc_owes_short','tc_even','tc_paid','tc_rename','tc_confirm_group','tc_all','tc_mark_paid','tc_error'];
+$keys = ['tc_new_group','tc_group_name','tc_members_hint','tc_create','tc_none','tc_members','tc_spent','tc_back','tc_add_expense','tc_expenses','tc_balances','tc_settle','tc_all_even','tc_owes','tc_to','tc_paid_by','tc_for','tc_title','tc_amount','tc_date','tc_save','tc_cancel','tc_delete','tc_confirm_delete','tc_refund','tc_add_member','tc_no_expense','tc_is_owed','tc_owes_short','tc_even','tc_paid','tc_rename','tc_confirm_group','tc_all','tc_mark_paid','tc_error','tc_required','tc_err_title','tc_err_amount','tc_err_shares','tc_err_date','tc_err_gname'];
 $I = []; foreach ($keys as $k) $I[$k] = tr($k);
 ?>
 <link rel="stylesheet" href="<?= $hhAsset('/modules/tricount/assets/tricount.css') ?>">
