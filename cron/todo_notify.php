@@ -56,6 +56,9 @@ foreach ($families as $family_id) {
 
     if (!$pdo->query("SHOW TABLES LIKE 'pf_todos'")->fetchColumn()) continue;
 
+    require_once dirname(__DIR__) . '/includes/todo_schema.php';
+    try { todoEnsureSchema($pdo); } catch (Exception $e) { continue; }
+
     $ws = $pdo->prepare("SELECT content FROM pf_notes WHERE note_type='todo_settings' AND reference_id='webhook_discord'");
     $ws->execute();
     $webhook = $ws->fetchColumn();
@@ -71,6 +74,8 @@ foreach ($families as $family_id) {
         WHERE t.due_time IS NOT NULL
           AND TIME_FORMAT(t.due_time, '%H:%i') = ?
           AND t.done = 0
+          AND t.remind = 1
+          AND t.parent_id IS NULL
     ");
     $stmt->execute([$now]);
 

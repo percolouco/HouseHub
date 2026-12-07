@@ -30,6 +30,7 @@ let lists=[];
 let editTodoId=null;
 let editListId=null;
 let selectedPriority='none';
+let selectedRemind=true;
 let selectedColor='#3b82f6';
 let selectedIcon='📋';
 
@@ -134,7 +135,11 @@ function todoItemHtml(t){
   const checkClass='todo-check'+(isDone?' checked':'');
   const itemClass='todo-item'+(isDone?' done':'');
   const dueCls=isOverdue(t.due_date)&&!isDone?' overdue':isToday(t.due_date)&&!isDone?' today':'';
-  const dueLabel=t.due_time?('🔔 '+fmtTime(t.due_time)):null;
+  const remindOn=t.remind===undefined||parseInt(t.remind)===1;
+  const dueLabel=t.due_time?((remindOn?'🔔 ':'🔕 ')+fmtTime(t.due_time)):null;
+  const subs=t.subs||[];
+  const subsDone=subs.filter(s=>parseInt(s.done)).length;
+  const subCount=subs.length?`<span class="todo-sub-count" title="Sous-tâches terminées">☑ ${subsDone}/${subs.length}</span>`:'';
   const priBadge=t.priority&&t.priority!=='none'?
     `<span class="todo-priority-badge pri-${t.priority}">${t.priority==='high'?'Urgent':t.priority==='medium'?'Normal':'Bas'}</span>`:'';
   const listBadge=t.list_name?
@@ -145,15 +150,69 @@ function todoItemHtml(t){
       <div class="todo-title">${escHtml(t.title)}</div>
       ${t.notes?`<div class="todo-notes-preview">${escHtml(t.notes)}</div>`:''}
       <div class="todo-meta">
-        ${dueLabel?`<span class="todo-due">${escHtml(dueLabel)}</span>`:''}
-        ${priBadge}${listBadge}
+        ${dueLabel?`<span class="todo-due${remindOn?'':' off'}">${escHtml(dueLabel)}</span>`:''}
+        ${priBadge}${listBadge}${subCount}
       </div>
     </div>
     <div class="todo-item-actions">
       <button class="btn btn-ghost btn-icon" onclick="openEditTodo(${t.id})" title="Modifier">✏️</button>
       <button class="btn btn-ghost btn-icon" onclick="deleteTodo(event,${t.id})" title="Supprimer">🗑️</button>
     </div>
+    ${subsBlockHtml(t,subs,isDone)}
   </div>`;
+}
+
+// ─── Sous-tâches (discrètes : liste compacte + lien « sous-tâche » au survol) ──
+function subsBlockHtml(t,subs,isDone){
+  if(isDone&&!subs.length)return '';
+  const rows=subs.map(s=>{
+    const d=parseInt(s.done);
+    return `<div class="todo-sub${d?' done':''}" data-sub="${s.id}">
+      <span class="todo-sub-check${d?' checked':''}" onclick="toggleSub(event,${s.id},${d?0:1})" role="checkbox" aria-checked="${d?'true':'false'}"></span>
+      <span class="todo-sub-title" onclick="editSub(event,${s.id})" title="Modifier">${escHtml(s.title)}</span>
+      <button class="todo-sub-del" onclick="deleteSub(event,${s.id})" title="Supprimer la sous-tâche" aria-label="Supprimer la sous-tâche">×</button>
+    </div>`;
+  }).join('');
+  const add=(!isDone&&currentFilter!=='done')?`<div class="todo-sub-add" data-parent="${t.id}"><button type="button" class="todo-sub-add-btn" onclick="startAddSub(event,${t.id})">+ sous-tâche</button></div>`:'';
+  return (rows||add)?`<div class="todo-subs">${rows}${add}</div>`:'';
+}
+function startAddSub(e,parentId){
+  e.stopPropagation();
+  const box=document.querySelector(`.todo-sub-add[data-parent="${parentId}"]`);
+  if(!box)return;
+  box.innerHTML=`<input type="text" class="todo-sub-input" maxlength="500" placeholder="Sous-tâche… (Entrée pour ajouter)" enterkeyhint="done">`;
+  const inp=box.querySelector('input');
+  inp.focus();
+  let busy=false;
+  inp.addEventListener('keydown',async ev=>{
+    if(ev.key==='Escape'){loadTodos();return;}
+    if(ev.key!=='Enter')return;
+    ev.preventDefault();
+    const title=inp.value.trim();
+    if(!title||busy)return;
+    busy=true;
+    try{
+      await api('todos','POST',{title,parent_id:parentId});
+      await loadTodos();
+      startAddSub({stopPropagation(){}},parentId); // enchaîner plusieurs sous-tâches
+    }catch(err){toast(err.message,'error');busy=false;}
+  });
+  inp.addEventListener('blur',()=>{if(!inp.value.trim())setTimeout(()=>{if(document.body.contains(box)&&box.querySelector('input'))loadTodos();},150);});
+}
+async function toggleSub(e,id,done){
+  e.stopPropagation();
+  try{await api('todos','PUT',{done:done===1},'&id='+id);loadTodos();}catch(err){toast(err.message,'error');}
+}
+async function editSub(e,id){
+  e.stopPropagation();
+  const el=e.currentTarget;const cur=el.textContent;
+  const v=prompt('Modifier la sous-tâche',cur);
+  if(v===null||!v.trim()||v.trim()===cur)return;
+  try{await api('todos','PUT',{title:v.trim()},'&id='+id);loadTodos();}catch(err){toast(err.message,'error');}
+}
+async function deleteSub(e,id){
+  e.stopPropagation();
+  try{await api('todos','DELETE',null,'&id='+id);loadTodos();}catch(err){toast(err.message,'error');}
 }
 
 async function toggleDone(e,id,done){
@@ -183,6 +242,7 @@ function openAddTodo(){
   document.getElementById('todo-form-title').value='';
   document.getElementById('todo-form-notes').value='';
   document.getElementById('todo-form-time').value='';
+  setRemind(true);
   document.getElementById('todo-delete-btn').style.display='none';
   const sel=document.getElementById('todo-form-list');
   sel.innerHTML='<option value="">— Aucune —</option>'+lists.map(l=>`<option value="${l.id}">${escHtml(l.icon)} ${escHtml(l.name)}</option>`).join('');
@@ -202,6 +262,7 @@ async function openEditTodo(id){
     document.getElementById('todo-form-title').value=t.title;
     document.getElementById('todo-form-notes').value=t.notes||'';
     document.getElementById('todo-form-time').value=t.due_time?t.due_time.slice(0,5):'';
+    setRemind(t.remind===undefined||parseInt(t.remind)===1);
     document.getElementById('todo-delete-btn').style.display='';
     const sel=document.getElementById('todo-form-list');
     sel.innerHTML='<option value="">— Aucune —</option>'+lists.map(l=>`<option value="${l.id}">${escHtml(l.icon)} ${escHtml(l.name)}</option>`).join('');
@@ -209,6 +270,20 @@ async function openEditTodo(id){
     setPriority(t.priority||'none');
     openModal('todo-modal');
   }catch(e){toast(e.message,'error');}
+}
+
+function setRemind(on){
+  selectedRemind=!!on;
+  const b=document.getElementById('todo-remind-btn');
+  if(b){
+    b.classList.toggle('on',selectedRemind);
+    b.setAttribute('aria-pressed',selectedRemind?'true':'false');
+    b.title=selectedRemind?'Rappel activé (cliquer pour désactiver)':'Rappel désactivé (cliquer pour activer)';
+  }
+  const star=document.getElementById('todo-time-star');
+  if(star)star.style.display=selectedRemind?'':'none';
+  const t=document.getElementById('todo-form-time');
+  if(t)t.required=selectedRemind;
 }
 
 function setPriority(p){
@@ -223,11 +298,12 @@ async function saveTodo(){
   const title=document.getElementById('todo-form-title').value.trim();
   if(!title){toast('Titre requis','error');return;}
   const time=document.getElementById('todo-form-time').value;
-  if(!time){toast('Heure de rappel requise','error');return;}
+  if(selectedRemind&&!time){toast('Heure de rappel requise (ou désactive la cloche)','error');document.getElementById('todo-form-time').focus();return;}
   const data={
     title,
     notes:document.getElementById('todo-form-notes').value||null,
-    due_time:time,
+    due_time:time||null,
+    remind:selectedRemind,
     list_id:document.getElementById('todo-form-list').value||null,
     priority:selectedPriority
   };

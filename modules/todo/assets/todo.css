@@ -574,3 +574,31 @@ textarea.form-control {
   border-color: var(--border-light);
   color: var(--text-main);
 }
+
+/* ── Sous-tâches (discrètes) ─────────────────────────────────────────────── */
+.todo-item{flex-wrap:wrap}
+.todo-subs{flex:0 0 100%;margin:6px 0 0 38px;padding-left:10px;border-left:2px solid var(--border-light)}
+.todo-sub{display:flex;align-items:center;gap:8px;padding:2px 0;font-size:.85rem;color:var(--text-main)}
+.todo-sub.done .todo-sub-title{text-decoration:line-through;color:var(--text-muted)}
+.todo-sub-check{width:14px;height:14px;border:1.5px solid var(--text-muted);border-radius:50%;cursor:pointer;flex:0 0 14px;position:relative}
+.todo-sub-check.checked{background:var(--primary);border-color:var(--primary)}
+.todo-sub-check.checked::after{content:'';position:absolute;left:3.5px;top:1px;width:3px;height:6px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.todo-sub-title{flex:1;min-width:0;overflow-wrap:anywhere;cursor:text}
+.todo-sub-del{border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:1rem;line-height:1;padding:0 4px;opacity:0}
+.todo-sub:hover .todo-sub-del,.todo-sub-del:focus{opacity:.8}
+.todo-sub-add{padding:2px 0}
+.todo-sub-add-btn{border:none;background:none;color:var(--text-muted);font:inherit;font-size:.78rem;cursor:pointer;padding:2px 0;opacity:0;transition:opacity .15s}
+.todo-item:hover .todo-sub-add-btn,.todo-sub-add-btn:focus{opacity:.9}
+.todo-sub-add-btn:hover{color:var(--primary)}
+.todo-sub-input{width:100%;border:none;border-bottom:1px solid var(--border-light);background:transparent;color:var(--text-main);font:inherit;font-size:.85rem;padding:3px 0;outline:none}
+.todo-sub-input:focus{border-bottom-color:var(--primary)}
+.todo-sub-count{font-size:.75rem;color:var(--text-muted)}
+@media(hover:none){.todo-sub-del{opacity:.6}.todo-sub-add-btn{opacity:.7}}
+/* ── Cloche de rappel ────────────────────────────────────────────────────── */
+.todo-time-row{display:flex;gap:8px;align-items:center}
+.todo-time-row .form-control{flex:1;min-width:0}
+.todo-bell{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border-light);background:var(--bg-page);color:var(--text-muted);cursor:pointer;opacity:.65;transition:all .15s}
+.todo-bell:hover{opacity:1}
+.todo-bell.on{color:#d97706;background:color-mix(in srgb,#f59e0b 18%,transparent);border-color:#f59e0b;opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,#f59e0b 18%,transparent)}
+#todo-time-star{color:#dc2626}
+.todo-due.off{opacity:.55}

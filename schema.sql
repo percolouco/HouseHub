@@ -376,7 +376,10 @@ CREATE TABLE IF NOT EXISTS pf_todos (
   done_at    DATETIME DEFAULT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (list_id) REFERENCES pf_todo_lists(id) ON DELETE SET NULL
+  remind     TINYINT(1) NOT NULL DEFAULT 1,
+  parent_id  INT DEFAULT NULL,
+  FOREIGN KEY (list_id) REFERENCES pf_todo_lists(id) ON DELETE SET NULL,
+  FOREIGN KEY (parent_id) REFERENCES pf_todos(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ─── Module Liste (Courses partagées) ─────────────────────────────────────────

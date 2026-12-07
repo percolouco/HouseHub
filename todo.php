@@ -67,8 +67,13 @@ require __DIR__ . '/header.php';
 
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Heure de rappel *</label>
-          <input type="time" id="todo-form-time" class="form-control" required>
+          <label class="form-label">Heure de rappel <span id="todo-time-star">*</span></label>
+          <div class="todo-time-row">
+            <input type="time" id="todo-form-time" class="form-control" required>
+            <button type="button" id="todo-remind-btn" class="todo-bell on" onclick="setRemind(!selectedRemind)" aria-pressed="true" title="Rappel activé (cliquer pour désactiver)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+            </button>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label">Liste</label>
