@@ -587,7 +587,7 @@ textarea.form-control {
 .todo-sub-del{border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:1rem;line-height:1;padding:0 4px;opacity:0}
 .todo-sub:hover .todo-sub-del,.todo-sub-del:focus{opacity:.8}
 .todo-sub-add{padding:2px 0}
-.todo-sub-add-btn{border:none;background:none;color:var(--text-muted);font:inherit;font-size:.78rem;cursor:pointer;padding:2px 0;opacity:0;transition:opacity .15s}
+.todo-sub-add-btn{border:none;background:none;color:var(--text-muted);font:inherit;font-size:.78rem;cursor:pointer;padding:2px 0;opacity:.45;transition:opacity .15s}
 .todo-item:hover .todo-sub-add-btn,.todo-sub-add-btn:focus{opacity:.9}
 .todo-sub-add-btn:hover{color:var(--primary)}
 .todo-sub-input{width:100%;border:none;border-bottom:1px solid var(--border-light);background:transparent;color:var(--text-main);font:inherit;font-size:.85rem;padding:3px 0;outline:none}

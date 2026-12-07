@@ -8,7 +8,7 @@ $activePage = 'todo';
 require __DIR__ . '/header.php';
 ?>
 
-<link rel="stylesheet" href="/modules/todo/assets/todo.css">
+<link rel="stylesheet" href="<?= $hhAsset('/modules/todo/assets/todo.css') ?>">
 <div id="todo-toasts" class="todo-toast-container"></div>
 
 <div class="todo-layout">
@@ -156,5 +156,5 @@ require __DIR__ . '/header.php';
   </div>
 </div>
 
-<script src="/modules/todo/assets/todo.js"></script>
+<script src="<?= $hhAsset('/modules/todo/assets/todo.js') ?>"></script>
 <?php require __DIR__ . '/footer.php'; ?>
