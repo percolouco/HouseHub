@@ -70,7 +70,7 @@ Tous les modules sont activables/désactivables par famille depuis `/settings.ph
 | 🏖️ Voyages        | `/holidays.php`        | Roadtrips, carte Leaflet, itinéraires OSRM, météo, budget par catégorie, checklist, alertes de cohérence, export agenda |
 | 🎁 Cadeaux        | `/gift-list.php`       | Idées par fête, case « acheté », comptes (qui doit quoi), pensé mobile          |
 | 🚗 Garage         | `/garage.php`          | Véhicules, historique entretiens, pièces détachées, comparateur de coût         |
-| 🛒 Courses        | `/groceries.php`       | Liste de courses partagée, utilisable hors ligne                                      |
+| 🛒 Courses        | `/food.php?tab=liste`  | Liste de courses partagée (onglet du module Menu de la semaine), utilisable hors ligne |
 | ✅ Todo           | `/todo.php`            | Listes de tâches avec rappels quotidiens via Discord webhook                    |
 | 📝 Mémo           | `/memo.php`            | Notes personnelles / familiales avec éditeur riche                              |
 | 🖨️ PrintVault     | `/printvault.php`      | Gestionnaire de fichiers d'impression 3D (STL, 3MF, GCode) avec viewer Three.js |

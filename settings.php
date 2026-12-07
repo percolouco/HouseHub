@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = $_POST['action'] ?? '';
 
         if ($action === 'set_modules' && $family_id) {
-            $all = ['calendar', 'budget', 'holidays', 'gifts', 'garage', 'memo', 'todo', 'liste', 'calendar_ios', 'printvault', 'planka', 'food', 'sport', 'tricount'];
+            $all = ['calendar', 'budget', 'holidays', 'gifts', 'garage', 'memo', 'todo', 'calendar_ios', 'printvault', 'planka', 'food', 'sport', 'tricount'];
             $allViews = ['food_meals', 'food_liste', 'food_recipes', 'budget_prev', 'budget_epargne', 'budget_provisions', 'budget_chantiers'];
 
             $enabled = array_values(array_filter($all, fn($m) => isset($_POST['mod_' . $m])));
@@ -475,7 +475,6 @@ require __DIR__ . '/header.php';
           'sport'    => ['icon' => '⚽', 'label' => tr('menu_sport')],
           'tricount' => ['icon' => '🧾', 'label' => tr('menu_tricount')],
           'todo'     => ['icon' => '✅', 'label' => tr('menu_todo')],
-          'liste'    => ['icon' => '🛒', 'label' => tr('menu_liste')],
           'food'     => [
               'icon' => '🍳', 
               'label' => tr('mod_food_name'),
