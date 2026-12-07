@@ -1,0 +1,18 @@
+.tc-card{background:var(--bg-panel);border:1px solid var(--border-light);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.tc-group{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.tc-group:hover{border-color:var(--primary)}
+.tc-muted{color:var(--text-muted);font-size:.85rem}
+.tc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light)}
+.tc-row:last-child{border-bottom:none}
+.tc-amt{font-weight:700;white-space:nowrap}
+.tc-pos{color:#16a34a}.tc-neg{color:#dc2626}
+.tc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tc-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tc-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg-hover,rgba(127,127,127,.12));border-radius:999px;padding:4px 10px;font-size:.85rem}
+.tc-chip button{border:none;background:none;color:var(--text-muted);cursor:pointer;padding:0}
+.tc-form label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}
+.tc-checks{display:flex;gap:8px;flex-wrap:wrap}
+.tc-checks label{font-weight:500;display:inline-flex;gap:6px;align-items:center;margin:0}
+.tc-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.tc-fab{position:fixed;right:18px;bottom:18px;z-index:50;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(min-width:769px){.tc-fab{display:none}}

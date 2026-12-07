@@ -76,6 +76,7 @@ Tous les modules sont activables/désactivables par famille depuis `/settings.ph
 | 🖨️ PrintVault     | `/printvault.php`      | Gestionnaire de fichiers d'impression 3D (STL, 3MF, GCode) avec viewer Three.js |
 | 📋 Planka         | `/planka.php`          | Kanban natif connecté à Planka — boards, listes, cartes, drag & drop, checklist |
 | ⚽ Sport          | `/sport.php`           | Calendrier et résultats du PSG et du FC Barcelone (football-data.org), en cache |
+| 🧾 Tricount       | `/tricount.php`        | Dépenses partagées : groupes, qui a payé quoi, soldes et remboursements les plus simples |
 
 ---
 
@@ -227,10 +228,24 @@ Un *scénario* = marque / modèle / année + mode d'acquisition + tous les frais
 - **Verdict** : solution la plus avantageuse en tête du tableau, et tableau « selon votre profil d'usage » (meilleur choix pour 5 000 à 30 000 km/an).
 - **Comparaison** : tableau (mensuel, annuel, au km, total, détail par poste) + graphique empilé ; le moins cher est mis en évidence. Calcul pur dans `modules/garage/assets/tco-calc.js` ; les montants sont des estimations basées sur les saisies.
 
+## 🧾 Tricount
+
+Module de dépenses partagées « tout-venant » (en plus du Tricount familial du Budget et des comptes de Cadeaux).
+
+- **Groupes** : chaque utilisateur crée ses propres tricounts (week-end, courses partagées…), visibles par lui seul
+- **Participants** : simples prénoms (pas besoin d'avoir un compte HouseHub)
+- **Dépenses** : titre, montant, date, qui a payé, pour qui (parts égales, reste d'arrondi réparti)
+- **Soldes** : qui est en positif / négatif, et la liste minimale de remboursements pour tout équilibrer
+- **Remboursement en un clic** : enregistre un virement qui met à jour les soldes
+- **Technique** : tables `pf_tc_*` créées automatiquement, montants en centimes, jeton CSRF sur les écritures
+
+---
+
 ## 📌 Versioning
 
 | Version | Changements                                                                                                               |
 | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| v3.2.0  | Module Tricount : groupes de dépenses partagées, soldes, remboursements simplifiés |
 | v3.1.0  | Voyages : audit et correctifs (recherche de lieu avec secours, notes conservées, réordonnancement par position), dépenses générales, « payé » en un clic, budget par catégorie, compte à rebours, points à vérifier, résumé jour par jour, checklist, duplication, export .ics ; Menu de la semaine : refonte mobile en cartes par jour |
 | v3.0.0  | Vue « apps » mobile (Paramètres › Affichage mobile) : accueil en icônes façon smartphone, bouton Accueil flottant, apps réorganisables par glisser-déposer |
 | v2.9.0  | Module Sport : calendrier et résultats PSG / FC Barcelone (football-data.org), cache en base, un appel par équipe toutes les 6 h |

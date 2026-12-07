@@ -11,6 +11,7 @@ function hhAppRegistry(): array {
         'garage'       => ['/garage.php',          '🚗', 'menu_garage',       ['#64748b', '#334155']],
         'memo'         => ['/memo.php',            '📝', 'menu_memo',         ['#eab308', '#f59e0b']],
         'sport'        => ['/sport.php',           '⚽', 'menu_sport',        ['#22c55e', '#16a34a']],
+        'tricount'     => ['/tricount.php',        '🧾', 'menu_tricount',     ['#14b8a6', '#0891b2']],
         'todo'         => ['/todo.php',            '✅', 'menu_todo',         ['#6366f1', '#8b5cf6']],
         'food'         => ['/food.php',            '🍳', 'menu_food',         ['#f97316', '#ea580c']],
         'calendar_ios' => ['/calendar-ios.php',    '📱', 'menu_calendar_ios', ['#3b82f6', '#2563eb']],
