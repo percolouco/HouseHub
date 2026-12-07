@@ -2,7 +2,7 @@
 // Todo : sous-tâches (parent_id) et rappel activable (remind). Ajout automatique des colonnes pour les bases existantes.
 function todoEnsureSchema(PDO $pdo): void {
     $has = function (string $col) use ($pdo): bool {
-        $s = $pdo->prepare("SHOW COLUMNS FROM pf_todos LIKE ?"); $s->execute([$col]); return (bool)$s->fetchColumn();
+        $s = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'pf_todos' AND COLUMN_NAME = ?"); $s->execute([$col]); return (int)$s->fetchColumn() > 0;
     };
     if (!$has('remind')) {
         $pdo->exec("ALTER TABLE pf_todos ADD COLUMN remind TINYINT(1) NOT NULL DEFAULT 1");
