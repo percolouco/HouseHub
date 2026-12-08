@@ -2,7 +2,7 @@
 
 .todo-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 290px 1fr;
   height: calc(100vh - 64px);
   overflow: hidden;
 }

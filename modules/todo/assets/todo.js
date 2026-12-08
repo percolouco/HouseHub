@@ -62,7 +62,7 @@ async function loadSidebar(){
       const act=currentFilter==='list_'+l.id?' active':'';
       html+=`<div class="todo-nav-item${act}" onclick="setFilter('list_${l.id}')">
         <span class="todo-list-dot" style="background:${escHtml(l.color)}"></span>
-        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(l.icon)} ${escHtml(l.name)}</span>
+        <span title="${escHtml(l.name)}" style="flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;line-height:1.25">${escHtml(l.icon)} ${escHtml(l.name)}</span>
         <span class="todo-nav-badge">${l.pending||0}</span>
         <button class="btn btn-ghost btn-icon" onclick="event.stopPropagation();openListModal(${l.id})" title="Modifier" style="opacity:.5;padding:.1rem .2rem;font-size:.8rem">✏️</button>
       </div>`;
