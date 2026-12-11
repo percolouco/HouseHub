@@ -185,3 +185,5 @@ CONSTATS T-30 (à traiter, surtout avec T-02)
 - Zones de clic < 32 px sur mobile : budget (boutons « + » des postes, champs du prévisionnel), liste de courses (cases, badges, ✏️ 🗑️), vacances (boutons d'action), todo (boutons ghost), calendrier (sélecteur de vue), calendrier iOS (segments), paramètres (cases des modules, pastilles couleur), logo / bascule thème / burger de l'en-tête.
 - Bouton « Ajouter » des paramètres budget (comptes) non stylé (bouton natif).
 - Aucun défilement horizontal de page sur aucune des pages testées.
+
+- T-02 / T-21 (mode sombre, 11/12/2026) : couleurs claires des CSS de modules et des vues PHP remplacées par les variables du thème ; teintes sémantiques --tint-{blue,green,red,amber}-{bg,text} et --text-secondary ajoutées (clair + sombre) ; calendrier familial (vacances, fériés, colonnes collantes) et récap budget corrigés. Contrôle automatique sur 18 pages : plus aucune zone claire en sombre ; mode clair identique (comparaison de captures). Reste : modales ouvertes et pages admin non scannées.
