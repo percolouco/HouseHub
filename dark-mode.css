@@ -217,3 +217,16 @@
   background: var(--bg-panel);
   border-color: var(--primary);
 }
+
+/* Calendrier familial : variables propres au module (jours fériés, vacances scolaires, colonnes collantes) */
+html[data-theme="dark"] {
+  --c-school-holiday: rgba(139, 92, 246, 0.28);
+  --c-public-holiday: repeating-linear-gradient(
+    45deg,
+    #161b22,
+    #161b22 8px,
+    #1e252e 8px,
+    #1e252e 16px
+  );
+  --pf-bg-lighter: #1b2129;
+}

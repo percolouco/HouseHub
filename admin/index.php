@@ -53,7 +53,7 @@ require __DIR__ . '/../header.php';
 <div class="pf-container" style="max-width:1000px;margin:32px auto;padding:0 16px">
 
   <h1 style="font-size:1.5rem;font-weight:700;margin-bottom:4px">⚙️ Panneau d'administration</h1>
-  <p style="color:#64748b;margin-bottom:32px">Gestion des espaces familiaux et des utilisateurs</p>
+  <p style="color:var(--text-muted);margin-bottom:32px">Gestion des espaces familiaux et des utilisateurs</p>
 
   <!-- ── Familles ─────────────────────────────────────────────────────────── -->
   <h2 style="font-size:1.1rem;font-weight:600;margin-bottom:16px">
@@ -65,13 +65,13 @@ require __DIR__ . '/../header.php';
     <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
       <thead>
         <tr style="background:#f8fafc;text-align:left">
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">#</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Nom</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">DB</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Code invitation</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Membres</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Statut</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Actions</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">#</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Nom</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">DB</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Code invitation</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Membres</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Statut</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -124,13 +124,13 @@ require __DIR__ . '/../header.php';
     <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
       <thead>
         <tr style="background:#f8fafc;text-align:left">
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">#</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Utilisateur</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Espace famille</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Rôle</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Statut</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Créé le</th>
-          <th style="padding:10px 14px;border-bottom:2px solid #e2e8f0">Actions</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">#</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Utilisateur</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Espace famille</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Rôle</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Statut</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Créé le</th>
+          <th style="padding:10px 14px;border-bottom:2px solid var(--border-light)">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -157,7 +157,7 @@ require __DIR__ . '/../header.php';
               <?= $u['is_active'] ? 'Actif' : 'Inactif' ?>
             </span>
           </td>
-          <td style="padding:10px 14px;color:#64748b;font-size:0.85rem"><?= hhParis($u['created_at'], 'd/m/Y') ?></td>
+          <td style="padding:10px 14px;color:var(--text-muted);font-size:0.85rem"><?= hhParis($u['created_at'], 'd/m/Y') ?></td>
           <td style="padding:10px 14px">
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <?php if (!$isSelf): ?>

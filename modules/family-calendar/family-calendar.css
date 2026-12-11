@@ -33,7 +33,7 @@
 
   /* Rappel des variables Global Design System pour cohérence */
   --pf-primary: #3b82f6;
-  --pf-border: #e2e8f0;
+  --pf-border: var(--border-light);
   --pf-bg-lighter: #f8fafc;
   --pf-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
@@ -57,7 +57,7 @@
    CALENDRIER MENSUEL (Vue Grille Mois)
    ========================================================= */
 .fc-month-calendar-wrapper {
-  background: white;
+  background: var(--bg-panel);
   border: 1px solid var(--pf-border);
   border-radius: 16px;
   padding: 24px;
@@ -80,7 +80,7 @@
   margin: 0 !important;
   font-size: 1.5rem !important;
   font-weight: 800 !important;
-  color: #0f172a;
+  color: var(--text-main);
   text-transform: capitalize !important;
   text-align: center !important;
   flex-grow: 1 !important;
@@ -101,12 +101,12 @@
   padding: 6px 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   transition: 0.2s;
 }
 .fc-view-button--active {
-  background: white !important;
+  background: var(--bg-panel) !important;
   color: var(--pf-primary) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
   font-weight: 700;
@@ -130,8 +130,8 @@
 .fc-month-table th {
   padding: 10px !important;
   font-size: 0.8rem !important;
-  background: #f8fafc !important;
-  color: #64748b !important;
+  background: var(--bg-page) !important;
+  color: var(--text-muted) !important;
   font-weight: 700 !important;
   text-transform: uppercase;
   border-bottom: 1px solid var(--pf-border) !important;
@@ -149,10 +149,10 @@
   transition: background 0.1s;
 }
 .fc-month-table td:hover:not(.fc-day--other-month) {
-  background: #f1f5f9;
+  background: var(--bg-subtle);
 }
 .fc-day--other-month {
-  background: #fcfcfc !important;
+  background: var(--bg-page) !important;
 }
 
 /* Vues Multi-mois */
@@ -195,7 +195,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: white;
+  background: var(--bg-panel);
   padding: 8px 16px;
   border-radius: 50px;
   border: 1px solid var(--pf-border);
@@ -209,7 +209,7 @@
 .fc-min-chip {
   display: flex;
   align-items: center;
-  background: white;
+  background: var(--bg-panel);
   border-radius: 20px;
   padding: 3px 10px;
   font-size: 0.75rem;
@@ -218,16 +218,16 @@
 }
 .fc-min-chip .type {
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   margin-right: 6px;
 }
 .fc-min-chip .val {
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
 }
 .fc-used-badge {
   margin-left: 6px;
-  background: #fee2e2;
+  background: var(--alert-error-bg);
   color: #ef4444;
   padding: 1px 5px;
   border-radius: 10px;
@@ -315,7 +315,7 @@
 }
 
 .fc-day--today {
-  background: #eff6ff !important;
+  background: var(--bg-soft) !important;
   box-shadow: inset 0 0 0 1px #bfdbfe !important;
 }
 .fc-day--today .fc-day-number {
@@ -345,7 +345,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: white;
+  background: var(--bg-panel);
   padding: 4px 12px;
   border-radius: 50px;
 }
@@ -360,7 +360,7 @@
   overflow: auto;
   border: 1px solid var(--pf-border);
   border-radius: 16px;
-  background: white;
+  background: var(--bg-panel);
   box-shadow: var(--pf-shadow-sm);
   position: relative;
   margin-bottom: 24px;
@@ -378,7 +378,7 @@
 }
 #planningTable thead th {
   position: sticky;
-  background: #f8fafc !important;
+  background: var(--bg-page) !important;
   border: none !important;
   box-shadow:
     inset 0 -1px 0 var(--pf-border),
@@ -386,7 +386,7 @@
   padding: 6px;
   font-size: 0.75rem;
   z-index: 20;
-  color: #475569;
+  color: var(--text-secondary);
   background-clip: padding-box;
 }
 #planningTable thead tr:nth-child(1) th {
@@ -439,7 +439,7 @@
   width: 54px !important;
   min-width: 54px !important;
   max-width: 54px !important;
-  background: white;
+  background: var(--bg-panel);
   text-align: center;
   vertical-align: middle;
 }
@@ -462,7 +462,7 @@ td.col-p2-sub {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -496,7 +496,7 @@ td.col-p2-sub {
   position: sticky !important;
   left: 0 !important;
   z-index: 15 !important;
-  background: white !important;
+  background: var(--bg-panel) !important;
   padding: 0 !important;
 }
 #planningTable tbody td.col-sticky-mois .fc-sticky-mois-label {
@@ -512,7 +512,7 @@ td.col-p2-sub {
   position: sticky !important;
   left: 54px !important;
   z-index: 14 !important;
-  background: white !important;
+  background: var(--bg-panel) !important;
   box-shadow: 4px 0 6px -2px rgba(0, 0, 0, 0.1);
 }
 #planningTable thead tr th.col-sticky-mois {
@@ -551,7 +551,7 @@ td.col-p2-sub {
   align-items: start;
 }
 .pf-card {
-  background: white;
+  background: var(--bg-panel);
   border: 1px solid var(--pf-border);
   border-radius: 16px;
   box-shadow: var(--pf-shadow-sm);
@@ -561,7 +561,7 @@ td.col-p2-sub {
   margin-top: 0;
   margin-bottom: 16px;
   font-size: 1.25rem;
-  color: #0f172a;
+  color: var(--text-main);
   border-bottom: 1px solid var(--pf-border);
   padding-bottom: 12px;
 }
@@ -578,11 +578,11 @@ td.col-p2-sub {
   gap: 6px;
   font-size: 0.75rem;
   padding: 6px 10px;
-  background: #f8fafc;
+  background: var(--bg-page);
   border: 1px solid var(--pf-border);
   border-radius: 8px;
   font-weight: 500;
-  color: #475569;
+  color: var(--text-secondary);
 }
 .pf-legend-color {
   width: 16px;
@@ -603,7 +603,7 @@ td.col-p2-sub {
   content: "🤒";
 }
 .fc-legend-avis {
-  background: white url("/modules/family-calendar/assets/img/avis.svg")
+  background: var(--bg-panel) url("/modules/family-calendar/assets/img/avis.svg")
     no-repeat center;
   background-size: contain;
   border: none;
@@ -620,7 +620,7 @@ td.col-p2-sub {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 5px;
-  background: var(--pf-bg-lighter, #f8fafc);
+  background: var(--pf-bg-lighter, var(--bg-page));
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid var(--pf-border);
@@ -630,12 +630,12 @@ td.col-p2-sub {
   flex-direction: column;
   align-items: center;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   flex: 1;
 }
 .fc-summ-pill strong {
   font-size: 0.95rem;
-  color: #0f172a;
+  color: var(--text-main);
   margin-top: 2px;
 }
 .pf-presence-pill strong {
@@ -687,7 +687,7 @@ td.col-p2-sub {
 
 .fc-menu-section {
   padding: 6px 0;
-  border-bottom: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed var(--border-strong);
 }
 .fc-menu-section:last-child {
   border-bottom: none;
@@ -709,18 +709,18 @@ td.col-p2-sub {
   width: 100%;
   text-align: left;
   transition: all 0.2s ease;
-  color: #0f172a;
+  color: var(--text-main);
   display: flex;
   align-items: center;
 }
 .fc-menu-btn:hover {
-  background: #f1f5f9;
+  background: var(--bg-subtle);
 }
 
 /* --- LE BOUTON ACTIF (SANS COCHE !) --- */
 .fc-menu-btn--active {
   border: 1px solid var(--pf-primary) !important;
-  background: #eff6ff !important;
+  background: var(--bg-soft) !important;
   color: var(--pf-primary) !important;
   font-weight: 700 !important;
 }
@@ -754,7 +754,7 @@ td.col-p2-sub {
   font-size: 0.85rem;
 }
 .fc-holidays-table th {
-  background: #f8fafc;
+  background: var(--bg-page);
   padding: 12px 16px;
   text-align: left;
   font-weight: 600;
@@ -767,7 +767,7 @@ td.col-p2-sub {
   border-bottom: 1px solid var(--pf-border);
 }
 .fc-holidays-table tr:nth-child(even) {
-  background: #fafafa;
+  background: var(--bg-page);
 }
 
 .fc-sidebar-tab {
@@ -780,7 +780,7 @@ td.col-p2-sub {
   text-align: left;
   font-weight: 600;
   cursor: pointer;
-  color: #0f172a;
+  color: var(--text-main);
   transition: all 0.2s;
   width: calc(100% - 16px);
   margin: 2px 8px;
@@ -792,7 +792,7 @@ td.col-p2-sub {
   color: #ffffff;
 }
 .fc-sidebar-tab:hover:not(.active) {
-  background: #f1f5f9;
+  background: var(--bg-subtle);
 }
 [data-theme="dark"] .fc-sidebar-tab.active {
   background: var(--pf-primary);
@@ -803,13 +803,13 @@ td.col-p2-sub {
    SMART DATE SELECTOR 
    ========================================================= */
 .fc-smart-select {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   font-family: inherit;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-main);
   padding: 8px 12px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -827,7 +827,7 @@ td.col-p2-sub {
 .fc-view-divider {
   width: 1px;
   height: 20px;
-  background: #cbd5e1;
+  background: var(--border-strong);
   margin: 0 8px;
 }
 

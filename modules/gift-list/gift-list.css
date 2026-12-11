@@ -150,7 +150,7 @@
 .pf-pill-adult {
   font-size: 0.7rem;
   font-weight: 700;
-  background: #e0f2fe;
+  background: var(--tint-blue-bg);
   color: #0369a1;
   padding: 2px 6px;
   border-radius: 4px;
@@ -278,7 +278,7 @@
   user-select: none;
 }
 .pf-ms-trigger:hover {
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
 }
 .pf-ms-trigger.active {
   border-color: var(--primary);
@@ -457,7 +457,7 @@
 }
 .emoji-option:hover {
   background: var(--bg-page);
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
 }
 .emoji-option.selected {
   border-color: var(--primary);
@@ -609,7 +609,7 @@ label.gl-chip:has(input:focus-visible) { outline: 2px solid var(--primary); outl
 .gl-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; min-height: 44px; }
 .gl-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .gl-switch-ui { width: 48px; height: 28px; border-radius: 99px; background: var(--border-strong); position: relative; transition: background .2s; flex: 0 0 auto; }
-.gl-switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.gl-switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-panel); transition: transform .2s; }
 .gl-switch input:checked + .gl-switch-ui { background: var(--success); }
 .gl-switch input:checked + .gl-switch-ui::after { transform: translateX(20px); }
 .gl-switch input:focus-visible + .gl-switch-ui { outline: 2px solid var(--primary); outline-offset: 2px; }

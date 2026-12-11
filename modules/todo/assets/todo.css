@@ -47,7 +47,7 @@
   color: var(--text-main);
 }
 .todo-nav-item.active {
-  background: #eff6ff;
+  background: var(--bg-soft);
   color: var(--primary);
   font-weight: 600;
 }
@@ -63,11 +63,11 @@
   text-align: center;
 }
 .todo-nav-item.active .todo-nav-badge {
-  background: #dbeafe;
+  background: var(--tint-blue-bg);
   color: var(--primary);
 }
 .todo-nav-badge.urgent {
-  background: #fee2e2;
+  background: var(--tint-red-bg);
   color: var(--danger);
 }
 .todo-nav-section {
@@ -170,7 +170,7 @@
   position: relative;
 }
 .todo-item:hover {
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 .todo-item.done {
@@ -186,7 +186,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--border-strong);
   background: transparent;
   display: flex;
   align-items: center;
@@ -198,7 +198,7 @@
 }
 .todo-check:hover {
   border-color: var(--primary);
-  background: #eff6ff;
+  background: var(--bg-soft);
 }
 .todo-check.checked {
   background: var(--success);
@@ -215,7 +215,7 @@
   border-color: var(--danger);
 }
 .todo-item[data-priority="high"] .todo-check:hover {
-  background: #fef2f2;
+  background: var(--bg-danger-soft);
   border-color: var(--danger);
 }
 .todo-item[data-priority="medium"] .todo-check {
@@ -270,16 +270,16 @@
   border-radius: 999px;
 }
 .pri-high {
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--tint-red-bg);
+  color: var(--tint-red-text);
 }
 .pri-medium {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--tint-amber-bg);
+  color: var(--tint-amber-text);
 }
 .pri-low {
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--tint-green-bg);
+  color: var(--tint-green-text);
 }
 .todo-notes-preview {
   font-size: 0.78rem;
@@ -331,7 +331,7 @@
   color: var(--text-muted);
 }
 .form-control {
-  background: #fff;
+  background: var(--bg-panel);
   border: 1px solid var(--border-light);
   color: var(--text-main);
   border-radius: 8px;
@@ -379,22 +379,22 @@ textarea.form-control {
   border-color: #94a3b8;
 }
 .priority-opt.sel-none {
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
 }
 .priority-opt.sel-low {
   border-color: var(--success);
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--tint-green-bg);
+  color: var(--tint-green-text);
 }
 .priority-opt.sel-medium {
   border-color: var(--warning);
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--tint-amber-bg);
+  color: var(--tint-amber-text);
 }
 .priority-opt.sel-high {
   border-color: var(--danger);
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--tint-red-bg);
+  color: var(--tint-red-text);
 }
 
 /* Color picker for list */
@@ -600,5 +600,5 @@ textarea.form-control {
 .todo-bell{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--border-light);background:var(--bg-page);color:var(--text-muted);cursor:pointer;opacity:.65;transition:all .15s}
 .todo-bell:hover{opacity:1}
 .todo-bell.on{color:#d97706;background:color-mix(in srgb,#f59e0b 18%,transparent);border-color:#f59e0b;opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,#f59e0b 18%,transparent)}
-#todo-time-star{color:#dc2626}
+#todo-time-star{color:var(--tint-red-text)}
 .todo-due.off{opacity:.55}

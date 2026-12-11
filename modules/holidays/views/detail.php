@@ -635,7 +635,7 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
         </div>
 
         <!-- FORMULAIRE (Le contenu apparaîtra ici) -->
-        <form action="/modules/holidays/includes/api/save_checkpoint.php" method="POST" id="formCheckpoint" style="display:none; border-top:1px solid #e2e8f0; padding-top:20px;">
+        <form action="/modules/holidays/includes/api/save_checkpoint.php" method="POST" id="formCheckpoint" style="display:none; border-top:1px solid var(--border-light); padding-top:20px;">
             <input type="hidden" name="holiday_id" value="<?= $id ?>">
             <input type="hidden" name="old_location_name" id="cp_old_name">
             <input type="hidden" name="lat" id="cp_lat">
@@ -669,7 +669,7 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
                     <select name="insert_after" id="cp_insert_after" class="pf-input" onchange="const o=this.selectedOptions[0]; if(o && o.dataset.enddate){ document.getElementById('cp_start_date').value=o.dataset.enddate; document.getElementById('cp_end_date').value=o.dataset.enddate; }"></select>
                 </div>
 
-                <div style="display:flex; gap:15px; margin-bottom:15px; background:#f8fafc; padding:12px; border-radius:8px;">
+                <div style="display:flex; gap:15px; margin-bottom:15px; background:var(--bg-page); padding:12px; border-radius:8px;">
                     <div class="form-group" id="grp_start_date" style="flex:1;">
                         <label class="pf-label" id="lbl_start_date"><?= tr('hdl_label_arrival') ?></label>
                         <input type="date" name="step_start_date" id="cp_start_date" class="pf-input">
@@ -680,12 +680,12 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
                     </div>
                 </div>
 
-                <div style="margin-bottom: 20px; padding-top: 15px; border-top: 1px dashed #e2e8f0;">
+                <div style="margin-bottom: 20px; padding-top: 15px; border-top: 1px dashed var(--border-light);">
                     <label style="display:flex; align-items:center; cursor:pointer; color:#ea580c; font-weight:600; font-size:0.9rem;">
                         <input type="checkbox" name="set_as_return" id="cp_set_as_return" value="1" style="margin-right:8px; width:16px; height:16px;">
                         🏁 Définir comme retour
                     </label>
-                    <p style="margin: 4px 0 0 24px; font-size: 0.75rem; color: #64748b;">La route sera tracée en orange à partir d'ici.</p>
+                    <p style="margin: 4px 0 0 24px; font-size: 0.75rem; color: var(--text-muted);">La route sera tracée en orange à partir d'ici.</p>
                 </div>
             </div>
 
@@ -701,13 +701,13 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
             </div>
 
             <div style="margin-bottom: 20px;">
-                <label style="display:flex; align-items:center; cursor:pointer; font-size:0.85rem; color:#475569;">
+                <label style="display:flex; align-items:center; cursor:pointer; font-size:0.85rem; color:var(--text-secondary);">
                     <input type="checkbox" name="save_favorite" value="1" style="margin-right:8px;">
                     ⭐ <?= tr('hdl_save_fav') ?>
                 </label>
             </div>
 
-            <div class="modal-footer" style="padding-top:15px; border-top:1px solid #e2e8f0;">
+            <div class="modal-footer" style="padding-top:15px; border-top:1px solid var(--border-light);">
                 <button type="button" onclick="deleteCheckpoint()" id="btnDeleteCp" class="pf-btn btn-secondary" style="color:#ef4444; border-color:#fca5a5; display:none;"><?= tr('btn_delete') ?></button>
                 <button type="button" onclick="closeCheckpointModal()" class="pf-btn btn-secondary"><?= tr('btn_cancel') ?></button>
                 <button type="submit" class="pf-btn"><?= tr('btn_save') ?></button>

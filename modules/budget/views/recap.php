@@ -85,9 +85,9 @@ $totalRevenus = 0;
         <button onclick="openRecapModal('add')" class="pf-btn">＋ <?= tr('bud_recap_btn_add') ?></button>
     </div>
 
-    <div class="table-responsive" style="background:white; border-radius:16px; box-shadow:var(--shadow-sm); border:1px solid #e2e8f0; overflow:hidden;">
+    <div class="table-responsive" style="background:var(--bg-panel); border-radius:16px; box-shadow:var(--shadow-sm); border:1px solid var(--border-light); overflow:hidden;">
         <table class="pf-table" style="margin:0; box-shadow:none;">
-            <thead style="background:#f8fafc;">
+            <thead style="background:var(--bg-page);">
                 <tr>
                     <th><?= tr('bud_label_name') ?></th>
                     <th><?= tr('bud_planned_amount') ?></th>
@@ -107,7 +107,7 @@ $totalRevenus = 0;
                     $gap = $realPerçu - $mensualite;
                     $isAutoChecked = ($realPerçu >= ($mensualite - 0.10));
                 ?>
-                <tr class="row-income" style="border-bottom:1px solid var(--border-light); background:#f0fdf4;">
+                <tr class="row-income" style="border-bottom:1px solid var(--border-light); background:var(--tint-green-bg);">
                     <td style="padding:15px;">
                         <strong>Apport <?= htmlspecialchars($salary['person']) ?></strong>
                         <span title="Le montant cible est défini dans les paramètres" style="font-size:0.8rem; cursor:help;">⚙️</span>
@@ -126,16 +126,16 @@ $totalRevenus = 0;
                         <?php endif; ?>
                     </td>
                     <td style="padding:15px;">
-                        <span class="badge-type" style="background:#dcfce7; color:#16a34a; padding:4px 8px; border-radius:12px; font-size:0.8rem; font-weight:600;">Revenu Mensuel</span>
+                        <span class="badge-type" style="background:var(--tint-green-bg); color:var(--tint-green-text); padding:4px 8px; border-radius:12px; font-size:0.8rem; font-weight:600;">Revenu Mensuel</span>
                     </td>
-                    <td style="padding:15px; color:#64748b; font-weight:bold;">-</td>
+                    <td style="padding:15px; color:var(--text-muted); font-weight:bold;">-</td>
                     <td style="padding:15px;">
                         <?php if ($isAutoChecked): ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#dcfce7; color:#16a34a; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #bbf7d0;"><span>✓</span> Reçu</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--tint-green-bg); color:var(--tint-green-text); padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #bbf7d0;"><span>✓</span> Reçu</div>
                         <?php elseif ($realPerçu > 0): ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#fffbeb; color:#d97706; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #fde68a;"><span>⏳</span> Partiel</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--alert-warning-bg); color:#d97706; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #fde68a;"><span>⏳</span> Partiel</div>
                         <?php else: ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#f8fafc; color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #e2e8f0;"><span>○</span> En attente</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--bg-page); color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid var(--border-light);"><span>○</span> En attente</div>
                         <?php endif; ?>
                     </td>
                     <td style="padding:15px; text-align:right;">
@@ -220,7 +220,7 @@ foreach ($items as $item):
                 <tr class="<?= $rowClass ?>" style="border-bottom:1px solid var(--border-light);<?= $isInactiveMonth ? ' opacity:.55;' : '' ?>">
                     <td style="padding:15px;">
                         <strong><?= htmlspecialchars($item['name']) ?></strong>
-                        <?= $item['is_estimate'] ? ' <small style="color:#64748b;">(Variable)</small>' : '' ?>
+                        <?= $item['is_estimate'] ? ' <small style="color:var(--text-muted);">(Variable)</small>' : '' ?>
                         <?php if ($monthsLabel !== ''): ?>
                             <div style="font-size:0.72rem; color:<?= $isInactiveMonth ? '#b45309' : '#64748b' ?>;" title="Mois concernés par cette ligne">📅 <?= $isInactiveMonth ? 'Pas de prélèvement ce mois-ci.' : htmlspecialchars($monthsLabel) ?></div>
                         <?php endif; ?>
@@ -229,7 +229,7 @@ foreach ($items as $item):
                         <?php endif; ?>
                     </td>
                     
-                    <td class="cell-amount" style="font-weight:600; padding:15px; color:#1e293b;">
+                    <td class="cell-amount" style="font-weight:600; padding:15px; color:var(--text-main);">
                         - <?= number_format($targetAbs, 2, ',', ' ') ?> €
                         
                         <?php if (!empty($calcDetails)): ?>
@@ -251,21 +251,21 @@ foreach ($items as $item):
                     </td>
 
                     <td style="padding:15px;">
-                        <span class="badge-type" style="background:#e2e8f0; padding:4px 8px; border-radius:12px; font-size:0.8rem; font-weight:600; color:#475569;">
+                        <span class="badge-type" style="background:var(--border-light); padding:4px 8px; border-radius:12px; font-size:0.8rem; font-weight:600; color:var(--text-secondary);">
                             <?= htmlspecialchars($item['type']) ?>
                         </span>
                     </td>
-                    <td style="padding:15px; color:#64748b; font-weight:bold;"><?= $item['payment_day'] ?: '-' ?></td>
+                    <td style="padding:15px; color:var(--text-muted); font-weight:bold;"><?= $item['payment_day'] ?: '-' ?></td>
                     
                     <td style="padding:15px;">
                         <?php if ($isInactiveMonth && !$hasMatchingExpense): ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#f8fafc; color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #e2e8f0;"><span>—</span> Hors mois</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--bg-page); color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid var(--border-light);"><span>—</span> Hors mois</div>
                         <?php elseif ($isAutoChecked): ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#f0fdf4; color:#16a34a; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #bbf7d0;"><span>✓</span> Validé</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--tint-green-bg); color:var(--tint-green-text); padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #bbf7d0;"><span>✓</span> Validé</div>
                         <?php elseif($hasMatchingExpense): ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#fffbeb; color:#d97706; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #fde68a;"><span>⏳</span> Partiel</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--alert-warning-bg); color:#d97706; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #fde68a;"><span>⏳</span> Partiel</div>
                         <?php else: ?>
-                            <div style="display:inline-flex; align-items:center; gap:5px; background:#f8fafc; color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid #e2e8f0;"><span>○</span> En attente</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; background:var(--bg-page); color:#94a3b8; padding:4px 10px; border-radius:20px; font-size:0.85rem; border:1px solid var(--border-light);"><span>○</span> En attente</div>
                         <?php endif; ?>
                     </td>
 
@@ -278,7 +278,7 @@ foreach ($items as $item):
                 </tr>
                 <?php endforeach; ?>
             </tbody>
-            <tfoot style="background:#f8fafc;">
+            <tfoot style="background:var(--bg-page);">
                 <tr>
                     <td colspan="1" style="padding:15px;"><strong>Total Revenus Lissés</strong></td>
                     <td colspan="5" style="padding:15px; color:#10b981;"><strong>+ <?= number_format($totalRevenus, 2, ',', ' ') ?> €</strong></td>
@@ -287,7 +287,7 @@ foreach ($items as $item):
                     <td colspan="1" style="padding:15px;"><strong>Total Dépenses & Estimations</strong></td>
                     <td colspan="5" style="padding:15px; color:#ef4444;"><strong>- <?= number_format($totalDepenses, 2, ',', ' ') ?> €</strong></td>
                 </tr>
-                <tr style="border-top: 2px solid #e2e8f0; background: white;">
+                <tr style="border-top: 2px solid var(--border-light); background: var(--bg-panel);">
                     <td colspan="1" style="padding:15px; font-size:1.1rem;"><strong>Reste à Vivre (Équilibre)</strong></td>
                     <?php $balance = $totalRevenus - $totalDepenses; ?>
                     <td colspan="5" style="padding:15px; font-size: 1.3em;">
@@ -300,11 +300,11 @@ foreach ($items as $item):
 </div>
 
 <div id="budgetRecapModal" class="pf-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15, 23, 42, 0.6); backdrop-filter:blur(4px); align-items:center; justify-content:center;">
-    <div class="pf-modal-content" style="background:white; width:95%; max-width:500px; border-radius:20px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); padding:30px; position:relative;">
+    <div class="pf-modal-content" style="background:var(--bg-panel); width:95%; max-width:500px; border-radius:20px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); padding:30px; position:relative;">
         
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <h3 id="recapModalTitle" style="margin:0; font-size:1.2rem; color:#1e293b;">Ajouter une ligne</h3>
-            <button type="button" onclick="closeRecapModal()" style="border:none; background:none; font-size:1.8rem; cursor:pointer; color:#64748b; line-height:1;">&times;</button>
+            <h3 id="recapModalTitle" style="margin:0; font-size:1.2rem; color:var(--text-main);">Ajouter une ligne</h3>
+            <button type="button" onclick="closeRecapModal()" style="border:none; background:none; font-size:1.8rem; cursor:pointer; color:var(--text-muted); line-height:1;">&times;</button>
         </div>
         
         <form action="modules/budget/includes/api/manage-item.php" method="POST" id="recapForm">
@@ -312,18 +312,18 @@ foreach ($items as $item):
             <input type="hidden" name="id" id="item_id">
             
             <div class="form-group" style="margin-bottom:15px;">
-                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Nom de la ligne</label>
-                <input type="text" name="name" id="item_name" required class="pf-input" placeholder="ex: Assurance Auto, Estimation Courses..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Nom de la ligne</label>
+                <input type="text" name="name" id="item_name" required class="pf-input" placeholder="ex: Assurance Auto, Estimation Courses..." style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px;">
             </div>
 
             <div style="display:flex; gap:15px; margin-bottom:15px;">
                 <div style="flex:1;">
-                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Montant Prévu (€)</label>
-                    <input type="number" step="0.01" name="amount" id="item_amount" required class="pf-input" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Montant Prévu (€)</label>
+                    <input type="number" step="0.01" name="amount" id="item_amount" required class="pf-input" style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px;">
                 </div>
                 <div style="flex:1;">
-                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Type de Dépense</label>
-                    <select name="is_estimate" id="item_is_estimate" class="pf-input" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; background:white;">
+                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Type de Dépense</label>
+                    <select name="is_estimate" id="item_is_estimate" class="pf-input" style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-panel);">
                         <option value="0">Fixe (Facture, Prélèvement)</option>
                         <option value="1">Variable (Estimation, Enveloppe)</option>
                     </select>
@@ -332,10 +332,10 @@ foreach ($items as $item):
 
             <div style="display:flex; gap:15px; margin-bottom:15px;">
                 <div style="flex:1;">
-                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">
+                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">
                         Catégorie(s) Cible(s) <small style="font-weight:normal;">(Maintenez Ctrl/Cmd pour choix multiple)</small>
                     </label>
-                    <select name="category_multi[]" id="item_category" class="pf-input" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; background:white; min-height: 120px;" multiple required>
+                    <select name="category_multi[]" id="item_category" class="pf-input" style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-panel); min-height: 120px;" multiple required>
                         <?php foreach ($dbCategories as $c): ?>
                             <?php if(strtolower($c['type']) === 'expense'): ?>
                             <option value="<?= htmlspecialchars($c['code']) ?>">
@@ -346,8 +346,8 @@ foreach ($items as $item):
                     </select>
                 </div>
                 <div style="flex:1;">
-                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Fréquence</label>
-                    <select name="type" id="item_type" class="pf-input" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; background:white;">
+                    <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Fréquence</label>
+                    <select name="type" id="item_type" class="pf-input" style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-panel);">
                         <option value="Mensuel">Mensuel</option>
                         <option value="Annuel">Annuel</option>
                     </select>
@@ -355,10 +355,10 @@ foreach ($items as $item):
             </div>
             
             <div class="form-group" style="margin-bottom:15px;">
-                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Mois concernés <small style="font-weight:normal;">(décochez les mois sans prélèvement)</small></label>
+                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Mois concernés <small style="font-weight:normal;">(décochez les mois sans prélèvement)</small></label>
                 <div id="item_months" style="display:grid; grid-template-columns:repeat(6, 1fr); gap:6px;">
                     <?php for ($mm = 1; $mm <= 12; $mm++): ?>
-                        <label style="display:flex; align-items:center; gap:4px; font-size:0.85rem; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:4px 6px; cursor:pointer;">
+                        <label style="display:flex; align-items:center; gap:4px; font-size:0.85rem; color:var(--text-secondary); background:var(--bg-page); border:1px solid var(--border-light); border-radius:8px; padding:4px 6px; cursor:pointer;">
                             <input type="checkbox" name="active_months[]" value="<?= $mm ?>" checked> <?= htmlspecialchars(tr('month_short_' . str_pad((string)$mm, 2, '0', STR_PAD_LEFT))) ?>
                         </label>
                     <?php endfor; ?>
@@ -366,13 +366,13 @@ foreach ($items as $item):
             </div>
 
             <div class="form-group" style="margin-bottom:15px;">
-                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:#475569; font-size:0.9rem;">Mots-clés (Reconnaissance Bancaire)</label>
-                <input type="text" name="mapping_keywords" id="item_keywords" class="pf-input" placeholder="ex: NETFLIX, DOMOFINANCE..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; background:#f0f9ff; border-color:#bae6fd;">
-                <small style="color:#64748b; font-size:0.75rem;">Optionnel. Permet au système de lier automatiquement un import CSV à cette ligne.</small>
+                <label class="pf-label" style="display:block; margin-bottom:5px; font-weight:600; color:var(--text-secondary); font-size:0.9rem;">Mots-clés (Reconnaissance Bancaire)</label>
+                <input type="text" name="mapping_keywords" id="item_keywords" class="pf-input" placeholder="ex: NETFLIX, DOMOFINANCE..." style="width:100%; padding:10px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg-soft); border-color:#bae6fd;">
+                <small style="color:var(--text-muted); font-size:0.75rem;">Optionnel. Permet au système de lier automatiquement un import CSV à cette ligne.</small>
             </div>
 
             <div style="display:flex; justify-content:flex-end; gap:10px; margin-top: 25px;">
-                <button type="button" onclick="closeRecapModal()" class="pf-btn btn-secondary" style="width:auto; margin:0; background:#f1f5f9; color:#475569; border:none; padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer;">Annuler</button>
+                <button type="button" onclick="closeRecapModal()" class="pf-btn btn-secondary" style="width:auto; margin:0; background:var(--bg-subtle); color:var(--text-secondary); border:none; padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer;">Annuler</button>
                 <button type="submit" class="pf-btn" style="width:auto; margin:0; background:#2563eb; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer;">Enregistrer</button>
             </div>
         </form>

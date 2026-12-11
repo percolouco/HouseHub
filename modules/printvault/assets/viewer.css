@@ -69,7 +69,7 @@
 
 .pv-viewer-controls-hint {
   position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
-  font-size: .72rem; color: #475569; background: rgba(15,23,42,.7);
+  font-size: .72rem; color: var(--text-secondary); background: rgba(15,23,42,.7);
   padding: .3rem .7rem; border-radius: 999px; pointer-events: none;
   white-space: nowrap;
 }
@@ -88,7 +88,7 @@
   font-size: 8rem; background: #1e293b;
 }
 .pv-detail-thumb-large img { width: 100%; height: 100%; object-fit: contain; }
-.pv-detail-thumb-placeholder { color: #334155; }
+.pv-detail-thumb-placeholder { color: var(--text-secondary); }
 
 /* Right sidebar metadata */
 .pv-detail-right {
@@ -136,7 +136,7 @@
   display: flex; flex-direction: column; gap: .2rem;
   transition: border-color .15s;
 }
-.pv-gcode-card:hover { border-color: #cbd5e1; }
+.pv-gcode-card:hover { border-color: var(--border-strong); }
 .pv-gcode-icon { font-size: 1.3rem; margin-bottom: .1rem; }
 .pv-gcode-value {
   font-size: 1.05rem; font-weight: 700; color: var(--text-main);

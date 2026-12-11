@@ -341,8 +341,8 @@
 .pk-label-color--midnight-blue    { background: #1e40af; }
 .pk-label-color--lagoon-blue      { background: #0ea5e9; }
 .pk-label-color--purpley          { background: #a855f7; }
-.pk-label-color--egg-white        { background: #fef3c7; }
-.pk-label-color--anti-flash-white { background: #f1f5f9; }
+.pk-label-color--egg-white        { background: var(--tint-amber-bg); }
+.pk-label-color--anti-flash-white { background: var(--bg-subtle); }
 
 [data-theme="dark"] .pk-list  { background: var(--bg-panel); }
 [data-theme="dark"] .pk-card  { background: var(--bg-page); }

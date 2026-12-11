@@ -815,7 +815,7 @@
   background: #f59e0b; opacity: .7;
   pointer-events: none;
 }
-.meal-person.meal-redundant .meal-person-name { color: #b45309; }
+.meal-person.meal-redundant .meal-person-name { color: var(--tint-amber-text); }
 [data-theme="dark"] .meal-person.meal-redundant .meal-person-name { color: #fbbf24; }
 
 /* Mode copie : bandeau en haut, on touche les repas de destination */
@@ -1188,7 +1188,7 @@
 }
 
 .chef-tip {
-  background: #fffbeb;
+  background: var(--alert-warning-bg);
   border-left: 4px solid var(--warning);
   padding: 16px;
   border-radius: 0 8px 8px 0;
@@ -1196,7 +1196,7 @@
 }
 .chef-tip h4 {
   margin: 0 0 5px 0;
-  color: #b45309;
+  color: var(--tint-amber-text);
 }
 
 @media (max-width: 768px) {

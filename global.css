@@ -42,6 +42,17 @@
   --invite-code-color: #1d4ed8;
   --badge-admin-bg: #dbeafe;
   --badge-admin-text: #1d4ed8;
+
+  /* Teintes sémantiques (badges, pastilles) — clair */
+  --text-secondary: #475569;
+  --tint-blue-bg: #dbeafe;
+  --tint-green-bg: #dcfce7;
+  --tint-red-bg: #fee2e2;
+  --tint-amber-bg: #fef3c7;
+  --tint-blue-text: #1d4ed8;
+  --tint-green-text: #15803d;
+  --tint-red-text: #dc2626;
+  --tint-amber-text: #b45309;
 }
 
 /* 🛡️ RESET MOBILE UNIVERSEL */
@@ -1637,6 +1648,15 @@ p {
   --invite-code-color: #93c5fd;
   --badge-admin-bg: rgba(59, 130, 246, 0.2);
   --badge-admin-text: #93c5fd;
+  --text-secondary: #b1bac4;
+  --tint-blue-bg: rgba(59, 130, 246, 0.2);
+  --tint-green-bg: rgba(34, 197, 94, 0.18);
+  --tint-red-bg: rgba(239, 68, 68, 0.18);
+  --tint-amber-bg: rgba(245, 158, 11, 0.18);
+  --tint-blue-text: #93c5fd;
+  --tint-green-text: #86efac;
+  --tint-red-text: #fca5a5;
+  --tint-amber-text: #fcd34d;
 }
 [data-theme="dark"] body {
   background: var(--bg-page);
