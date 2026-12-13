@@ -62,6 +62,35 @@ if (filter_var($input, FILTER_VALIDATE_URL)) {
     // Si l'URL n'avait pas de JSON-LD, on passe la requête à l'IA en tant que texte.
 }
 
+// 1bis. Lien Facebook (vidéo / reel partagé) : la recette est dans la description de la publication.
+// Facebook sert cette description aux robots de partage (balises og:description, tronquée ; texte complet dans un attribut title).
+// On ne lit que le texte public de la page, jamais la vidéo.
+if (filter_var($input, FILTER_VALIDATE_URL) && preg_match('~^https://([a-z0-9-]+\.)*(facebook\.com|fb\.watch)/~i', $input)) {
+    $ch = curl_init($input);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5,
+        CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => 'facebookexternalhit/1.1', CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS]);
+    $fbHtml = curl_exec($ch);
+    curl_close($ch);
+    $texte = '';
+    if ($fbHtml) {
+        $court = '';
+        if (preg_match('/property="og:description" content="([^"]*)"/i', $fbHtml, $m)) $court = trim(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $texte = $court;
+        $debut = mb_substr(rtrim($court, '. '), 0, 30);
+        if ($debut !== '' && preg_match_all('/="([^"]{200,})"/', $fbHtml, $all)) {
+            foreach ($all[1] as $v) {
+                $v = trim(html_entity_decode($v, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                if (mb_strpos($v, $debut) === 0 && mb_strlen($v) > mb_strlen($texte)) $texte = $v;
+            }
+        }
+    }
+    if (mb_strlen($texte) < 40) {
+        echo json_encode(['success' => false, 'error' => "Impossible de lire la description de ce lien Facebook (publication privée ou sans texte). Copie-colle le texte de la recette à la place."]);
+        exit;
+    }
+    $input = mb_substr($texte, 0, 8000);
+}
+
 // 2. EXTRACTION LLM (Texte brut ou URL sans JSON-LD)
 $stmt = $pdo->query("SELECT setting_key, setting_value FROM pf_settings WHERE module = 'ai'");
 $aiSettings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
