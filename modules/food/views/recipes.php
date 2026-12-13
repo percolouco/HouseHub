@@ -6,15 +6,15 @@ $stmt =$pdo->query("SELECT * FROM pf_recipes ORDER BY is_favorite DESC, title AS
 $recipes =$stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<div class="recipe-library-header" id="recipeHeader">
-    <div class="recipe-tools">
-        <div class="recipe-search">
-            <button type="button" class="recipe-search-toggle" id="btnSearchToggle" onclick="toggleRecipeSearch()" aria-label="Rechercher">🔍</button>
+<div class="recipe-library-header pf-search-row" id="recipeHeader">
+    <div class="recipe-tools pf-search-group">
+        <div class="pf-search-expand">
+            <button type="button" class="pf-search-toggle" id="btnSearchToggle" onclick="toggleRecipeSearch()" aria-label="Rechercher">🔍</button>
             <input type="text" id="recipeSearch" class="pf-input" placeholder="<?= tr('recipe_search_ph') ?>" onkeyup="filterRecipes()">
         </div>
-        <button class="pf-btn btn-secondary" onclick="filterFavorites()" id="btnFavFilter">❤️</button>
+        <button class="pf-btn btn-secondary pf-search-hide" onclick="filterFavorites()" id="btnFavFilter">❤️</button>
     </div>
-    <button class="pf-btn recipe-add-btn" onclick="openRecipeModal()"><?= tr('recipe_btn_add') ?></button>
+    <button class="pf-btn recipe-add-btn pf-search-hide" onclick="openRecipeModal()"><?= tr('recipe_btn_add') ?></button>
 </div>
 
 <?php if (empty($recipes)): ?>
@@ -147,7 +147,7 @@ function filterRecipes() {
 // Mobile : la recherche est repliée derrière une loupe (le champ prend toute la ligne une fois ouverte)
 function toggleRecipeSearch() {
     const h = document.getElementById('recipeHeader');
-    const ouvert = h.classList.toggle('search-open');
+    const ouvert = h.classList.toggle('is-search-open');
     document.getElementById('btnSearchToggle').textContent = ouvert ? '✕' : '🔍';
     if (ouvert) setTimeout(() => document.getElementById('recipeSearch').focus(), 250);
     const i = document.getElementById('recipeSearch');

@@ -935,38 +935,11 @@
 }
 
 .recipe-tools { display: flex; align-items: center; gap: 10px; }
-.recipe-search { display: flex; align-items: center; }
-.recipe-search-toggle { display: none; }
 
 @media (max-width: 768px) {
   .recipe-library-header { flex-wrap: nowrap; gap: 10px; margin-bottom: 16px; }
-  .recipe-tools { flex: 1; min-width: 0; transition: gap .35s ease; }
-  /* la loupe est une pastille ronde qui s'étire en capsule jusqu'au bord de l'écran */
-  .recipe-search {
-    width: 44px; height: 44px; flex: 0 0 auto; overflow: hidden; box-sizing: border-box;
-    background: var(--bg-panel); border: 1px solid var(--border-color, #e2e8f0); border-radius: 999px;
-    transition: width .4s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
-  }
-  .recipe-search-toggle {
-    display: flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px;
-    background: none; border: 0; padding: 0; font-size: 1rem; cursor: pointer; color: inherit;
-  }
-  .recipe-search #recipeSearch {
-    flex: 1; min-width: 0; width: 0; height: 42px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
-    opacity: 0; transition: opacity .25s ease .1s, padding .3s ease;
-  }
-  #btnFavFilter, .recipe-add-btn {
-    white-space: nowrap; overflow: hidden; max-width: 220px;
-    transition: max-width .35s ease, opacity .2s ease, padding .35s ease, margin .35s ease, border-width .35s ease;
-  }
+  .recipe-tools { flex: 1; min-width: 0; }
   .recipe-add-btn { padding: 10px 14px; font-size: 0.9rem; }
-  /* recherche ouverte : le reste s'efface en douceur */
-  .recipe-library-header.search-open .recipe-tools { gap: 0; }
-  .recipe-library-header.search-open .recipe-search { width: 100%; box-shadow: 0 0 0 2px var(--primary); }
-  .recipe-library-header.search-open #recipeSearch { opacity: 1; padding: 0 4px 0 2px; }
-  .recipe-library-header.search-open #btnFavFilter,
-  .recipe-library-header.search-open .recipe-add-btn { max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; margin: 0; border-width: 0; }
-  .recipe-library-header.search-open { gap: 0; }
 }
 /* Onglets Cuisine : les trois tiennent à l'écran sur mobile (sinon le 3e est caché hors de l'écran) */
 @media (max-width: 768px) {

@@ -2359,6 +2359,46 @@ button.pf-pill.is-active {
   }
 }
 
+/* === COMPOSANT : RECHERCHE REPLIABLE (mobile) ===
+   Sur mobile, la recherche est une pastille ronde 🔍 qui s'étire en capsule sur toute la ligne au clic ;
+   les éléments marqués .pf-search-hide s'effacent pendant ce temps. Sur ordinateur, le champ reste visible.
+   <div class="pf-search-row [is-search-open]">            (ligne flex : le conteneur reçoit/perd .is-search-open)
+     <div class="pf-search-group">                          (flex:1 sur mobile)
+       <div class="pf-search-expand"><button class="pf-search-toggle">🔍</button><input …></div>
+       <button class="pf-search-hide">❤️</button>
+     </div>
+     <button class="pf-search-hide">Action</button>
+   </div>   JS : row.classList.toggle('is-search-open') ; icône 🔍 ↔ ✕ ; focus du champ après ~250 ms. */
+.pf-search-group { display: flex; align-items: center; gap: 10px; }
+.pf-search-expand { display: flex; align-items: center; }
+.pf-search-toggle { display: none; }
+@media (max-width: 768px) {
+  .pf-search-row { flex-wrap: nowrap !important; gap: 10px; }
+  .pf-search-group { flex: 1; min-width: 0; transition: gap .35s ease; }
+  .pf-search-expand {
+    width: 44px; height: 44px; flex: 0 0 auto; overflow: hidden; box-sizing: border-box;
+    background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 999px;
+    transition: width .4s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
+  }
+  .pf-search-toggle {
+    display: flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px;
+    background: none; border: 0; padding: 0; font-size: 1rem; cursor: pointer; color: inherit;
+  }
+  .pf-search-expand input {
+    flex: 1; min-width: 0; width: 0; height: 42px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+    opacity: 0; transition: opacity .25s ease .1s, padding .3s ease;
+  }
+  .pf-search-hide {
+    white-space: nowrap; overflow: hidden; max-width: 220px;
+    transition: max-width .35s ease, opacity .2s ease, padding .35s ease, margin .35s ease, border-width .35s ease;
+  }
+  .pf-search-row.is-search-open { gap: 0; }
+  .pf-search-row.is-search-open .pf-search-group { gap: 0; }
+  .pf-search-row.is-search-open .pf-search-expand { width: 100%; box-shadow: 0 0 0 2px var(--primary); }
+  .pf-search-row.is-search-open .pf-search-expand input { opacity: 1; padding: 0 4px 0 2px; }
+  .pf-search-row.is-search-open .pf-search-hide { max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; margin: 0; border-width: 0; }
+}
+
 /* === COMPOSANT : EN-TÊTE DE MODULE CENTRÉ === */
 .budget-hero,
 .pf-hero {
