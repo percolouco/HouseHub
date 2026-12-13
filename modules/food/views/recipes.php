@@ -8,8 +8,10 @@ $recipes =$stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="recipe-library-header" id="recipeHeader">
     <div class="recipe-tools">
-        <button type="button" class="pf-btn btn-secondary recipe-search-toggle" id="btnSearchToggle" onclick="toggleRecipeSearch()" aria-label="Rechercher">🔍</button>
-        <input type="text" id="recipeSearch" class="pf-input" placeholder="<?= tr('recipe_search_ph') ?>" onkeyup="filterRecipes()">
+        <div class="recipe-search">
+            <button type="button" class="recipe-search-toggle" id="btnSearchToggle" onclick="toggleRecipeSearch()" aria-label="Rechercher">🔍</button>
+            <input type="text" id="recipeSearch" class="pf-input" placeholder="<?= tr('recipe_search_ph') ?>" onkeyup="filterRecipes()">
+        </div>
         <button class="pf-btn btn-secondary" onclick="filterFavorites()" id="btnFavFilter">❤️</button>
     </div>
     <button class="pf-btn recipe-add-btn" onclick="openRecipeModal()"><?= tr('recipe_btn_add') ?></button>
@@ -147,8 +149,9 @@ function toggleRecipeSearch() {
     const h = document.getElementById('recipeHeader');
     const ouvert = h.classList.toggle('search-open');
     document.getElementById('btnSearchToggle').textContent = ouvert ? '✕' : '🔍';
+    if (ouvert) setTimeout(() => document.getElementById('recipeSearch').focus(), 250);
     const i = document.getElementById('recipeSearch');
-    if (ouvert) i.focus(); else if (i.value) { i.value = ''; filterRecipes(); }
+    if (!ouvert && i.value) { i.value = ''; filterRecipes(); }
 }
 
 function filterFavorites() {
