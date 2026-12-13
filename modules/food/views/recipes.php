@@ -76,7 +76,13 @@ $recipes =$stmt->fetchAll(PDO::FETCH_ASSOC);
             
             <div class="pf-form-group">
                 <label class="pf-label"><?= tr('recipe_lbl_image_url') ?></label>
-                <input type="url" name="image_url" id="recipe_image" class="pf-input" placeholder="https://...">
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <input type="url" name="image_url" id="recipe_image" class="pf-input" placeholder="https://..." style="flex:1; min-width:0;" oninput="majApercuPhoto()">
+                    <button type="button" class="pf-btn btn-secondary" onclick="document.getElementById('recipe_photo_file').click()" style="white-space:nowrap;">📷 Photo</button>
+                    <input type="file" id="recipe_photo_file" accept="image/*" hidden onchange="televerserPhoto(this)">
+                </div>
+                <div id="recipe_photo_msg" style="font-size:.8rem; color:var(--text-muted); margin-top:6px;"></div>
+                <img id="recipe_photo_preview" alt="" style="display:none; margin-top:8px; max-height:140px; max-width:100%; border-radius:10px;">
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 20px;">
@@ -154,6 +160,39 @@ function toggleRecipeSearch() {
     if (!ouvert && i.value) { i.value = ''; filterRecipes(); }
 }
 
+// --- Photo de recette : réduite (1200 px max) et compressée (JPEG 80 %) dans le navigateur avant l'envoi ---
+function majApercuPhoto() {
+    const u = document.getElementById('recipe_image').value.trim(), im = document.getElementById('recipe_photo_preview');
+    im.style.display = u ? 'block' : 'none'; if (u) im.src = u;
+}
+function reduirePhoto(file, maxCote = 1200, qualite = 0.8) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+            const k = Math.min(1, maxCote / Math.max(img.width, img.height));
+            const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            c.toBlob(b => b ? resolve(b) : reject(new Error('compression impossible')), 'image/jpeg', qualite);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image illisible')); };
+        img.src = url;
+    });
+}
+async function televerserPhoto(input) {
+    const f = input.files && input.files[0]; if (!f) return;
+    const msg = document.getElementById('recipe_photo_msg'); msg.textContent = 'Envoi de la photo…';
+    try {
+        const blob = await reduirePhoto(f);
+        const fd = new FormData(); fd.append('action', 'upload_image'); fd.append('photo', blob, 'photo.jpg');
+        const res = await pachaFetch('/modules/food/includes/api/api-recipes.php', { method: 'POST', body: fd });
+        if (!res || !res.success) throw new Error((res && res.error) || 'Échec de l’envoi');
+        document.getElementById('recipe_image').value = res.url; majApercuPhoto();
+        msg.textContent = 'Photo ajoutée (' + Math.round(blob.size / 1024) + ' Ko). Pense à enregistrer la recette.';
+    } catch (e) { msg.textContent = 'Photo non ajoutée : ' + e.message; }
+    input.value = '';
+}
+
 function filterFavorites() {
     showOnlyFav = !showOnlyFav;
     document.getElementById('btnFavFilter').style.background = showOnlyFav ? 'var(--bg-danger-soft)' : '';
@@ -174,6 +213,7 @@ async function toggleFav(id, btn) {
 function openRecipeModal() {
     document.getElementById('recipeForm').reset();
     document.getElementById('recipe_id').value = '';
+    majApercuPhoto(); document.getElementById('recipe_photo_msg').textContent = '';
     document.getElementById('recipeModalTitle').innerText = window.I18N['recipe_modal_title_add'] || 'Ajouter';
     document.getElementById('ingContainer').innerHTML = '';
     document.getElementById('stepContainer').innerHTML = '';
@@ -275,7 +315,7 @@ async function editRecipe(r) {
     document.getElementById('recipeForm').reset();
     document.getElementById('recipe_id').value = r.id;
     document.getElementById('recipe_title').value = r.title || '';
-    document.getElementById('recipe_image').value = r.image_url || '';
+    document.getElementById('recipe_image').value = r.image_url || ''; majApercuPhoto(); document.getElementById('recipe_photo_msg').textContent = '';
     document.getElementById('recipe_prep').value = r.prep_time;
     document.getElementById('recipe_cook').value = r.cook_time;
     document.getElementById('recipe_rest').value = r.rest_time;

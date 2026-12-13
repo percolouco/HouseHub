@@ -6,10 +6,30 @@ require_login();
 
 header('Content-Type: application/json');
 
+// Supprime le fichier d'une photo téléversée (les liens externes ne sont pas touchés)
+function recipeSupprimerPhoto(string $url): void {
+    if (preg_match('~recipe-image\.php\?f=([a-f0-9]{24}\.(?:jpg|png|webp))$~', $url, $m)) @unlink('/uploads/food/' . $m[1]);
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     try {
+        // Photo de recette : l'image arrive déjà réduite/compressée par le navigateur (pas de GD sur le serveur)
+        if ($action === 'upload_image') {
+            if (!isset($_FILES['photo']) || $_FILES['photo']['error'] !== UPLOAD_ERR_OK) throw new Exception("Aucune image reçue.");
+            if ($_FILES['photo']['size'] > 3 * 1024 * 1024) throw new Exception("Image trop lourde (max 3 Mo).");
+            $info = @getimagesize($_FILES['photo']['tmp_name']);
+            $exts = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
+            if (!$info || !isset($exts[$info[2]])) throw new Exception("Format non pris en charge (JPEG, PNG ou WebP).");
+            $dir = '/uploads/food/';
+            if (!is_dir($dir)) @mkdir($dir, 0755, true);
+            $fname = bin2hex(random_bytes(12)) . '.' . $exts[$info[2]];
+            if (!move_uploaded_file($_FILES['photo']['tmp_name'], $dir . $fname)) throw new Exception("Enregistrement impossible.");
+            echo json_encode(['success' => true, 'url' => '/modules/food/includes/api/recipe-image.php?f=' . $fname]);
+            exit;
+        }
+
         if ($action === 'save_recipe') {
             $id = !empty($_POST['id']) ? (int)$_POST['id'] : null;
             $title = trim($_POST['title'] ?? '');
@@ -27,6 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->beginTransaction();
 
             if ($id) {
+                $old = $pdo->prepare("SELECT image_url FROM pf_recipes WHERE id = ?"); $old->execute([$id]);
+                $ancienne = (string)$old->fetchColumn();
+                if ($ancienne !== $image_url) recipeSupprimerPhoto($ancienne);
                 $stmt = $pdo->prepare("UPDATE pf_recipes SET title=?, image_url=?, prep_time=?, cook_time=?, rest_time=?, base_servings=?, difficulty=?, cost=?, chef_tip=? WHERE id=?");
                 $stmt->execute([$title, $image_url, $prep_time, $cook_time, $rest_time, $base_servings, $difficulty, $cost, $chef_tip, $id]);
             } else {
@@ -78,6 +101,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($action === 'delete_recipe') {
             $id = (int)$_POST['id'];
+            $old = $pdo->prepare("SELECT image_url FROM pf_recipes WHERE id = ?"); $old->execute([$id]);
+            recipeSupprimerPhoto((string)$old->fetchColumn());
             $pdo->prepare("DELETE FROM pf_recipes WHERE id = ?")->execute([$id]);
             echo json_encode(['success' => true]);
             exit;
