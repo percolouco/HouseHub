@@ -6,12 +6,13 @@ $stmt =$pdo->query("SELECT * FROM pf_recipes ORDER BY is_favorite DESC, title AS
 $recipes =$stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<div class="recipe-library-header">
-    <div style="display:flex; align-items:center; gap: 10px;">
+<div class="recipe-library-header" id="recipeHeader">
+    <div class="recipe-tools">
+        <button type="button" class="pf-btn btn-secondary recipe-search-toggle" id="btnSearchToggle" onclick="toggleRecipeSearch()" aria-label="Rechercher">🔍</button>
         <input type="text" id="recipeSearch" class="pf-input" placeholder="<?= tr('recipe_search_ph') ?>" onkeyup="filterRecipes()">
         <button class="pf-btn btn-secondary" onclick="filterFavorites()" id="btnFavFilter">❤️</button>
     </div>
-    <button class="pf-btn" onclick="openRecipeModal()"><?= tr('recipe_btn_add') ?></button>
+    <button class="pf-btn recipe-add-btn" onclick="openRecipeModal()"><?= tr('recipe_btn_add') ?></button>
 </div>
 
 <?php if (empty($recipes)): ?>
@@ -139,6 +140,15 @@ function filterRecipes() {
         const matchFav = showOnlyFav ? isFav : true;
         card.style.display = (matchQ && matchFav) ? 'flex' : 'none';
     });
+}
+
+// Mobile : la recherche est repliée derrière une loupe (le champ prend toute la ligne une fois ouverte)
+function toggleRecipeSearch() {
+    const h = document.getElementById('recipeHeader');
+    const ouvert = h.classList.toggle('search-open');
+    document.getElementById('btnSearchToggle').textContent = ouvert ? '✕' : '🔍';
+    const i = document.getElementById('recipeSearch');
+    if (ouvert) i.focus(); else if (i.value) { i.value = ''; filterRecipes(); }
 }
 
 function filterFavorites() {

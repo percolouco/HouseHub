@@ -39,7 +39,7 @@ require __DIR__ . '/header.php';
         </div>
         
         <?php if ($tab !== 'empty'): ?>
-        <nav class="budget-tabs-container">
+        <nav class="budget-tabs-container food-tabs">
             <?php if (in_array('meals', $allowedTabs)): ?>
             <a href="?tab=meals" class="tab-item <?= $tab == 'meals' ? 'active' : '' ?>">
                 <span class="tab-icon">🍽️</span> 

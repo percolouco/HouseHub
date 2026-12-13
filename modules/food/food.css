@@ -934,6 +934,27 @@
   gap: 15px;
 }
 
+.recipe-tools { display: flex; align-items: center; gap: 10px; }
+.recipe-search-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .recipe-library-header { flex-wrap: nowrap; gap: 10px; margin-bottom: 16px; }
+  .recipe-search-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .recipe-tools #recipeSearch { display: none; }
+  .recipe-add-btn { white-space: nowrap; padding: 10px 14px; font-size: 0.9rem; }
+  /* recherche ouverte : le champ prend toute la ligne, le reste s'efface */
+  .recipe-library-header.search-open .recipe-add-btn,
+  .recipe-library-header.search-open #btnFavFilter { display: none; }
+  .recipe-library-header.search-open .recipe-tools { flex: 1; }
+  .recipe-library-header.search-open #recipeSearch { display: block; flex: 1; min-width: 0; order: 2; }
+  .recipe-library-header.search-open #btnSearchToggle { order: 3; }
+}
+/* Onglets Cuisine : les trois tiennent à l'écran sur mobile (sinon le 3e est caché hors de l'écran) */
+@media (max-width: 768px) {
+  .food-tabs { overflow: visible !important; padding: 5px !important; gap: 4px !important; }
+  .food-tabs .tab-item { flex: 1 1 0 !important; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 4px !important; font-size: 0.78rem; text-align: center; line-height: 1.15; }
+}
+
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
