@@ -310,8 +310,8 @@ function renderVehicleHeader(v) {
   const totalCost = (moCost + partsCost).toFixed(2);
 
   // --- indicateurs dérivés ---
-  const item = (k, val, tip) =>
-    '<div class="meta-item"' + (tip ? ' title="' + tip + '"' : "") + '><span class="k">' + k + '</span><br><span class="v">' + val + "</span></div>";
+  const item = (k, val, tip, cls) =>
+    '<div class="meta-item' + (cls ? " " + cls : "") + '"' + (tip ? ' title="' + tip + '"' : "") + '><span class="k">' + k + '</span><br><span class="v">' + val + "</span></div>";
   const fmtNb = (n) => Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
   const d0 = v.purchase_date ? new Date(v.purchase_date) : null;
   const dateOk = d0 && !isNaN(d0);
@@ -335,7 +335,7 @@ function renderVehicleHeader(v) {
     (v.consumption ? item("Conso. moy.", "⛽ " + v.consumption + " L/100") : "") +
     item("Nb d\'entretiens", v.stats?.cnt || 0);
   const couts =
-    item("Total (MO + pièces)", fmtPrice(totalCost), "Total = main d\'œuvre + pièces (hors prix d\'achat)") +
+    item("Coût total (MO + pièces)", fmtPrice(totalCost), "Total = main d\'œuvre + pièces (hors prix d\'achat)", "meta-wide") +
     item("dont main d\'œuvre", fmtPrice(moCost), "Somme des coûts de main d\'œuvre saisis sur les entretiens") +
     item("dont pièces", fmtPrice(partsCost), "Somme (prix × quantité) de toutes les pièces du véhicule") +
     (moisDepuisAchat != null
@@ -370,8 +370,8 @@ function renderVehicleHeader(v) {
     fiche +
     "</div>" +
     '<div class="meta-sections">' +
-    '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
-    '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid">' + couts + "</div></div>" +
+    '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid meta-grid-roulage">' + roulage + "</div></div>" +
+    '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid meta-grid-couts">' + couts + "</div></div>" +
     "</div>" +
     '<div class="garage-docs-recap">' +
     "📎 <strong>" + (Number(v.vehicle_docs_count) || 0) + "</strong> " +

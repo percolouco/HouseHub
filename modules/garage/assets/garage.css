@@ -183,7 +183,11 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 .vehicle-title h2, .vehicle-title .sub { margin: 0; }
 .vehicle-title .sub { font-size: .95rem; color: var(--text-muted); }
 .vehicle-badges { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .6rem 0 .9rem; }
-.meta-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.meta-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+/* roulage : une ligne de repères ; coûts en dessous, lus de haut en bas : total / MO | pièces / mensuel | mensuel achat inclus */
+.meta-section .meta-grid.meta-grid-roulage { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.meta-section .meta-grid-couts .meta-wide { grid-column: 1 / -1; }
+.meta-section .meta-grid-couts .meta-wide .v { font-size: 1.15rem; }
 .meta-section { background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 10px; padding: .75rem .9rem; }
 .meta-section .meta-item .v { white-space: nowrap; }
 .meta-section-t { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); margin-bottom: .5rem; }
