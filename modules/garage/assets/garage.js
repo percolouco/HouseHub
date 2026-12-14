@@ -309,97 +309,68 @@ function renderVehicleHeader(v) {
   const partsCost = parseFloat(v.parts_stats?.total || 0);
   const totalCost = (moCost + partsCost).toFixed(2);
 
+  // --- indicateurs dérivés ---
+  const item = (k, val, tip) =>
+    '<div class="meta-item"' + (tip ? ' title="' + tip + '"' : "") + '><span class="k">' + k + '</span><br><span class="v">' + val + "</span></div>";
+  const fmtNb = (n) => Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
+  const d0 = v.purchase_date ? new Date(v.purchase_date) : null;
+  const dateOk = d0 && !isNaN(d0);
+  const moisDepuisAchat = dateOk ? Math.max(1, (Date.now() - d0.getTime()) / 86400000 / 30.4375) : null;
+  const prixAchat = v.purchase_price != null && v.purchase_price !== "" ? parseFloat(v.purchase_price) : null;
+  const curKm = Number(v.current_km);
+  // Km moyen par an : depuis l'achat si on connaît km et date d'achat, sinon depuis l'année du modèle (approximatif)
+  let kmAn = null, kmAnTip = "";
+  if (dateOk && v.purchase_km != null && v.purchase_km !== "" && curKm >= Number(v.purchase_km)) {
+    const ans = (Date.now() - d0.getTime()) / 86400000 / 365.25;
+    if (ans >= 0.25) { kmAn = (curKm - Number(v.purchase_km)) / ans; kmAnTip = "Km parcourus depuis l\'achat ÷ " + ans.toFixed(1).replace(".", ",") + " an(s)"; }
+  } else if (v.year && curKm > 0) {
+    const ans = (Date.now() - new Date(Number(v.year), 0, 1).getTime()) / 86400000 / 365.25;
+    if (ans >= 0.25) { kmAn = curKm / ans; kmAnTip = "Estimation : km actuel ÷ âge du véhicule (depuis le 1er janvier " + v.year + "), faute de km et date d\'achat renseignés"; }
+  }
+  const roulage =
+    item("Km actuel", fmt(v.current_km) + " km") +
+    (v.purchase_km != null && v.purchase_km !== "" ? item("Km à l\'achat", fmt(v.purchase_km) + " km") : "") +
+    (v.purchase_km != null && v.purchase_km !== "" && curKm >= Number(v.purchase_km) ? item("Parcourus depuis l\'achat", fmt(curKm - Number(v.purchase_km)) + " km") : "") +
+    (kmAn != null ? item("Km moyen / an", fmtNb(kmAn) + " km", kmAnTip) : "") +
+    (v.consumption ? item("Conso. moy.", "⛽ " + v.consumption + " L/100") : "") +
+    item("Nb d\'entretiens", v.stats?.cnt || 0);
+  const couts =
+    item("Total (MO + pièces)", fmtPrice(totalCost), "Total = main d\'œuvre + pièces (hors prix d\'achat)") +
+    item("dont main d\'œuvre", fmtPrice(moCost), "Somme des coûts de main d\'œuvre saisis sur les entretiens") +
+    item("dont pièces", fmtPrice(partsCost), "Somme (prix × quantité) de toutes les pièces du véhicule") +
+    (moisDepuisAchat != null
+      ? item("Coût mensuel", fmtPrice(totalCost / moisDepuisAchat) + " / mois",
+          "Total (MO + pièces) divisé par le nombre de mois depuis la date d\'achat (" + moisDepuisAchat.toFixed(1).replace(".", ",") + " mois, minimum 1)")
+      : "") +
+    (moisDepuisAchat != null && prixAchat != null && !isNaN(prixAchat)
+      ? item("Coût mensuel, achat inclus", fmtPrice((prixAchat + Number(totalCost)) / moisDepuisAchat) + " / mois",
+          "(Prix d\'achat " + fmtPrice(prixAchat) + " + total MO et pièces) divisé par " + moisDepuisAchat.toFixed(1).replace(".", ",") + " mois depuis l\'achat")
+      : "");
+  const fiche =
+    (v.purchase_date ? item("Achat", fmtDate(v.purchase_date)) : "") +
+    (prixAchat != null && !isNaN(prixAchat) ? item("Prix d\'achat", fmtPrice(prixAchat)) : "") +
+    (v.vin ? '<div class="meta-item"><span class="k">VIN</span><br><span class="v" style="font-size:.75rem;font-family:monospace">' + escHtml(v.vin) + "</span></div>" : "");
+
   $("#vehicle-header").innerHTML =
     '<div class="vehicle-detail-header">' +
-    '<div class="vehicle-detail-img">' +
-    photoHTML +
-    "</div>" +
+    '<div class="vehicle-detail-img">' + photoHTML + "</div>" +
     '<div class="vehicle-meta">' +
-    "<h2>" +
-    escHtml(v.name) +
-    "</h2>" +
-    '<p class="sub">' +
-    escHtml(v.brand) +
-    " " +
-    escHtml(v.model) +
-    (v.year ? " · " + v.year : "") +
-    "</p>" +
-    '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">' +
-    (v.license_plate
-      ? '<span class="plate">' + escHtml(v.license_plate) + "</span>"
-      : "") +
-    '<span class="badge badge-blue">' +
-    (v.fuel_type || "Essence") +
-    "</span>" +
-    (v.color
-      ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>"
-      : "") +
-    "</div>" +
-    '<div class="meta-grid">' +
-    '<div class="meta-item"><span class="k">Km actuel</span><br><span class="v">' +
-    fmt(v.current_km) +
-    " km</span></div>" +
-    (v.purchase_km != null && v.purchase_km !== ""
-      ? '<div class="meta-item"><span class="k">Km à l\'achat</span><br><span class="v">' +
-        fmt(v.purchase_km) +
-        " km</span></div>" +
-        (Number(v.current_km) >= Number(v.purchase_km)
-          ? '<div class="meta-item"><span class="k">Parcourus depuis l\'achat</span><br><span class="v">' +
-            fmt(Number(v.current_km) - Number(v.purchase_km)) +
-            " km</span></div>"
-          : "")
-      : "") +
-    // 🔥 L'AJOUT EST ICI : Affichage de la consommation moyenne si elle existe
-    (v.consumption
-      ? '<div class="meta-item"><span class="k">Conso. moy.</span><br><span class="v">⛽ ' +
-        v.consumption +
-        " L/100</span></div>"
-      : "") +
-    '<div class="meta-item"><span class="k">Nb d\'entretiens</span><br><span class="v">' +
-    (v.stats?.cnt || 0) +
-    "</span></div>" +
-    '<div class="meta-item" title="Total = main d\'œuvre + pièces (hors prix d\'achat)"><span class="k">Total (MO + pièces)</span><br><span class="v">' +
-    fmtPrice(totalCost) +
-    "</span></div>" +
-    '<div class="meta-item" title="Somme des coûts de main d\'œuvre saisis sur les entretiens"><span class="k">dont main d\'œuvre</span><br><span class="v">' +
-    fmtPrice(moCost) +
-    "</span></div>" +
-    '<div class="meta-item" title="Somme (prix × quantité) de toutes les pièces du véhicule"><span class="k">dont pièces</span><br><span class="v">' +
-    fmtPrice(partsCost) +
-    "</span></div>" +
-    (function () {
-      if (!v.purchase_date) return "";
-      const d0 = new Date(v.purchase_date);
-      if (isNaN(d0)) return "";
-      const mois = Math.max(1, (Date.now() - d0.getTime()) / 86400000 / 30.4375);
-      return (
-        '<div class="meta-item" title="Total (MO + pièces) divisé par le nombre de mois depuis la date d\'achat (' +
-        mois.toFixed(1).replace(".", ",") +
-        ' mois, minimum 1)"><span class="k">Coût mensuel</span><br><span class="v">' +
-        fmtPrice(totalCost / mois) +
-        " / mois</span></div>"
-      );
-    })() +
-    (v.purchase_date
-      ? '<div class="meta-item"><span class="k">Achat</span><br><span class="v">' +
-        fmtDate(v.purchase_date) +
-        "</span></div>"
-      : "") +
-    (v.vin
-      ? '<div class="meta-item"><span class="k">VIN</span><br><span class="v" style="font-size:.75rem;font-family:monospace">' +
-        escHtml(v.vin) +
-        "</span></div>"
-      : "") +
+    '<div class="vehicle-title-row"><div><h2>' + escHtml(v.name) + '</h2><p class="sub">' +
+    escHtml(v.brand) + " " + escHtml(v.model) + (v.year ? " · " + v.year : "") + "</p></div>" +
+    '<div class="vehicle-badges">' +
+    (v.license_plate ? '<span class="plate">' + escHtml(v.license_plate) + "</span>" : "") +
+    '<span class="badge badge-blue">' + (v.fuel_type || "Essence") + "</span>" +
+    (v.color ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>" : "") +
+    "</div></div>" +
+    '<div class="meta-sections">' +
+    '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
+    '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid">' + couts + "</div></div>" +
+    (fiche ? '<div class="meta-section"><div class="meta-section-t">Fiche</div><div class="meta-grid">' + fiche + "</div></div>" : "") +
     "</div>" +
     '<div class="garage-docs-recap">' +
-    "📎 <strong>" +
-    (Number(v.vehicle_docs_count) || 0) +
-    "</strong> " +
-    (Number(v.vehicle_docs_count) === 1 ? "document" : "documents") +
-    " véhicule · " +
-    "<strong>" +
-    (Number(v.maint_docs_count) || 0) +
-    "</strong> sur entretiens (factures, etc.) · " +
+    "📎 <strong>" + (Number(v.vehicle_docs_count) || 0) + "</strong> " +
+    (Number(v.vehicle_docs_count) === 1 ? "document" : "documents") + " véhicule · " +
+    "<strong>" + (Number(v.maint_docs_count) || 0) + "</strong> sur entretiens (factures, etc.) · " +
     '<button type="button" class="btn-link-sm" onclick="switchTab(\'documents\')">Voir les documents véhicule</button>' +
     "</div>" +
     "</div>" +
