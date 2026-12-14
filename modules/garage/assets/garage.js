@@ -363,7 +363,7 @@ function renderVehicleHeader(v) {
     '<div class="vehicle-detail-img">' + photoHTML + "</div>" +
     '<div class="vehicle-meta">' +
     '<div class="vehicle-title-row"><div class="vehicle-title"><h2>' + escHtml(vehLabel(v)) + '</h2>' +
-    (v.year ? '<span class="sub">· ' + escHtml(v.year) + "</span>" : "") +
+    (v.year ? '<span class="sub vehicle-year">| ' + escHtml(v.year) + "</span>" : "") +
     (vehNick(v) ? '<em class="vehicle-nick" title="Surnom du véhicule">«\u00a0' + escHtml(vehNick(v)) + '\u00a0»</em>' : "") + "</div>" +
     '<div class="vehicle-detail-actions">' +
     '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' + v.id + ')">✏️ Modifier</button>' +
