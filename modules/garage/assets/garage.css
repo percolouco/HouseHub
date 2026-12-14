@@ -259,12 +259,14 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 /* ─── DASHBOARD LAYOUT ─────────────────────────────────────────────────────── */
 .garage-dash-layout {
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 380px);
+  /* une seule colonne : cartes de stats, puis rappels d'entretien pleine largeur, puis liste des véhicules (grille) */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
-.garage-dash-main { min-width: 0; }
-.garage-dash-aside { padding: 1rem 1.25rem; }
+.garage-dash-main { min-width: 0; order: 2; }
+.garage-dash-aside { padding: 1rem 1.25rem; order: 1; min-width: 0; }
+.garage-dash-aside .plate { white-space: nowrap; }
 .garage-card-header { flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 
 .garage-tab-actions {
