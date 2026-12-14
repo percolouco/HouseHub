@@ -259,15 +259,12 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 /* ─── DASHBOARD LAYOUT ─────────────────────────────────────────────────────── */
 .garage-dash-layout {
   display: grid;
-  /* rappels à gauche (large, sans défilement), véhicules les uns sous les autres à droite */
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  grid-template-columns: 1fr minmax(260px, 380px);
   gap: 1.5rem;
   align-items: start;
 }
-.garage-dash-main { min-width: 0; order: 2; }
-.garage-dash-aside { padding: 1rem 1.25rem; order: 1; min-width: 0; }
-.garage-dash-main .vehicles-grid { grid-template-columns: 1fr; }
-.garage-dash-aside .plate { white-space: nowrap; }
+.garage-dash-main { min-width: 0; }
+.garage-dash-aside { padding: 1rem 1.25rem; }
 .garage-card-header { flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 
 .garage-tab-actions {
