@@ -355,24 +355,17 @@ function renderVehicleHeader(v) {
     '<div class="vehicle-detail-header">' +
     '<div class="vehicle-detail-img">' + photoHTML + "</div>" +
     '<div class="vehicle-meta">' +
-    '<div class="vehicle-title-row"><div><h2>' + escHtml(v.name) + '</h2><p class="sub">' +
-    escHtml(v.brand) + " " + escHtml(v.model) + (v.year ? " · " + v.year : "") + "</p></div>" +
+    '<div class="vehicle-title-row"><div class="vehicle-title"><h2>' + escHtml(v.name) + '</h2><span class="sub">' +
+    escHtml(v.brand) + " " + escHtml(v.model) + (v.year ? " · " + v.year : "") + "</span></div>" +
+    '<div class="vehicle-detail-actions">' +
+    '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' + v.id + ')">✏️ Modifier</button>' +
+    '<button class="btn btn-secondary btn-sm" onclick="openUploadPhoto(' + v.id + ')">📷 Photo</button>' +
+    '<button class="btn btn-danger btn-sm" onclick="deleteVehicle(' + v.id + ')">🗑️ Supprimer</button>' +
+    "</div></div>" +
     '<div class="vehicle-badges">' +
     (v.license_plate ? '<span class="plate">' + escHtml(v.license_plate) + "</span>" : "") +
     '<span class="badge badge-blue">' + (v.fuel_type || "Essence") + "</span>" +
     (v.color ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>" : "") +
-    "</div>" +
-    '<div class="vehicle-detail-actions">' +
-    '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' +
-    v.id +
-    ')">✏️ Modifier</button>' +
-    '<button class="btn btn-secondary btn-sm" onclick="openUploadPhoto(' +
-    v.id +
-    ')">📷 Photo</button>' +
-    '<button class="btn btn-danger btn-sm" onclick="deleteVehicle(' +
-    v.id +
-    ')">🗑️ Supprimer</button>' +
-    "</div>" +
     "</div>" +
     '<div class="meta-sections">' +
     '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
