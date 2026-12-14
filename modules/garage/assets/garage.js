@@ -361,18 +361,6 @@ function renderVehicleHeader(v) {
     (v.license_plate ? '<span class="plate">' + escHtml(v.license_plate) + "</span>" : "") +
     '<span class="badge badge-blue">' + (v.fuel_type || "Essence") + "</span>" +
     (v.color ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>" : "") +
-    "</div></div>" +
-    '<div class="meta-sections">' +
-    '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
-    '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid">' + couts + "</div></div>" +
-    (fiche ? '<div class="meta-section"><div class="meta-section-t">Fiche</div><div class="meta-grid">' + fiche + "</div></div>" : "") +
-    "</div>" +
-    '<div class="garage-docs-recap">' +
-    "📎 <strong>" + (Number(v.vehicle_docs_count) || 0) + "</strong> " +
-    (Number(v.vehicle_docs_count) === 1 ? "document" : "documents") + " véhicule · " +
-    "<strong>" + (Number(v.maint_docs_count) || 0) + "</strong> sur entretiens (factures, etc.) · " +
-    '<button type="button" class="btn-link-sm" onclick="switchTab(\'documents\')">Voir les documents véhicule</button>' +
-    "</div>" +
     "</div>" +
     '<div class="vehicle-detail-actions">' +
     '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' +
@@ -384,6 +372,19 @@ function renderVehicleHeader(v) {
     '<button class="btn btn-danger btn-sm" onclick="deleteVehicle(' +
     v.id +
     ')">🗑️ Supprimer</button>' +
+    "</div>" +
+    "</div>" +
+    '<div class="meta-sections">' +
+    '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
+    '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid">' + couts + "</div></div>" +
+    (fiche ? '<div class="meta-section"><div class="meta-section-t">Fiche</div><div class="meta-grid">' + fiche + "</div></div>" : "") +
+    "</div>" +
+    '<div class="garage-docs-recap">' +
+    "📎 <strong>" + (Number(v.vehicle_docs_count) || 0) + "</strong> " +
+    (Number(v.vehicle_docs_count) === 1 ? "document" : "documents") + " véhicule · " +
+    "<strong>" + (Number(v.maint_docs_count) || 0) + "</strong> sur entretiens (factures, etc.) · " +
+    '<button type="button" class="btn-link-sm" onclick="switchTab(\'documents\')">Voir les documents véhicule</button>' +
+    "</div>" +
     "</div>" +
     "</div>";
 }

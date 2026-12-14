@@ -171,16 +171,19 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem;
   box-shadow: var(--shadow);
 }
-/* la photo occupe toute la hauteur du bloc : plus de vide dessous */
+/* photo de taille fixe en haut à gauche */
 .vehicle-detail-img {
-  width: 230px; min-height: 150px; border-radius: 8px; flex-shrink: 0;
+  width: 230px; height: 260px; align-self: flex-start; border-radius: 8px; flex-shrink: 0;
   background: var(--bg-subtle); overflow: hidden; display: flex; align-items: center; justify-content: center;
 }
 .vehicle-detail-img img { width: 100%; height: 100%; object-fit: cover; }
 .vehicle-meta { flex: 1; min-width: 0; }
-.vehicle-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.vehicle-title-row { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.vehicle-title-row .vehicle-badges { margin-left: auto; padding-top: .3rem; }
+.vehicle-title-row .vehicle-detail-actions { align-self: flex-start; }
 .vehicle-badges { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
-.meta-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .75rem; }
+.meta-sections { display: grid; grid-template-columns: 1.25fr 1.25fr .9fr; gap: .75rem; }
+@media (max-width: 1100px) { .meta-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .meta-section { background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 10px; padding: .75rem .9rem; }
 .meta-section .meta-item .v { white-space: nowrap; }
 .meta-section-t { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); margin-bottom: .5rem; }
@@ -382,7 +385,9 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 @media (max-width: 768px) {
   .container { padding: 1rem; }
   .vehicle-detail-header { flex-direction: column; }
-  .vehicle-detail-img { width: 100%; height: 200px; min-height: 0; }
+  .vehicle-detail-img { width: 100%; height: 200px; }
+  .meta-sections { grid-template-columns: 1fr; }
+  .vehicle-title-row .vehicle-badges { margin-left: 0; }
   .vehicle-detail-actions {
     width: 100%;
     flex-direction: column;
