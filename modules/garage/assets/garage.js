@@ -363,7 +363,6 @@ function renderVehicleHeader(v) {
     '<div class="vehicle-detail-img">' + photoHTML + "</div>" +
     '<div class="vehicle-meta">' +
     '<div class="vehicle-title-row"><div class="vehicle-title"><h2>' + escHtml(vehLabel(v)) + '</h2>' +
-    (v.year ? '<span class="sub">· ' + escHtml(v.year) + "</span>" : "") +
     (vehNick(v) ? '<em class="vehicle-nick" title="Surnom du véhicule">«\u00a0' + escHtml(vehNick(v)) + '\u00a0»</em>' : "") + "</div>" +
     '<div class="vehicle-detail-actions">' +
     '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' + v.id + ')">✏️ Modifier</button>' +
@@ -374,6 +373,7 @@ function renderVehicleHeader(v) {
     (v.license_plate ? '<span class="plate">' + escHtml(v.license_plate) + "</span>" : "") +
     '<span class="badge badge-blue">' + (v.fuel_type || "Essence") + "</span>" +
     (v.color ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>" : "") +
+    (v.year ? '<span class="badge badge-gray" title="Année du modèle">📅 ' + escHtml(v.year) + "</span>" : "") +
     fiche +
     "</div>" +
     '<div class="meta-sections">' +
