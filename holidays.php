@@ -22,7 +22,7 @@ $pageCss    = "/modules/holidays/holidays.css";
 
 require __DIR__ . '/header.php';
 
-$stmtVehicles = $pdo->query("SELECT id, name FROM pf_vehicles ORDER BY name ASC");
+$stmtVehicles = $pdo->query("SELECT id, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', brand, model)), ''), NULLIF(name, ''), 'Véhicule') AS name FROM pf_vehicles ORDER BY name ASC");
 $garageVehicles = $stmtVehicles->fetchAll(PDO::FETCH_ASSOC);
 
 // 3. ROUTEUR DU MODULE VACANCES

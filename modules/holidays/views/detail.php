@@ -11,7 +11,7 @@ if ($id === 0) {
 // Récupération des données du voyage
 $stmt = $pdo->prepare("
     SELECT h.*, 
-           v.name as vehicle_name,
+           COALESCE(NULLIF(TRIM(CONCAT_WS(' ', v.brand, v.model)), ''), NULLIF(v.name, ''), 'Véhicule') as vehicle_name,
            v.consumption as vehicle_consumption,
            (COALESCE(h.budget_food, 0) + COALESCE(h.budget_extra, 0) + COALESCE((SELECT SUM(amount) FROM pf_holidays_items WHERE holiday_id = h.id), 0)) as total_cost,
            (SELECT COALESCE(SUM(amount), 0) FROM pf_holidays_items WHERE holiday_id = h.id AND is_paid = 1) as total_paid,

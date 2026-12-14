@@ -154,14 +154,10 @@ function vehicleCardHTML(v) {
     "</div>" +
     '<div class="vehicle-card-body">' +
     '<div class="vehicle-card-title">' +
-    escHtml(v.name) +
+    escHtml(vehLabel(v)) +
+    (v.year ? ' <span class="vehicle-card-year">&middot; ' + escHtml(v.year) + "</span>" : "") +
     "</div>" +
-    '<div class="vehicle-card-sub">' +
-    escHtml(v.brand) +
-    " " +
-    escHtml(v.model) +
-    (v.year ? " &middot; " + v.year : "") +
-    "</div>" +
+    (vehNick(v) ? '<div class="vehicle-card-sub"><em>«\u00a0' + escHtml(vehNick(v)) + "\u00a0»</em></div>" : "") +
     '<div class="vehicle-card-stats">' +
     '<div class="vc-stat">🔧 <strong>' +
     (v.maintenance_count || 0) +
@@ -294,10 +290,20 @@ async function loadVehicleDetail(id) {
     renderVehicleParts(parts);
     setVehicleDocTabBadge(v);
     await loadVehicleDocuments();
-    document.title = "GarageManager · " + v.name;
+    document.title = "GarageManager · " + vehLabel(v);
   } catch (e) {
     toast(e.message, "error");
   }
+}
+
+// Libellé d'un véhicule : Marque + Modèle (le surnom n'est qu'un complément facultatif)
+function vehLabel(v) {
+  return ((v.brand || "") + " " + (v.model || "")).trim() || v.name || "Véhicule";
+}
+function vehNick(v) {
+  // le surnom n'est affiché que s'il apporte quelque chose (pas s'il répète déjà la marque / le modèle)
+  const n = (v.name || "").trim();
+  return n && !vehLabel(v).toLowerCase().includes(n.toLowerCase()) ? n : "";
 }
 
 function renderVehicleHeader(v) {
@@ -356,8 +362,9 @@ function renderVehicleHeader(v) {
     '<div class="vehicle-detail-header">' +
     '<div class="vehicle-detail-img">' + photoHTML + "</div>" +
     '<div class="vehicle-meta">' +
-    '<div class="vehicle-title-row"><div class="vehicle-title"><h2>' + escHtml(v.name) + '</h2><span class="sub">' +
-    escHtml(v.brand) + " " + escHtml(v.model) + (v.year ? " · " + v.year : "") + "</span></div>" +
+    '<div class="vehicle-title-row"><div class="vehicle-title"><h2>' + escHtml(vehLabel(v)) + '</h2>' +
+    (v.year ? '<span class="sub">· ' + escHtml(v.year) + "</span>" : "") +
+    (vehNick(v) ? '<em class="vehicle-nick" title="Surnom du véhicule">«\u00a0' + escHtml(vehNick(v)) + '\u00a0»</em>' : "") + "</div>" +
     '<div class="vehicle-detail-actions">' +
     '<button class="btn btn-secondary btn-sm" onclick="openEditVehicle(' + v.id + ')">✏️ Modifier</button>' +
     '<button class="btn btn-secondary btn-sm" onclick="openUploadPhoto(' + v.id + ')">📷 Photo</button>' +
@@ -979,7 +986,7 @@ async function loadAllMaintenances() {
         '<div style="margin-bottom:2rem">' +
         '<div class="card-header" style="margin-bottom:.5rem">' +
         '<h3 style="font-size:1rem;font-weight:700">🚗 ' +
-        escHtml(v.name) +
+        escHtml(vehLabel(v)) +
         "</h3>" +
         (v.license_plate
           ? '<span class="plate">' + escHtml(v.license_plate) + "</span>"

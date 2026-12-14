@@ -536,3 +536,8 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 
 /* Détail MO / pièces */
 .vc-breakdown{font-size:.74rem;color:var(--text-muted);margin-top:.35rem}
+
+/* surnom du véhicule : facultatif, discret */
+.vehicle-nick { font-size: .72rem; font-style: italic; color: var(--text-muted); font-weight: 400; }
+.vehicle-card-year { font-weight: 500; color: var(--text-muted); }
+.vehicle-card-sub em { font-size: .75rem; }

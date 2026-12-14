@@ -257,7 +257,7 @@
     $('#tco-label').value = editing.label || ''; fillVehicleSelects();
     $('#tco-mode').innerHTML = Object.keys(MODES).map(function (k) { return '<option value="' + k + '"' + (editing.mode === k ? ' selected' : '') + '>' + MODES[k] + '</option>'; }).join('');
     $('#tco-fuel').innerHTML = Object.keys(FUELS).map(function (k) { return '<option' + (editing.data.fuel === k ? ' selected' : '') + '>' + k + '</option>'; }).join('');
-    var sv = $('#tco-from-vehicle'); sv.innerHTML = '<option value="">— Pré-remplir depuis mes véhicules —</option>' + vehicles.map(function (v, i) { return '<option value="' + i + '">' + esc(v.name + ' (' + v.brand + ' ' + v.model + (v.year ? ' ' + v.year : '') + ')') + '</option>'; }).join('');
+    var sv = $('#tco-from-vehicle'); sv.innerHTML = '<option value="">— Pré-remplir depuis mes véhicules —</option>' + vehicles.map(function (v, i) { return '<option value="' + i + '">' + esc(v.brand + ' ' + v.model + (v.year ? ' ' + v.year : '')) + '</option>'; }).join('');
     renderForm(editing);
     $('#modal-tco').classList.add('show');
   }
@@ -302,7 +302,7 @@
     $('#tco-year').addEventListener('change', function () { editing.year = this.value; });
     $('#tco-from-vehicle').addEventListener('change', function () {
       var v = vehicles[this.value]; if (!v) return;
-      editing._bo = editing._mo = false; editing.brand = v.brand; editing.model = v.model; editing.year = v.year || ''; if (!editing.label) editing.label = v.name;
+      editing._bo = editing._mo = false; editing.brand = v.brand; editing.model = v.model; editing.year = v.year || ''; if (!editing.label) editing.label = (v.brand + ' ' + v.model).trim() || v.name;
       $('#tco-label').value = editing.label; fillVehicleSelects();
       var f = FUELS[v.fuel_type] ? v.fuel_type : 'Autre'; editing.data.fuel = f; if (+v.consumption) editing.data.conso = +v.consumption; else editing.data.conso = FUELS[f].conso; editing.data.energy_price = FUELS[f].price;
       if (+v.purchase_price && !editing.data.price) editing.data.price = +v.purchase_price;

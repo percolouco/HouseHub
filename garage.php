@@ -208,7 +208,7 @@ require __DIR__ . '/header.php';
       <form id="form-vehicle" onsubmit="return false">
         <input type="hidden" id="form-vehicle-id" name="id">
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Nom *</label><input class="form-control" id="vehicle-name" name="name" required placeholder="Ma Clio"></div>
+          <div class="form-group"><label class="form-label">Surnom (optionnel)</label><input class="form-control" id="vehicle-name" name="name" placeholder="Ma Clio"></div>
           <div class="form-group"><label class="form-label">Marque *</label><input class="form-control" id="vehicle-brand" name="brand" required placeholder="Renault"></div>
         </div>
         <div class="form-row">

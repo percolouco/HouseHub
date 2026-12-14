@@ -142,6 +142,8 @@ if ($action === 'vehicles') {
         $nullFloat = fn($v) => ($v === '' || $v === null) ? null : (float)$v;
         $nullStr   = fn($v) => ($v === '' || $v === null) ? null : $v;
 
+        // marque et modèle obligatoires ; le surnom (name) est facultatif
+        if (trim((string)($d['brand'] ?? '')) === '' || trim((string)($d['model'] ?? '')) === '') gErr('La marque et le modèle sont obligatoires.', 400);
         $stmt = $pdo->prepare("INSERT INTO pf_vehicles (name,brand,model,year,license_plate,vin,fuel_type,consumption,color,purchase_date,purchase_price,purchase_km,current_km,photo,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
         $stmt->execute([
             $d['name'] ?? '', 
@@ -244,7 +246,7 @@ if ($action === 'garage_documents') {
         $mid = $_GET['maintenance_id'] ?? null;
         $vehicleOnly = ($_GET['vehicle_only'] ?? '') === '1';
         if ($mid) {
-            $stmt = $pdo->prepare("SELECT d.*, v.name as vehicle_name FROM pf_garage_documents d JOIN pf_vehicles v ON v.id = d.vehicle_id WHERE d.maintenance_id = ? ORDER BY d.created_at DESC");
+            $stmt = $pdo->prepare("SELECT d.*, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', v.brand, v.model)), ''), NULLIF(v.name, ''), 'Véhicule') as vehicle_name FROM pf_garage_documents d JOIN pf_vehicles v ON v.id = d.vehicle_id WHERE d.maintenance_id = ? ORDER BY d.created_at DESC");
             $stmt->execute([$mid]);
             gOk($stmt->fetchAll());
         }
@@ -335,7 +337,7 @@ if ($action === 'maintenances') {
     if ($method === 'GET') {
         $id = $_GET['id'] ?? null;
         if ($id) {
-            $stmt = $pdo->prepare("SELECT m.*, v.name as vehicle_name, v.license_plate, v.current_km FROM pf_maintenances m JOIN pf_vehicles v ON v.id = m.vehicle_id WHERE m.id = ?");
+            $stmt = $pdo->prepare("SELECT m.*, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', v.brand, v.model)), ''), NULLIF(v.name, ''), 'Véhicule') as vehicle_name, v.license_plate, v.current_km FROM pf_maintenances m JOIN pf_vehicles v ON v.id = m.vehicle_id WHERE m.id = ?");
             $stmt->execute([$id]); $m = $stmt->fetch(); if (!$m) gErr('Entretien introuvable', 404);
             $dc = $pdo->prepare("SELECT COUNT(*) FROM pf_garage_documents WHERE maintenance_id = ?");
             $dc->execute([$id]);
@@ -346,7 +348,7 @@ if ($action === 'maintenances') {
             $stmt = $pdo->prepare("SELECT m.*, GROUP_CONCAT(p.name SEPARATOR ', ') as parts_names, COUNT(p.id) as parts_count, COALESCE(SUM(p.price*p.quantity),0) as parts_cost, (SELECT COUNT(*) FROM pf_garage_documents d WHERE d.maintenance_id = m.id) as documents_count FROM pf_maintenances m LEFT JOIN pf_parts p ON p.maintenance_id = m.id WHERE m.vehicle_id = ? GROUP BY m.id ORDER BY m.date DESC, m.created_at DESC");
             $stmt->execute([$vid]); gOk($stmt->fetchAll());
         }
-        $stmt = $pdo->query("SELECT m.*, v.name as vehicle_name, v.license_plate, v.current_km FROM pf_maintenances m JOIN pf_vehicles v ON v.id = m.vehicle_id WHERE m.next_date IS NOT NULL OR m.next_km IS NOT NULL ORDER BY m.next_date ASC");
+        $stmt = $pdo->query("SELECT m.*, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', v.brand, v.model)), ''), NULLIF(v.name, ''), 'Véhicule') as vehicle_name, v.license_plate, v.current_km FROM pf_maintenances m JOIN pf_vehicles v ON v.id = m.vehicle_id WHERE m.next_date IS NOT NULL OR m.next_km IS NOT NULL ORDER BY m.next_date ASC");
         gOk($stmt->fetchAll());
     }
     if ($method === 'POST') {
@@ -416,7 +418,7 @@ if ($action === 'parts') {
         if ($id) { $stmt = $pdo->prepare("SELECT * FROM pf_parts WHERE id = ?"); $stmt->execute([$id]); $p = $stmt->fetch(); if (!$p) gErr('Pièce introuvable', 404); gOk($p); }
         if ($mid) { $stmt = $pdo->prepare("SELECT * FROM pf_parts WHERE maintenance_id = ? ORDER BY created_at DESC"); $stmt->execute([$mid]); gOk($stmt->fetchAll()); }
         if ($vid) { $stmt = $pdo->prepare("SELECT p.*, m.type as maintenance_type, m.date as maintenance_date FROM pf_parts p LEFT JOIN pf_maintenances m ON m.id = p.maintenance_id WHERE p.vehicle_id = ? ORDER BY p.created_at DESC"); $stmt->execute([$vid]); gOk($stmt->fetchAll()); }
-        $stmt = $pdo->query("SELECT p.*, v.name as vehicle_name, m.type as maintenance_type, m.date as maintenance_date FROM pf_parts p LEFT JOIN pf_vehicles v ON v.id = p.vehicle_id LEFT JOIN pf_maintenances m ON m.id = p.maintenance_id ORDER BY p.created_at DESC");
+        $stmt = $pdo->query("SELECT p.*, COALESCE(NULLIF(TRIM(CONCAT_WS(' ', v.brand, v.model)), ''), NULLIF(v.name, ''), 'Véhicule') as vehicle_name, m.type as maintenance_type, m.date as maintenance_date FROM pf_parts p LEFT JOIN pf_vehicles v ON v.id = p.vehicle_id LEFT JOIN pf_maintenances m ON m.id = p.maintenance_id ORDER BY p.created_at DESC");
         gOk($stmt->fetchAll());
     }
     if ($method === 'POST') {
