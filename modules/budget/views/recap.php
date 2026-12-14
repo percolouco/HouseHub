@@ -233,7 +233,11 @@ foreach ($items as $item):
                         - <?= number_format($targetAbs, 2, ',', ' ') ?> €
                         
                         <?php if (!empty($calcDetails)): ?>
-                            <span title="<?= htmlspecialchars($calcDetails) ?>" style="cursor:help; margin-left:4px; font-size:0.85rem;">ℹ️</span>
+                            <span role="button" tabindex="0" title="<?= htmlspecialchars($calcDetails) ?>" aria-label="Détail du calcul"
+                                  onclick="var d=this.nextElementSibling; d.style.display = d.style.display === 'block' ? 'none' : 'block';"
+                                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+                                  style="cursor:pointer; margin-left:4px; font-size:0.85rem;">ℹ️</span>
+                            <div style="display:none; font-size:0.72rem; font-weight:400; color:#64748b; margin-top:2px; white-space:pre-line;"><?= htmlspecialchars($calcDetails) ?></div>
                         <?php endif; ?>
                         
                         <?php if ($hasMatchingExpense): ?>
