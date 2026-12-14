@@ -169,9 +169,12 @@ if ($action === 'vehicles') {
         $int_fields = ['year','current_km','purchase_km']; 
         $float_fields = ['purchase_price', 'consumption'];
         $fields = ['name','brand','model','year','license_plate','vin','fuel_type','consumption','color','purchase_date','purchase_price','purchase_km','current_km','notes']; 
+        // marque et modèle obligatoires ; le surnom (name) est facultatif mais la colonne n'accepte pas NULL : chaîne vide
+        if (trim((string)($d['brand'] ?? '')) === '' || trim((string)($d['model'] ?? '')) === '') gErr('La marque et le modèle sont obligatoires.', 400);
         $sets = array_map(fn($f) => "$f = ?", $fields);
         $vals = array_map(function($f) use ($d, $int_fields, $float_fields) {
             $v = $d[$f] ?? null;
+            if (in_array($f, ['name', 'brand', 'model'], true)) return trim((string)($v ?? ''));
             if ($v === '' || $v === null) return null;
             if (in_array($f, $int_fields)) return (int)$v;
             if (in_array($f, $float_fields)) return (float)$v;
