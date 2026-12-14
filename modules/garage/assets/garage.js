@@ -346,10 +346,11 @@ function renderVehicleHeader(v) {
       ? item("Coût mensuel, achat inclus", fmtPrice((prixAchat + Number(totalCost)) / moisDepuisAchat) + " / mois",
           "(Prix d\'achat " + fmtPrice(prixAchat) + " + total MO et pièces) divisé par " + moisDepuisAchat.toFixed(1).replace(".", ",") + " mois depuis l\'achat")
       : "");
+  // infos figées (achat, prix, VIN) : pastilles à côté de la plaque, pas des indicateurs de suivi
   const fiche =
-    (v.purchase_date ? item("Achat", fmtDate(v.purchase_date)) : "") +
-    (prixAchat != null && !isNaN(prixAchat) ? item("Prix d\'achat", fmtPrice(prixAchat)) : "") +
-    (v.vin ? '<div class="meta-item"><span class="k">VIN</span><br><span class="v" style="font-size:.75rem;font-family:monospace">' + escHtml(v.vin) + "</span></div>" : "");
+    (v.purchase_date ? '<span class="badge badge-gray" title="Date d\'achat">🛒 Achat ' + fmtDate(v.purchase_date) + "</span>" : "") +
+    (prixAchat != null && !isNaN(prixAchat) ? '<span class="badge badge-gray" title="Prix d\'achat">💶 ' + fmtPrice(prixAchat) + "</span>" : "") +
+    (v.vin ? '<span class="badge badge-gray" title="Numéro de série (VIN)" style="font-family:monospace">VIN ' + escHtml(v.vin) + "</span>" : "");
 
   $("#vehicle-header").innerHTML =
     '<div class="vehicle-detail-header">' +
@@ -366,11 +367,11 @@ function renderVehicleHeader(v) {
     (v.license_plate ? '<span class="plate">' + escHtml(v.license_plate) + "</span>" : "") +
     '<span class="badge badge-blue">' + (v.fuel_type || "Essence") + "</span>" +
     (v.color ? '<span class="badge badge-gray">🎨 ' + escHtml(v.color) + "</span>" : "") +
+    fiche +
     "</div>" +
     '<div class="meta-sections">' +
     '<div class="meta-section"><div class="meta-section-t">Roulage</div><div class="meta-grid">' + roulage + "</div></div>" +
     '<div class="meta-section"><div class="meta-section-t">Coûts</div><div class="meta-grid">' + couts + "</div></div>" +
-    (fiche ? '<div class="meta-section"><div class="meta-section-t">Fiche</div><div class="meta-grid">' + fiche + "</div></div>" : "") +
     "</div>" +
     '<div class="garage-docs-recap">' +
     "📎 <strong>" + (Number(v.vehicle_docs_count) || 0) + "</strong> " +
