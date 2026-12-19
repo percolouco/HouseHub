@@ -1433,3 +1433,25 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 @media (max-width: 768px) { .hol-check-col + .hol-check-col { border-left: none; border-top: 1px solid var(--border-light); } }
 
 .hol-card-countdown { display: inline-block; width: fit-content; align-self: flex-start; margin-left: 0; padding: 2px 8px; border-radius: 10px; background: var(--bg-soft); color: var(--primary); font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* --- Modale d'étape : refonte --- */
+.cp-form { padding-top: 2px; }
+.cp-field { margin-bottom: 18px; }
+.cp-field .pf-label { display: block; margin-bottom: 6px; }
+.cp-field select.pf-input, .cp-field input.pf-input { width: 100%; box-sizing: border-box; }
+.cp-name-input { font-weight: 700; font-size: 1.05rem; }
+.cp-type-select { display: none; }
+.cp-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 12px; }
+.cp-seg button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border: none; border-radius: 9px; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.cp-seg button span { font-size: 1.15rem; line-height: 1; }
+.cp-seg button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+.cp-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.cp-dates .form-group { min-width: 0; }
+.cp-dates .pf-label { display: block; margin-bottom: 6px; }
+.cp-dates input[type=date] { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.cp-return { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border-light); border-radius: 12px; background: var(--bg-subtle); cursor: pointer; }
+.cp-return input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--primary); }
+.cp-return-txt { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+.cp-return-txt small { color: var(--text-muted); font-size: 0.78rem; }
+.cp-return:has(input:checked) { border-color: #ea580c; background: rgba(234, 88, 12, 0.08); }
+.cp-tabs { margin-bottom: 16px; }

@@ -1876,7 +1876,22 @@ async function loadWeatherForPlanning(lat, lng, dateStr) {
 }
 
 // Gère l'affichage des dates dans la modale d'étape (Sécurisé)
+const CP_TYPE_HINTS = {
+  origin: "Point de départ du voyage : une seule date.",
+  stop: "Étape classique, avec une date d'arrivée et de départ.",
+  destination: "Fin du voyage : une seule date.",
+};
+function cpPickType(type) {
+  const sel = document.getElementById("cp_step_type");
+  sel.value = type;
+  toggleStepDates(type);
+}
 function toggleStepDates(type) {
+  document.querySelectorAll("#cpTypeSeg button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.type === type);
+  });
+  const hint = document.getElementById("cpTypeHint");
+  if (hint) hint.textContent = CP_TYPE_HINTS[type] || "";
   const grpEnd = document.getElementById("grp_end_date");
   const lblStart = document.getElementById("lbl_start_date");
 

@@ -635,7 +635,7 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
         </div>
 
         <!-- FORMULAIRE (Le contenu apparaîtra ici) -->
-        <form action="/modules/holidays/includes/api/save_checkpoint.php" method="POST" id="formCheckpoint" style="display:none; border-top:1px solid var(--border-light); padding-top:20px;">
+        <form action="/modules/holidays/includes/api/save_checkpoint.php" method="POST" id="formCheckpoint" class="cp-form" style="display:none;">
             <input type="hidden" name="holiday_id" value="<?= $id ?>">
             <input type="hidden" name="old_location_name" id="cp_old_name">
             <input type="hidden" name="lat" id="cp_lat">
@@ -650,43 +650,46 @@ $bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url'
 
             <!-- CONTENU DE L'ONGLET INFO -->
             <div id="cpTabInfo">
-                <div class="form-group" style="margin-bottom:15px;">
+                <div class="cp-field">
                     <label class="pf-label"><?= tr('hdl_label_step_name') ?></label>
-                    <input type="text" name="location_name" id="cp_name" class="pf-input" style="font-weight:bold; color:var(--primary);" required>
+                    <input type="text" name="location_name" id="cp_name" class="pf-input cp-name-input" required>
                 </div>
 
-                <div class="form-group" style="margin-bottom:15px; background:#fff7ed; padding:10px; border-radius:8px; border:1px solid #ffedd5;">
-                    <label class="pf-label" style="color:#ea580c;">📍 Type d'étape</label>
-                    <select name="step_type" id="cp_step_type" class="pf-input" onchange="toggleStepDates(this.value)">
-                        <option value="origin">DÉPART (Point de départ du voyage)</option>
-                        <option value="stop">SÉJOUR (Étape classique avec arrivée et départ)</option>
-                        <option value="destination">ARRIVÉE FINALE (Fin du voyage)</option>
+                <div class="cp-field">
+                    <label class="pf-label">Type d'étape</label>
+                    <select name="step_type" id="cp_step_type" class="cp-type-select" onchange="toggleStepDates(this.value)" aria-hidden="true" tabindex="-1">
+                        <option value="origin">Départ</option>
+                        <option value="stop">Séjour</option>
+                        <option value="destination">Arrivée finale</option>
                     </select>
+                    <div class="cp-seg" id="cpTypeSeg" role="group" aria-label="Type d'étape">
+                        <button type="button" data-type="origin" onclick="cpPickType('origin')"><span>🚩</span>Départ</button>
+                        <button type="button" data-type="stop" onclick="cpPickType('stop')"><span>🏕️</span>Séjour</button>
+                        <button type="button" data-type="destination" onclick="cpPickType('destination')"><span>🏁</span>Arrivée</button>
+                    </div>
+                    <p class="cp-hint" id="cpTypeHint" style="margin:6px 0 0;"></p>
                 </div>
 
-                <div class="form-group" id="cp_insert_group" style="margin-bottom:15px;">
+                <div class="cp-field" id="cp_insert_group">
                     <label class="pf-label"><?= htmlspecialchars(tr('hol_step_position')) ?></label>
                     <select name="insert_after" id="cp_insert_after" class="pf-input" onchange="const o=this.selectedOptions[0]; if(o && o.dataset.enddate){ document.getElementById('cp_start_date').value=o.dataset.enddate; document.getElementById('cp_end_date').value=o.dataset.enddate; }"></select>
                 </div>
 
-                <div style="display:flex; gap:15px; margin-bottom:15px; background:var(--bg-page); padding:12px; border-radius:8px;">
-                    <div class="form-group" id="grp_start_date" style="flex:1;">
+                <div class="cp-dates">
+                    <div class="form-group" id="grp_start_date">
                         <label class="pf-label" id="lbl_start_date"><?= tr('hdl_label_arrival') ?></label>
                         <input type="date" name="step_start_date" id="cp_start_date" class="pf-input">
                     </div>
-                    <div class="form-group" id="grp_end_date" style="flex:1;">
+                    <div class="form-group" id="grp_end_date">
                         <label class="pf-label" id="lbl_end_date"><?= tr('hdl_label_departure') ?></label>
                         <input type="date" name="step_end_date" id="cp_end_date" class="pf-input">
                     </div>
                 </div>
 
-                <div style="margin-bottom: 20px; padding-top: 15px; border-top: 1px dashed var(--border-light);">
-                    <label style="display:flex; align-items:center; cursor:pointer; color:#ea580c; font-weight:600; font-size:0.9rem;">
-                        <input type="checkbox" name="set_as_return" id="cp_set_as_return" value="1" style="margin-right:8px; width:16px; height:16px;">
-                        🏁 Définir comme retour
-                    </label>
-                    <p style="margin: 4px 0 0 24px; font-size: 0.75rem; color: var(--text-muted);">La route sera tracée en orange à partir d'ici.</p>
-                </div>
+                <label class="cp-return">
+                    <input type="checkbox" name="set_as_return" id="cp_set_as_return" value="1">
+                    <span class="cp-return-txt"><strong>🏁 Définir comme retour</strong><small>La route sera tracée en orange à partir d'ici.</small></span>
+                </label>
             </div>
 
             <!-- CONTENU DE L'ONGLET PROGRAMME & FRAIS -->
