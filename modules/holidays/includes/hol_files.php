@@ -99,3 +99,21 @@ function hol_refresh_cover(int $holidayId, string $title): ?string {
     if ($remote && hol_store_cover($holidayId, $remote)) return hol_cover_url($holidayId);
     return null;
 }
+
+// Crée la table des pièces jointes si elle manque (familles créées avant son ajout au schéma).
+function hol_ensure_attachments_table(PDO $pdo): void {
+    static $done = false;
+    if ($done) return;
+    $pdo->exec("CREATE TABLE IF NOT EXISTS pf_holidays_attachments (
+        id INT NOT NULL AUTO_INCREMENT,
+        holiday_id INT NOT NULL,
+        item_id INT DEFAULT NULL,
+        file_name VARCHAR(255) NOT NULL,
+        file_path VARCHAR(255) NOT NULL,
+        uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        INDEX idx_hol_att (holiday_id, item_id),
+        CONSTRAINT fk_holiday_attachment FOREIGN KEY (holiday_id) REFERENCES pf_holidays(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $done = true;
+}

@@ -8,6 +8,7 @@ require_login();
 // Clé du service de photos : variable d'environnement PIXABAY_API_KEY si elle existe, sinon la valeur historique
 define('HOL_PIXABAY_KEY', getenv('HOL_PIXABAY_KEY') ?: '');  // clé dans .env
 require dirname(__DIR__) . '/hol_files.php';
+hol_ensure_attachments_table($pdo);
 
 // Rafraîchit en arrière-plan la photo d'un voyage dont le lien distant a expiré (appelé par la page de détail)
 if (($_POST['action'] ?? '') === 'refresh_cover') {

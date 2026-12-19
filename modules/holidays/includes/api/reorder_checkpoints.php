@@ -4,6 +4,8 @@
 // (sort_order) et non par son nom : un roadtrip peut passer deux fois par la même ville.
 require dirname(__DIR__, 4) . '/includes/auth.php';
 require dirname(__DIR__, 4) . '/includes/db.php';
+require dirname(__DIR__) . '/hol_files.php';
+hol_ensure_attachments_table($pdo);
 require_login();
 
 header('Content-Type: application/json');

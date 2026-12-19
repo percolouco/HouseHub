@@ -4,6 +4,7 @@ require dirname(__DIR__, 4) . '/includes/auth.php';
 require dirname(__DIR__, 4) . '/includes/db.php';
 require_login();
 require dirname(__DIR__) . '/hol_files.php';
+hol_ensure_attachments_table($pdo);
 
 header('Content-Type: application/json');
 
