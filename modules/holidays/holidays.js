@@ -2500,9 +2500,9 @@ async function holCheckDelete(btn) {
 document.addEventListener("DOMContentLoaded", () => {
   const img = document.querySelector(".hol-hero-bg-img");
   if (!img) return;
-  const fallback = "/modules/home/assets/img/background.jpg";
+  const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%231e293b'/%3E%3C/svg%3E"; // fond uni (plus d'image par défaut)
   const useFallback = () => {
-    if (!img.src.endsWith(fallback)) img.src = fallback;
+    if (img.src !== fallback) img.src = fallback;
   };
   img.addEventListener("error", useFallback);
   if (img.complete && img.naturalWidth === 0) useFallback();

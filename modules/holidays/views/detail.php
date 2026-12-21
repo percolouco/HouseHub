@@ -188,7 +188,7 @@ try {
 } catch (Throwable $e) {}
 
 // Image de fond (API Pixabay ou fallback par défaut)
-$bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url']) : '/modules/home/assets/img/background.jpg';
+$bgImage = !empty($holiday['image_url']) ? htmlspecialchars($holiday['image_url']) : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%231e293b'/%3E%3C/svg%3E";
 ?>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />

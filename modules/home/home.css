@@ -2,8 +2,8 @@
 
 /* === 1. CONFIGURATION DU FOND & DU BODY === */
 body[data-page="home"] {
-  /* Image de fond desktop */
-  background-image: url("/modules/home/assets/img/background.jpg");
+  /* Fond uni par défaut (la famille peut envoyer sa propre image dans Réglages : elle remplace ce fond) */
+  background-color: #1e293b;
   background-size: cover;
   background-position: center center;
   background-attachment: fixed; /* Effet parallax léger */
@@ -78,8 +78,6 @@ body[data-page="home"] .pf-modules-grid {
 /* === 4. MOBILE RESPONSIVE === */
 @media (max-width: 768px) {
   body[data-page="home"] {
-    /* Image spécifique mobile */
-    background-image: url("/modules/home/assets/img/background_m.jpg");
     background-attachment: scroll; /* Fixed bug souvent sur mobile, scroll est mieux */
   }
 
