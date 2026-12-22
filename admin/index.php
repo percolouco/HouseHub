@@ -2,6 +2,7 @@
 require __DIR__ . '/../includes/admin_auth.php';
 require_once __DIR__ . '/../includes/meta_db.php';
 require_once __DIR__ . '/../includes/i18n.php';
+require_once __DIR__ . '/../includes/tz.php'; // hhParis() (heures de Paris)
 
 // ─── Actions POST ──────────────────────────────────────────────────────────────
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
