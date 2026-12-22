@@ -1556,4 +1556,5 @@ return [
     'set_tab_modules' => 'Mòduls',
     'set_tab_account' => 'Compte',
     'set_tab_family' => 'Família',
+    'set_tab_integrations' => 'Integracions',
 ];

@@ -1570,4 +1570,5 @@ return [
     'set_tab_modules' => 'Modules',
     'set_tab_account' => 'Account',
     'set_tab_family' => 'Family',
+    'set_tab_integrations' => 'Integrations',
 ];

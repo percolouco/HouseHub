@@ -1561,4 +1561,5 @@ return [
     'set_tab_modules' => 'Modules',
     'set_tab_account' => 'Compte',
     'set_tab_family' => 'Famille',
+    'set_tab_integrations' => 'Intégrations',
 ];

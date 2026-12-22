@@ -412,6 +412,7 @@ require __DIR__ . '/header.php';
   <nav class="pf-settings-tabs" id="settings-tabs" aria-label="<?= tr('set_title_page') ?>" hidden>
     <button type="button" data-tab="general"><?= tr('set_tab_general') ?></button>
     <button type="button" data-tab="modules"><?= tr('set_tab_modules') ?></button>
+    <button type="button" data-tab="integrations"><?= tr('set_tab_integrations') ?></button>
     <button type="button" data-tab="compte"><?= tr('set_tab_account') ?></button>
     <button type="button" data-tab="famille"><?= tr('set_tab_family') ?></button>
   </nav>
@@ -536,7 +537,7 @@ require __DIR__ . '/header.php';
   </section>
   <?php endif; ?>
 
-  <section class="pf-panel-card" data-tab="modules">
+  <section class="pf-panel-card" data-tab="integrations">
     <h2 class="pf-card-h2 pf-card-h2--tight"><?= tr('set_title_ios') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_ios') ?></p>
     <form method="post" class="pf-stack-md">
@@ -610,7 +611,7 @@ require __DIR__ . '/header.php';
   </section>
   <?php endif; ?>
 
-  <section class="pf-panel-card" data-tab="modules">
+  <section class="pf-panel-card" data-tab="integrations">
     <h2 class="pf-card-h2">✨ <?= tr('set_title_ai') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_ai') ?></p>
     
