@@ -2503,3 +2503,12 @@ button.pf-pill.is-active {
     content: ""; position: absolute; top: -8px; bottom: -8px; left: -6px; right: -6px;
   }
 }
+
+/* Paramètres : choix de langue et d'affichage compacts (une seule ligne de boutons de même largeur) */
+.pf-settings-page .pf-lang-form { display: flex; flex-wrap: nowrap; gap: 6px; }
+.pf-settings-page .pf-lang-form .pf-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 6px; font-size: 0.85rem; white-space: nowrap; }
+.pf-settings-page .pf-muted-note { font-size: 0.8rem; margin-bottom: 10px; }
+@media (max-width: 768px) {
+  .pf-settings-page { margin: 16px auto; }
+  .pf-settings-page .pf-card-h2 { margin-bottom: 10px; font-size: 0.95rem; }
+}
