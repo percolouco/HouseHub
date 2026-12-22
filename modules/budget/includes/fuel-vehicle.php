@@ -14,11 +14,13 @@ function pf_fuel_vehicle_id(PDO $pdo, string $label, float $amount): ?int {
     $lab = mb_strtolower($label);
     $veh = $pdo->query("SELECT id, name, brand, model, license_plate FROM pf_vehicles")->fetchAll(PDO::FETCH_ASSOC);
     $q5 = $polo = null;
+    $marques = [];
+    foreach ($veh as $v) { $m = mb_strtolower(trim((string)$v['brand'])); $marques[$m] = ($marques[$m] ?? 0) + 1; }
     foreach ($veh as $v) {
         $model = mb_strtolower(trim((string)$v['model']));
         if ($model === 'q5') $q5 = (int)$v['id'];
         if ($model === 'polo') $polo = (int)$v['id'];
-        foreach ([$v['name'], $v['license_plate'], $model, trim($v['brand'] . ' ' . $v['model'])] as $k) {
+        foreach ([$v['name'], $v['license_plate'], $model, trim($v['brand'] . ' ' . $v['model']), ($marques[mb_strtolower(trim((string)$v['brand']))] ?? 0) === 1 ? $v['brand'] : ''] as $k) { // la marque seule ne compte que si un seul véhicule la porte
             $k = mb_strtolower(trim((string)$k));
             if (mb_strlen($k) >= 2 && mb_strpos($lab, $k) !== false) return (int)$v['id'];
         }
