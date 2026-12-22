@@ -317,12 +317,13 @@ body.pf-home .pf-mobile-close-btn {
   background: var(--bg-panel);
   border: 1px solid var(--border-light);
   border-radius: var(--radius);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .pf-settings-tabs[hidden] { display: none; }
 .pf-settings-tabs button {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 9px 6px;
+  flex: 1 0 auto;
+  padding: 9px 12px;
   border: none;
   border-radius: calc(var(--radius) - 3px);
   background: transparent;
@@ -332,8 +333,6 @@ body.pf-home .pf-mobile-close-btn {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .pf-settings-tabs button.is-active { background: var(--primary, #4f6ef7); color: #fff; }
 .pf-settings-page section[hidden] { display: none; }
