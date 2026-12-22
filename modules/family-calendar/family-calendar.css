@@ -244,6 +244,24 @@
   color: #ef4444;
   font-weight: bold;
 }
+/* Mobile : soldes de congés sur une seule ligne (pas de retour à la ligne inutile) et récapitulatif compact */
+@media (max-width: 768px) {
+  .fc-month-balances { gap: 8px; margin-top: 12px; padding-top: 10px; }
+  .fc-minimal-balance-card { width: 100%; gap: 8px; padding: 6px 10px; box-sizing: border-box; }
+  .fc-minimal-balance-card > strong { font-size: 0.85rem; }
+  .fc-minimal-chips { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+  .fc-min-chip { padding: 2px 6px; font-size: 0.72rem; white-space: nowrap; }
+  .fc-min-chip .type { margin-right: 4px; }
+  .fc-used-badge { margin-left: 3px; padding: 0 4px; }
+  .fc-burn-alert { margin-left: 2px; font-size: 0.8rem; }
+  .fc-recap-card { padding: 8px 10px !important; gap: 8px !important; margin-bottom: 12px !important; }
+  .fc-recap-left { gap: 6px 12px !important; }
+  .fc-recap-id { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }
+  .fc-recap-worked { padding-right: 0 !important; border-right: none !important; }
+  .fc-recap-pills { gap: 6px !important; }
+  .fc-recap-pills > div { padding: 2px 7px !important; gap: 5px !important; }
+  .fc-recap-right { gap: 6px !important; flex-wrap: nowrap !important; }
+}
 @keyframes pulseBurn {
   0% {
     transform: scale(1);

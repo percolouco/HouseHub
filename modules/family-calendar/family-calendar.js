@@ -972,25 +972,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // --- GÉNÉRATION DU HTML (Design Ultra-Compact + Micro Pilules + Flexbox Corrigé) ---
         let cardHtml = `
-            <div style="background: var(--bg-panel); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px 20px; margin-bottom: 20px; box-shadow: var(--pf-shadow-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; width: 100%;">
+            <div class="fc-recap-card" style="background: var(--bg-panel); border: 1px solid var(--border-light); border-radius: 12px; padding: 12px 20px; margin-bottom: 20px; box-shadow: var(--pf-shadow-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; width: 100%;">
                 
                 <!-- Zone Gauche : Identité + KPI + Pilules -->
-                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; flex: 1;">
+                <div class="fc-recap-left" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; flex: 1;">
                     
                     <!-- Identité -->
-                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <div class="fc-recap-id" style="display: flex; flex-direction: column; gap: 2px;">
                         <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;">📅 ${h.name}</span>
                         <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">${window.I18N?.fc_recap_title || "Récapitulatif"}</span>
                     </div>
                     
                     <!-- Jours Travaillés -->
-                    <div style="display: flex; align-items: baseline; gap: 6px; padding-right: 20px; border-right: 1px solid var(--border-light);">
+                    <div class="fc-recap-worked" style="display: flex; align-items: baseline; gap: 6px; padding-right: 20px; border-right: 1px solid var(--border-light);">
                         <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">${window.I18N?.fc_worked_est || "Travaillés (Est.)"}</span>
                         <span style="font-size: 1.4rem; font-weight: 800; color: var(--primary); line-height: 1;">${hasValidDates ? workedDays : "-"} <span style="font-size: 0.85rem;">j</span></span>
                     </div>
 
                     <!-- Les Micro-Pilules de Congés -->
-                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">`;
+                    <div class="fc-recap-pills" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">`;
 
         if (!hasValidDates && isCustom) {
           cardHtml += `<div style="font-size: 0.85rem; color: var(--danger); font-weight: bold;">${window.I18N?.fc_invalid_dates || "Sélectionnez des dates valides."}</div>`;
@@ -1031,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div> <!-- /Zone Gauche -->
 
                 <!-- Zone Droite : Sélecteurs de Période Dynamiques -->
-                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <div class="fc-recap-right" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                     <select class="pf-input" style="padding: 4px 8px; width: auto; height: 32px; font-size: 0.85rem; border-color: var(--border-strong); background: var(--bg-page);" onchange="updateHiddenRecap(this, 'month')">
                         ${optionsHtml}
                     </select>
