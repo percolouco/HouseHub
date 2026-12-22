@@ -456,6 +456,7 @@ require __DIR__ . '/header.php';
         <span class="pf-ui-switch-lbl">▦ <?= tr('set_ui_apps') ?></span>
         <span class="pf-ui-switch-thumb" aria-hidden="true"></span>
       </div>
+      <div class="pf-ui-row">
       <!-- Aperçu du rendu sur mobile -->
       <div class="pf-ui-preview" id="ui-preview" data-mode="<?= $uiMode === 'apps' ? 'apps' : 'classic' ?>" aria-hidden="true">
         <div class="pf-ui-phone">
@@ -470,6 +471,7 @@ require __DIR__ . '/header.php';
         </div>
       </div>
       <p class="pf-muted-note" id="ui-desc" data-classic="<?= htmlspecialchars(tr('set_ui_desc_classic')) ?>" data-apps="<?= htmlspecialchars(tr('set_ui_desc_apps')) ?>"><?= tr($uiMode === 'apps' ? 'set_ui_desc_apps' : 'set_ui_desc_classic') ?></p>
+      </div>
       <button type="submit" class="pf-btn" id="ui-save" hidden><?= tr('save') ?></button>
     </form>
   </section>

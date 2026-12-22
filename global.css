@@ -2533,3 +2533,16 @@ button.pf-pill.is-active {
 .pf-ui-preview:not([data-mode="apps"]) .pf-ui-fab { display: none; }
 .pf-ui-form .pf-muted-note { text-align: center; min-height: 3.2em; }
 .pf-ui-form #ui-save { width: 100%; justify-content: center; }
+
+/* Aperçu réduit, texte explicatif à sa droite */
+.pf-ui-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.pf-ui-row .pf-ui-preview { margin-bottom: 0; flex: 0 0 auto; }
+.pf-ui-row .pf-muted-note { text-align: left; min-height: 0; margin: 0; flex: 1 1 auto; font-size: 0.82rem; }
+.pf-ui-phone { width: 96px; height: 128px; border-width: 3px; border-radius: 14px; }
+.pf-ui-topbar { padding: 3px 5px; font-size: 0.5rem; }
+.pf-ui-burger { font-size: 0.65rem; }
+.pf-ui-classic { padding: 5px; gap: 4px; }
+.pf-ui-card { height: 20px; border-radius: 5px; }
+.pf-ui-apps { padding: 7px 6px; gap: 6px 3px; font-size: 0.95rem; }
+.pf-ui-fab { width: 20px; height: 20px; line-height: 20px; font-size: 0.7rem; bottom: 5px; }
+.pf-ui-switch { height: 36px; margin-bottom: 10px; }
