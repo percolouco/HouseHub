@@ -308,6 +308,36 @@ body.pf-home .pf-mobile-close-btn {
   margin-bottom: 32px;
   color: var(--text-main);
 }
+.pf-settings-title { margin-bottom: 16px; }
+.pf-settings-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+}
+.pf-settings-tabs[hidden] { display: none; }
+.pf-settings-tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 6px;
+  border: none;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-settings-tabs button.is-active { background: var(--primary, #4f6ef7); color: #fff; }
+.pf-settings-page section[hidden] { display: none; }
+.pf-settings-page .pf-panel-card { padding: 18px; margin-bottom: 16px; }
 .pf-card-h2 {
   font-size: 1rem;
   font-weight: 700;

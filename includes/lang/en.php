@@ -1566,4 +1566,8 @@ return [
     'tc_err_shares' => 'Pick at least one person.',
     'tc_err_date' => 'Enter a date.',
     'tc_err_gname' => 'Enter a name for the tricount.',
+    'set_tab_general' => 'General',
+    'set_tab_modules' => 'Modules',
+    'set_tab_account' => 'Account',
+    'set_tab_family' => 'Family',
 ];

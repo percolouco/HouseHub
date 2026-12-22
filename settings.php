@@ -409,7 +409,14 @@ require __DIR__ . '/header.php';
 
   <h1 class="pf-settings-title"><?= tr('set_title_page') ?></h1>
 
-  <section class="pf-panel-card">
+  <nav class="pf-settings-tabs" id="settings-tabs" aria-label="<?= tr('set_title_page') ?>" hidden>
+    <button type="button" data-tab="general"><?= tr('set_tab_general') ?></button>
+    <button type="button" data-tab="modules"><?= tr('set_tab_modules') ?></button>
+    <button type="button" data-tab="compte"><?= tr('set_tab_account') ?></button>
+    <button type="button" data-tab="famille"><?= tr('set_tab_family') ?></button>
+  </nav>
+
+  <section class="pf-panel-card" data-tab="general">
     <h2 class="pf-card-h2"><?= tr('set_title_lang') ?></h2>
     <form method="post" class="pf-lang-form">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
@@ -435,7 +442,7 @@ require __DIR__ . '/header.php';
     </form>
   </section>
 
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="general">
     <h2 class="pf-card-h2"><?= tr('set_title_ui') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_ui') ?></p>
     <?php require_once __DIR__ . '/includes/ui_prefs.php'; $uiMode = hhUiPrefs()['mode']; ?>
@@ -448,7 +455,7 @@ require __DIR__ . '/header.php';
   </section>
 
   <?php if ($family_id): ?>
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="modules">
     <h2 class="pf-card-h2 pf-card-h2--tight"><?= tr('set_title_modules') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_modules') ?></p>
     <?php
@@ -529,7 +536,7 @@ require __DIR__ . '/header.php';
   </section>
   <?php endif; ?>
 
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="modules">
     <h2 class="pf-card-h2 pf-card-h2--tight"><?= tr('set_title_ios') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_ios') ?></p>
     <form method="post" class="pf-stack-md">
@@ -571,7 +578,7 @@ require __DIR__ . '/header.php';
     foreach (glob('/uploads/home_bg_' . $family_id . '.*') as $f) { $bg_file = $f; break; }
     $has_custom_bg = $bg_file !== null;
   ?>
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="general">
     <h2 class="pf-card-h2 pf-card-h2--tight"><?= tr('set_title_bg') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_bg') ?></p>
 
@@ -603,7 +610,7 @@ require __DIR__ . '/header.php';
   </section>
   <?php endif; ?>
 
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="modules">
     <h2 class="pf-card-h2">✨ <?= tr('set_title_ai') ?></h2>
     <p class="pf-muted-note"><?= tr('set_desc_ai') ?></p>
     
@@ -634,7 +641,7 @@ require __DIR__ . '/header.php';
     </form>
   </section>
 
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="compte">
     <h2 class="pf-card-h2"><?= tr('set_title_profile') ?></h2>
     <form method="post">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
@@ -677,7 +684,7 @@ require __DIR__ . '/header.php';
     </form>
   </section>
 
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="compte">
     <h2 class="pf-card-h2"><?= tr('set_title_pwd') ?></h2>
     <form method="post">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
@@ -699,7 +706,7 @@ require __DIR__ . '/header.php';
   </section>
 
   <?php if ($family): ?>
-  <section class="pf-panel-card">
+  <section class="pf-panel-card" data-tab="famille">
     <h2 class="pf-card-h2"><?= tr('set_title_family') ?></h2>
 
     <form method="post" class="pf-mb-section">
@@ -858,6 +865,29 @@ require __DIR__ . '/header.php';
 </div>
 
 <script>
+// --- ONGLETS (les sections restent toutes affichées si JavaScript est désactivé) ---
+(function () {
+  const nav = document.getElementById('settings-tabs');
+  if (!nav) return;
+  const secs = document.querySelectorAll('.pf-settings-page section[data-tab]');
+  const present = new Set([...secs].map((x) => x.dataset.tab));
+  nav.querySelectorAll('button').forEach((b) => { if (!present.has(b.dataset.tab)) b.remove(); });
+  const btns = [...nav.querySelectorAll('button')];
+  if (btns.length < 2) return;
+  nav.hidden = false;
+  const show = (tab) => {
+    if (!present.has(tab)) tab = btns[0].dataset.tab;
+    secs.forEach((x) => { x.hidden = x.dataset.tab !== tab; });
+    btns.forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
+    try { localStorage.setItem('hh-settings-tab', tab); } catch (e) {}
+    if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+  };
+  btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+  let init = location.hash.slice(1);
+  if (!init) { try { init = localStorage.getItem('hh-settings-tab') || ''; } catch (e) {} }
+  show(init);
+})();
+
 // --- INJECTION CSRF GLOBALE ---
 document.querySelectorAll('form[method="post"]').forEach((form) => {
   if (!form.querySelector('input[name="csrf_token"]')) {

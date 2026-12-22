@@ -1557,4 +1557,8 @@ return [
     'tc_err_shares' => 'Choisis au moins une personne concernée.',
     'tc_err_date' => 'Indique une date.',
     'tc_err_gname' => 'Indique un nom pour le tricount.',
+    'set_tab_general' => 'Général',
+    'set_tab_modules' => 'Modules',
+    'set_tab_account' => 'Compte',
+    'set_tab_family' => 'Famille',
 ];
