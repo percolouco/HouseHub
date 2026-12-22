@@ -445,13 +445,32 @@ require __DIR__ . '/header.php';
 
   <section class="pf-panel-card" data-tab="general">
     <h2 class="pf-card-h2"><?= tr('set_title_ui') ?></h2>
-    <p class="pf-muted-note"><?= tr('set_desc_ui') ?></p>
     <?php require_once __DIR__ . '/includes/ui_prefs.php'; $uiMode = hhUiPrefs()['mode']; ?>
-    <form method="post" class="pf-lang-form">
+    <form method="post" class="pf-ui-form" id="ui-form">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
       <input type="hidden" name="action" value="set_ui_mode">
-      <button type="submit" name="ui_mode" value="classic" class="pf-btn <?= $uiMode === 'classic' ? 'pf-btn--current-lang' : 'btn-secondary' ?>">☰ <?= tr('set_ui_classic') ?></button>
-      <button type="submit" name="ui_mode" value="apps" class="pf-btn <?= $uiMode === 'apps' ? 'pf-btn--current-lang' : 'btn-secondary' ?>">▦ <?= tr('set_ui_apps') ?></button>
+      <input type="hidden" name="ui_mode" id="ui-mode" value="<?= $uiMode === 'apps' ? 'apps' : 'classic' ?>">
+      <!-- Interrupteur à glisser (ou à toucher) : Classique ⟷ Apps -->
+      <div class="pf-ui-switch" id="ui-switch" role="switch" tabindex="0" aria-checked="<?= $uiMode === 'apps' ? 'true' : 'false' ?>" data-mode="<?= $uiMode === 'apps' ? 'apps' : 'classic' ?>">
+        <span class="pf-ui-switch-lbl">☰ <?= tr('set_ui_classic') ?></span>
+        <span class="pf-ui-switch-lbl">▦ <?= tr('set_ui_apps') ?></span>
+        <span class="pf-ui-switch-thumb" aria-hidden="true"></span>
+      </div>
+      <!-- Aperçu du rendu sur mobile -->
+      <div class="pf-ui-preview" id="ui-preview" data-mode="<?= $uiMode === 'apps' ? 'apps' : 'classic' ?>" aria-hidden="true">
+        <div class="pf-ui-phone">
+          <div class="pf-ui-topbar"><b>HouseHub</b><span class="pf-ui-burger">☰</span></div>
+          <div class="pf-ui-classic">
+            <div class="pf-ui-card"></div><div class="pf-ui-card"></div><div class="pf-ui-card"></div>
+          </div>
+          <div class="pf-ui-apps">
+            <span>📅</span><span>🛒</span><span>💰</span><span>✅</span><span>🍽️</span><span>⚙️</span>
+            <i class="pf-ui-fab">⌂</i>
+          </div>
+        </div>
+      </div>
+      <p class="pf-muted-note" id="ui-desc" data-classic="<?= htmlspecialchars(tr('set_ui_desc_classic')) ?>" data-apps="<?= htmlspecialchars(tr('set_ui_desc_apps')) ?>"><?= tr($uiMode === 'apps' ? 'set_ui_desc_apps' : 'set_ui_desc_classic') ?></p>
+      <button type="submit" class="pf-btn" id="ui-save" hidden><?= tr('save') ?></button>
     </form>
   </section>
 
@@ -866,6 +885,40 @@ require __DIR__ . '/header.php';
 </div>
 
 <script>
+// --- AFFICHAGE MOBILE : interrupteur à glisser + aperçu ---
+(function () {
+  const sw = document.getElementById('ui-switch');
+  if (!sw) return;
+  const input = document.getElementById('ui-mode'), prev = document.getElementById('ui-preview');
+  const desc = document.getElementById('ui-desc'), save = document.getElementById('ui-save');
+  const initial = input.value;
+  const set = (mode) => {
+    input.value = mode;
+    sw.dataset.mode = prev.dataset.mode = mode;
+    sw.setAttribute('aria-checked', mode === 'apps' ? 'true' : 'false');
+    desc.textContent = desc.dataset[mode];
+    save.hidden = mode === initial;
+  };
+  let x0 = null, moved = false;
+  sw.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; });
+  sw.addEventListener('pointermove', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 18) { moved = true; set(dx > 0 ? 'apps' : 'classic'); x0 = e.clientX; }
+  });
+  const fin = () => { x0 = null; };
+  sw.addEventListener('pointerup', fin); sw.addEventListener('pointercancel', fin); sw.addEventListener('pointerleave', fin);
+  sw.addEventListener('click', (e) => {
+    if (moved) { moved = false; return; }
+    const r = sw.getBoundingClientRect();
+    set(e.clientX > r.left + r.width / 2 ? 'apps' : 'classic');
+  });
+  sw.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') set('apps'); else if (e.key === 'ArrowLeft') set('classic');
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); set(input.value === 'apps' ? 'classic' : 'apps'); }
+  });
+})();
+
 // --- ONGLETS (les sections restent toutes affichées si JavaScript est désactivé) ---
 (function () {
   const nav = document.getElementById('settings-tabs');

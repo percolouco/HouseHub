@@ -2512,3 +2512,24 @@ button.pf-pill.is-active {
   .pf-settings-page { margin: 16px auto; }
   .pf-settings-page .pf-card-h2 { margin-bottom: 10px; font-size: 0.95rem; }
 }
+
+/* Paramètres : interrupteur Classique / Apps + aperçu du rendu mobile */
+.pf-ui-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 42px; border-radius: 999px; border: 1px solid var(--border-light); background: var(--bg-page); cursor: pointer; user-select: none; touch-action: pan-y; margin-bottom: 14px; }
+.pf-ui-switch-lbl { position: relative; z-index: 2; text-align: center; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); transition: color .2s; }
+.pf-ui-switch[data-mode="classic"] .pf-ui-switch-lbl:first-child, .pf-ui-switch[data-mode="apps"] .pf-ui-switch-lbl:nth-child(2) { color: #fff; }
+.pf-ui-switch-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--primary, #4f6ef7); transition: transform .25s ease; z-index: 1; }
+.pf-ui-switch[data-mode="apps"] .pf-ui-switch-thumb { transform: translateX(100%); }
+.pf-ui-preview { display: flex; justify-content: center; margin-bottom: 10px; }
+.pf-ui-phone { position: relative; width: 150px; height: 200px; border: 4px solid var(--text-main); border-radius: 20px; background: var(--bg-page); overflow: hidden; }
+.pf-ui-topbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; font-size: 0.62rem; background: var(--bg-panel); border-bottom: 1px solid var(--border-light); color: var(--primary, #4f6ef7); }
+.pf-ui-burger { font-size: 0.85rem; color: var(--text-main); }
+.pf-ui-classic { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.pf-ui-card { height: 34px; border-radius: 8px; background: var(--bg-panel); border: 1px solid var(--border-light); }
+.pf-ui-apps { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; padding: 12px 10px; font-size: 1.3rem; text-align: center; }
+.pf-ui-fab { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--primary, #4f6ef7); color: #fff; font-style: normal; font-size: 1rem; line-height: 30px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.pf-ui-preview[data-mode="apps"] .pf-ui-classic { display: none; }
+.pf-ui-preview[data-mode="apps"] .pf-ui-apps { display: grid; }
+.pf-ui-preview[data-mode="apps"] .pf-ui-burger { visibility: hidden; }
+.pf-ui-preview:not([data-mode="apps"]) .pf-ui-fab { display: none; }
+.pf-ui-form .pf-muted-note { text-align: center; min-height: 3.2em; }
+.pf-ui-form #ui-save { width: 100%; justify-content: center; }

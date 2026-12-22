@@ -1557,4 +1557,6 @@ return [
     'set_tab_account' => 'Compte',
     'set_tab_family' => 'Família',
     'set_tab_integrations' => 'Integracions',
+    'set_ui_desc_classic' => 'Clàssic: el menú ☰ a dalt de cada pàgina.',
+    'set_ui_desc_apps' => 'Apps: l’inici es converteix en una pantalla d’icones tipus mòbil, amb un botó rodó Inici a cada pàgina (només mòbil).',
 ];

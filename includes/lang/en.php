@@ -1571,4 +1571,6 @@ return [
     'set_tab_account' => 'Account',
     'set_tab_family' => 'Family',
     'set_tab_integrations' => 'Integrations',
+    'set_ui_desc_classic' => 'Classic: the ☰ menu at the top of every page.',
+    'set_ui_desc_apps' => 'Apps: the home page becomes a smartphone-style icon screen, with a round Home button on every page (mobile only).',
 ];

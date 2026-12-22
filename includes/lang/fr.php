@@ -1562,4 +1562,6 @@ return [
     'set_tab_account' => 'Compte',
     'set_tab_family' => 'Famille',
     'set_tab_integrations' => 'Intégrations',
+    'set_ui_desc_classic' => 'Classique : le menu ☰ en haut de chaque page.',
+    'set_ui_desc_apps' => 'Apps : l’accueil devient un écran d’icônes façon smartphone, avec un bouton rond Accueil sur chaque page (mobile uniquement).',
 ];
