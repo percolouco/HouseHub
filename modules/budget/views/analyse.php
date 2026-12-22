@@ -4,7 +4,7 @@
 // Les opérations sont chargées une fois (api/analyse-data.php) puis filtrées et agrégées dans le navigateur.
 $anKeys = ['bud_an_title','bud_an_export','bud_an_reset','bud_an_period','bud_an_p3','bud_an_p6','bud_an_p12','bud_an_pyear','bud_an_pall','bud_an_from','bud_an_to',
     'bud_an_basis','bud_an_basis_gm','bud_an_basis_d','bud_an_flow','bud_an_flow_exp','bud_an_flow_inc','bud_an_flow_net','bud_an_group','bud_an_g_cat','bud_an_g_kind',
-    'bud_an_g_item','bud_an_g_label','bud_an_g_none','bud_an_gran','bud_an_gran_m','bud_an_gran_w','bud_an_gran_d','bud_an_chart','bud_an_c_stack','bud_an_c_bar',
+    'bud_an_g_item','bud_an_g_label','bud_an_g_veh','bud_an_noveh','bud_an_g_none','bud_an_gran','bud_an_gran_m','bud_an_gran_w','bud_an_gran_d','bud_an_chart','bud_an_c_stack','bud_an_c_bar',
     'bud_an_c_line','bud_an_c_area','bud_an_cumul','bud_an_compare','bud_an_avg','bud_an_savings','bud_an_cats','bud_an_all','bud_an_none','bud_an_amount','bud_an_min',
     'bud_an_max','bud_an_search','bud_an_filters','bud_an_total','bud_an_avg_month','bud_an_peak','bud_an_vs_prev','bud_an_ops','bud_an_prev','bud_an_trend',
     'bud_an_others','bud_an_nocat','bud_an_kind_fixed','bud_an_kind_est','bud_an_kind_off','bud_an_kind_inc','bud_an_split','bud_an_top','bud_an_tx','bud_an_focus',
@@ -62,6 +62,7 @@ for ($i = 1; $i <= 12; $i++) $anT['mo' . $i] = tr('month_' . str_pad($i, 2, '0',
                     <option value="kind"><?= tr('bud_an_g_kind') ?></option>
                     <option value="item"><?= tr('bud_an_g_item') ?></option>
                     <option value="label"><?= tr('bud_an_g_label') ?></option>
+                    <option value="veh"><?= tr('bud_an_g_veh') ?></option>
                     <option value="none"><?= tr('bud_an_g_none') ?></option>
                 </select>
             </div>
@@ -249,6 +250,7 @@ for ($i = 1; $i <= 12; $i++) $anT['mo' . $i] = tr('month_' . str_pad($i, 2, '0',
             case 'cat': return r[2] ? (catLabel[r[2]] || r[2]) : T.nocat;
             case 'kind': return KIND_LABEL(kindOf(r));
             case 'item': return r[5] != null && itemById[r[5]] ? itemById[r[5]].name : T.kind_off;
+            case 'veh': return r[7] || T.noveh;
             case 'label': return r[3].replace(/\s+/g, ' ').trim().slice(0, 40) || '—';
             default: return T.total;
         }

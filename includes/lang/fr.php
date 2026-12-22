@@ -568,6 +568,8 @@ return [
     'bud_an_g_item' => 'Poste du budget',
     'bud_an_g_label' => 'Libellé',
     'bud_an_g_none' => 'Total seul',
+    'bud_an_g_veh' => 'Véhicule (carburant)',
+    'bud_an_noveh' => 'Sans véhicule',
     'bud_an_gran' => 'Granularité',
     'bud_an_gran_m' => 'Mois',
     'bud_an_gran_w' => 'Semaine',

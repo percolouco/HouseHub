@@ -58,6 +58,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'reopen_month') {
 }
 
 if (isset($_POST['action']) && $_POST['action'] === 'save_import') {
+    require_once __DIR__ . '/../includes/fuel-vehicle.php';
     $count = 0;
     $stmtExp = $pdo->prepare("INSERT INTO pf_expenses (date_exp, gestion_month, category, label, amount, import_ref, budget_item_id, holiday_id, salary_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
@@ -90,6 +91,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'save_import') {
 
                 try {
                     $stmtExp->execute([$dateToSave, $gestionMonthLine, $cat, $line['label'], $finalAmount, $line['ref'], $budgetItemId, $holidayId, $salaryId]);
+                    pf_tag_fuel_expense($pdo, (int)$pdo->lastInsertId(), $cat, (string)$line['label'], (float)$finalAmount);
                     $count++;
                 } catch (Exception $e) { continue; }
             }

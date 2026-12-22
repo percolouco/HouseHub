@@ -567,6 +567,8 @@ return [
     'bud_an_g_item' => 'Budget item',
     'bud_an_g_label' => 'Label',
     'bud_an_g_none' => 'Total only',
+    'bud_an_g_veh' => 'Vehicle (fuel)',
+    'bud_an_noveh' => 'No vehicle',
     'bud_an_gran' => 'Granularity',
     'bud_an_gran_m' => 'Month',
     'bud_an_gran_w' => 'Week',
