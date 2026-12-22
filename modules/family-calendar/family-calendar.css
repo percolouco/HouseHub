@@ -234,6 +234,7 @@
   font-size: 0.65rem;
   font-weight: bold;
 }
+.fc-recap-br { display: none; }
 .fc-burn-alert {
   margin-left: 5px;
   cursor: help;
@@ -254,14 +255,20 @@
   .fc-min-chip .type { margin-right: 4px; }
   .fc-used-badge { margin-left: 3px; padding: 0 4px; }
   .fc-burn-alert { margin-left: 2px; font-size: 0.8rem; }
-  .fc-recap-card { padding: 8px 10px !important; gap: 8px !important; margin-bottom: 12px !important; }
-  .fc-recap-left { gap: 6px 12px !important; }
+  .fc-recap-card { padding: 8px 10px !important; gap: 6px 10px !important; margin-bottom: 12px !important; flex-wrap: wrap !important; }
+  /* la zone gauche « disparaît » : nom + jours travaillés sur la 1re ligne, pastilles de congés + mois/année sur la 2e */
+  .fc-recap-left { display: contents !important; }
   .fc-recap-id { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }
   .fc-recap-worked { padding-right: 0 !important; border-right: none !important; }
-  .fc-recap-pills { gap: 6px !important; }
+  .fc-recap-br { display: block; flex-basis: 100%; height: 0; order: 3; }
+  .fc-recap-id { order: 1; }
+  .fc-recap-worked { order: 2; margin-left: auto; }
+  .fc-recap-pills { order: 4; gap: 6px !important; flex-wrap: nowrap !important; flex: 0 1 auto; min-width: 0; }
   .fc-recap-pills > div { padding: 2px 7px !important; gap: 5px !important; }
-  .fc-recap-right { gap: 6px !important; flex-wrap: nowrap !important; }
+  .fc-recap-right { order: 5; gap: 5px !important; flex-wrap: nowrap !important; margin-left: auto; }
+  .fc-recap-right select { width: auto !important; min-width: 0 !important; height: 28px !important; padding: 2px 4px 2px 6px !important; font-size: 0.78rem !important; }
 }
+
 @keyframes pulseBurn {
   0% {
     transform: scale(1);

@@ -980,7 +980,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     <!-- Identité -->
                     <div class="fc-recap-id" style="display: flex; flex-direction: column; gap: 2px;">
                         <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;">📅 ${h.name}</span>
-                        <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">${window.I18N?.fc_recap_title || "Récapitulatif"}</span>
                     </div>
                     
                     <!-- Jours Travaillés -->
@@ -989,6 +988,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span style="font-size: 1.4rem; font-weight: 800; color: var(--primary); line-height: 1;">${hasValidDates ? workedDays : "-"} <span style="font-size: 0.85rem;">j</span></span>
                     </div>
 
+                    <div class="fc-recap-br"></div>
                     <!-- Les Micro-Pilules de Congés -->
                     <div class="fc-recap-pills" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">`;
 
