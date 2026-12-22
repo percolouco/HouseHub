@@ -279,6 +279,10 @@ if ($solde_initial === 0 && !$prevMonthState) {
     $solde_initial = $snapshot['amount'];
 }
 
+require_once __DIR__ . '/../includes/fuel-vehicle.php';
+try { pf_expenses_vehicle_column($pdo); } catch (Throwable $e) { /* colonne v\u00e9hicule : facultative */ }
+$vehiclesList = [];
+try { foreach ($pdo->query("SELECT id, name, brand, model FROM pf_vehicles ORDER BY name, brand, model")->fetchAll(PDO::FETCH_ASSOC) as $vh) { $vehiclesList[] = ['id' => $vh['id'], 'label' => trim((string)$vh['name']) !== '' ? trim($vh['name']) : trim($vh['brand'] . ' ' . $vh['model'])]; } } catch (Throwable $e) { /* pas de garage */ }
 $stmt = $pdo->prepare("SELECT * FROM pf_expenses WHERE gestion_month = ? ORDER BY date_exp DESC");
 $stmt->execute([$viewMonthDate]);
 $allExpenses = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -761,6 +765,14 @@ $monthName = $monthNames[(int)$viewM] . ' ' . $viewY;
                 <datalist id="modalSuggestions"></datalist>
             </div>
 
+            <div class="form-group" id="blockVehicle" style="margin-bottom:15px; display:none;">
+                <label class="pf-label"><?= tr('bud_vehicle') ?></label>
+                <select name="vehicle_id" id="modalVehicle" class="pf-input">
+                    <option value=""><?= tr('bud_vehicle_none') ?></option>
+                    <?php foreach ($vehiclesList as $vh): ?><option value="<?= (int)$vh['id'] ?>"><?= htmlspecialchars($vh['label']) ?></option><?php endforeach; ?>
+                </select>
+            </div>
+
             <div class="form-group" id="blockInputFrais" style="margin-bottom:15px; display:none;">
                 <label class="pf-label">Lier à une Charge Fixe (Optionnel)</label>
                 <select name="budget_item_id" id="fraisSelect" class="pf-input" disabled>
@@ -1059,6 +1071,7 @@ function handleModalCatChange(select) {
     const conf = catConfigs[select.value] || {db_type: 'Expense', suggestions: []};
     
     document.getElementById('blockInputText').style.display = 'block';
+    document.getElementById('blockVehicle').style.display = (select.value === 'FUEL' && document.getElementById('modalVehicle').options.length > 1) ? 'block' : 'none';
     document.getElementById('blockInputFrais').style.display = 'none';
     document.getElementById('blockInputIncome').style.display = 'none';
     
@@ -1095,6 +1108,7 @@ function openAddModal(catKey, catLabel) {
     document.getElementById('modalGestionMonth').value = activeViewMonth; 
     document.getElementById('modalLabelInput').value = "";
     document.getElementById('modalAmount').value = "";
+    document.getElementById('modalVehicle').value = "";
     
     const catSelect = document.getElementById('modalCatSelect'); catSelect.value = catKey; 
     handleModalCatChange(catSelect);
@@ -1110,6 +1124,7 @@ function openEditModal(e) {
     document.getElementById('modalLabelInput').value = e.label;
     document.getElementById('modalIsCredit').value = parseFloat(e.amount) > 0 ? "1" : "0";
     document.getElementById('modalAmount').value = Math.abs(parseFloat(e.amount));
+    document.getElementById('modalVehicle').value = e.vehicle_id || "";
     
     const catSelect = document.getElementById('modalCatSelect'); catSelect.value = e.category; 
     handleModalCatChange(catSelect);

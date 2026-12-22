@@ -568,6 +568,8 @@ return [
     'bud_an_g_none' => 'Només total',
     'bud_an_g_veh' => 'Vehicle (carburant)',
     'bud_an_noveh' => 'Sense vehicle',
+    'bud_vehicle' => 'Vehicle',
+    'bud_vehicle_none' => "Cap (segons l'etiqueta)",
     'bud_an_gran' => 'Granularitat',
     'bud_an_gran_m' => 'Mes',
     'bud_an_gran_w' => 'Setmana',

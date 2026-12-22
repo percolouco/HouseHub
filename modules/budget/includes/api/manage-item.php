@@ -148,13 +148,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // UPDATE (Ajout de salary_id)
                 $pdo->prepare("UPDATE pf_expenses SET date_exp=?, gestion_month=?, category=?, label=?, amount=?, budget_item_id=?, holiday_id=?, salary_id=? WHERE id=?")
                     ->execute([$date, $gestionMonth, $cat, $label, $finalAmount, $budgetItemId, $holidayId, $salaryId, $id]);
-                pf_tag_fuel_expense($pdo, (int)$id, $cat, (string)$label, (float)$finalAmount);
+                pf_save_fuel_vehicle($pdo, (int)$id, $cat, (string)$label, (float)$finalAmount);
             } else {
                 // INSERT (Ajout de salary_id)
                 $uniqueRef = "MANUAL_" . uniqid();
                 $pdo->prepare("INSERT INTO pf_expenses (date_exp, gestion_month, category, label, amount, import_ref, budget_item_id, holiday_id, salary_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
                     ->execute([$date, $gestionMonth, $cat, $label, $finalAmount, $uniqueRef, $budgetItemId, $holidayId, $salaryId]);
-                pf_tag_fuel_expense($pdo, (int)$pdo->lastInsertId(), $cat, (string)$label, (float)$finalAmount);
+                pf_save_fuel_vehicle($pdo, (int)$pdo->lastInsertId(), $cat, (string)$label, (float)$finalAmount);
             }
             
             echo json_encode(['success' => true]);

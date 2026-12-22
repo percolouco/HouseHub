@@ -570,6 +570,8 @@ return [
     'bud_an_g_none' => 'Total seul',
     'bud_an_g_veh' => 'Véhicule (carburant)',
     'bud_an_noveh' => 'Sans véhicule',
+    'bud_vehicle' => 'Véhicule',
+    'bud_vehicle_none' => "Aucun (d'après le libellé)",
     'bud_an_gran' => 'Granularité',
     'bud_an_gran_m' => 'Mois',
     'bud_an_gran_w' => 'Semaine',
