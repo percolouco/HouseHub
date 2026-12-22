@@ -160,26 +160,26 @@ require __DIR__ . '/../header.php';
           </td>
           <td style="padding:10px 14px;color:var(--text-muted);font-size:0.85rem"><?= hhParis($u['created_at'], 'd/m/Y') ?></td>
           <td style="padding:10px 14px">
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <div class="adm-act" style="display:flex;gap:6px;flex-wrap:wrap">
               <?php if (!$isSelf): ?>
               <form method="post" style="display:inline">
                 <input type="hidden" name="action" value="toggle_user">
                 <input type="hidden" name="id" value="<?= $u['id'] ?>">
-                <button class="pf-btn btn-secondary" style="padding:4px 10px;font-size:0.8rem">
+                <button class="pf-btn btn-secondary adm-btn" style="padding:4px 10px;font-size:0.8rem">
                   <?= $u['is_active'] ? 'Désactiver' : 'Activer' ?>
                 </button>
               </form>
               <form method="post" style="display:inline">
                 <input type="hidden" name="action" value="toggle_admin">
                 <input type="hidden" name="id" value="<?= $u['id'] ?>">
-                <button class="pf-btn btn-secondary" style="padding:4px 10px;font-size:0.8rem">
+                <button class="pf-btn btn-secondary adm-btn" style="padding:4px 10px;font-size:0.8rem">
                   <?= $u['is_admin'] ? '↓ Membre' : '↑ Admin' ?>
                 </button>
               </form>
               <form method="post" style="display:inline" onsubmit="return confirm('Supprimer <?= htmlspecialchars($u['username']) ?> ?')">
                 <input type="hidden" name="action" value="delete_user">
                 <input type="hidden" name="id" value="<?= $u['id'] ?>">
-                <button class="pf-btn btn-secondary" style="padding:4px 10px;font-size:0.8rem;color:#dc2626">🗑</button>
+                <button class="pf-btn btn-secondary adm-btn" style="padding:4px 10px;font-size:0.8rem;color:#dc2626">🗑</button>
               </form>
               <?php else: ?>
               <span style="color:#94a3b8;font-size:0.8rem">—</span>
@@ -194,4 +194,14 @@ require __DIR__ . '/../header.php';
 
 </div>
 
+<style>
+/* Boutons d'actions des tableaux admin : compacts (le bouton standard impose 40 px de haut, ce qui gonfle les lignes) */
+.adm-btn { min-height: 26px !important; padding: 0 10px !important; font-size: 0.78rem !important; white-space: nowrap; }
+@media (max-width: 768px) {
+  .adm-act { flex-wrap: nowrap !important; gap: 4px !important; }
+  .adm-act form { margin: 0; }
+  .adm-btn { padding: 0 8px !important; }
+  .pf-container table th, .pf-container table td { padding: 6px 8px !important; }
+}
+</style>
 <?php require __DIR__ . '/../footer.php'; ?>
